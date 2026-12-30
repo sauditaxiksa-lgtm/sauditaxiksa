@@ -78,7 +78,7 @@ const edges: [string, string, number][] = [
   ["riyadh", "kuwait", 650], ["riyadh", "doha", 590], ["alahsa", "doha", 270], ["khobar", "doha", 320],
   ["riyadh", "abudhabi", 860], ["alahsa", "abudhabi", 600], ["khobar", "abudhabi", 660], ["doha", "abudhabi", 590],
   ["abudhabi", "dubai", 140], ["taif", "abha", 560], ["abha", "jazan", 200],
-  ["jeddah", "jazan", 710], ["abha", "najran", 260], ["riyadh", "najran", 950],
+  ["jeddah", "jazan", 710], ["abha", "najran", 260], ["riyadh", "najran", 950], ["riyadh", "abha", 950],
   ["madinah", "alula", 330], ["alula", "tabuk", 450], ["alula", "hail", 430], ["alula", "yanbu", 370], ["kuwait", "qassim", 620], ["jeddah", "abha", 680],
 ];
 export const roadEdges = edges;

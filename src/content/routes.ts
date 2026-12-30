@@ -1,5 +1,6 @@
 import type { Faq } from "./corridors";
 import { moreRoutes } from "./routes-more";
+import { newRoutes } from "./routes-new";
 import type { VehicleId } from "./vehicles";
 
 export type RoutePage = {
@@ -217,7 +218,7 @@ const mainRoutes: RoutePage[] = [
     related: ["jeddah-to-amman", "makkah-to-madinah"],
   },
 ];
-export const routePages: RoutePage[] = [...mainRoutes, ...moreRoutes];
+export const routePages: RoutePage[] = [...mainRoutes, ...moreRoutes, ...newRoutes];
 const base: Record<string, string> = { jed: "jeddah", ruh: "riyadh", med: "madinah", dmm: "dammam", bah: "manama" };
 /** The page for a pair of places in either direction, treating an airport as its city when it has no page of its own. */
 export const findRoutePage = (a: string, b: string) => {
