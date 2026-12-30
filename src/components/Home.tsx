@@ -106,7 +106,7 @@ export function Home({ locale }: { locale: Locale }) {
       <section id="how" className="scroll-mt-20 border-t border-line">
         <div className="wrap py-16 lg:py-20">
           <h2 className="h-section">{h.howH}</h2>
-          <ol className="mt-8 grid gap-8 lg:grid-cols-3">
+          <ol className={`mt-8 grid gap-8 ${h.steps.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {h.steps.map(([a, b], i) => (
               <li key={a} className="flex gap-4">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand font-medium text-white">{i + 1}</span>

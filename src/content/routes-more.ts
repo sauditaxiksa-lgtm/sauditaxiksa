@@ -17,8 +17,8 @@ export const moreRoutes: RoutePage[] = [
     ],
     vehicle: { id: "sedan", why: "Four hours of smooth motorway. A sedan is enough for two or three people with normal bags." },
     faqs: [
-      { q: "Can we carry on to Bahrain?", a: "Yes. Choose Manama as the destination instead, so the partner's permit for the causeway is checked before you get a price." },
-      { q: "Can you do a same-day return?", a: "It is eight hours of driving plus your time there. Choose Return and we ask the partner how the driver's rest is covered." },
+      { q: "Can we carry on to Bahrain?", a: "Yes. Choose Manama as the destination instead, so the permit for the causeway is checked before you get a price." },
+      { q: "Can you do a same-day return?", a: "It is eight hours of driving plus your time there. Choose Return and we plan the driver's rest." },
     ],
     related: ["riyadh-to-bahrain", "riyadh-to-al-ahsa", "dammam-to-bahrain"],
   },
@@ -36,7 +36,7 @@ export const moreRoutes: RoutePage[] = [
     ],
     vehicle: { id: "suv", why: "Ten hours is long enough to notice legroom. The SUV also handles the mountain section with a full load." },
     faqs: [
-      { q: "Is one driver allowed to do the whole trip?", a: "We ask the partner to confirm rest stops or a second driver before we quote. If you would rather split the drive over two days, say so." },
+      { q: "Is one driver allowed to do the whole trip?", a: "We plan rest stops or a second driver before we quote. If you would rather split the drive over two days, say so." },
       { q: "Can we do Umrah on the way?", a: "Yes. Choose Makkah as the destination, or list both stops in the notes. The miqat on this road is Qarn al-Manazil, near Taif." },
     ],
     related: ["riyadh-to-makkah", "jeddah-to-taif", "jeddah-airport-to-makkah"],
@@ -49,7 +49,7 @@ export const moreRoutes: RoutePage[] = [
     hours: "9 to 10 h",
     sections: [
       { h: "The miqat on this road", p: ["Pilgrims from Riyadh enter ihram at Qarn al-Manazil, in the area called As Sayl al Kabir, about an hour before Makkah. There are washrooms and a mosque. Allow 45 minutes, and longer on a Thursday."] },
-      { h: "When to leave", p: ["A departure after Fajr reaches Makkah in the late afternoon. Many families prefer to leave after Isha and arrive at dawn. If you do, ask for the partner's plan for a rested driver on a night run."] },
+      { h: "When to leave", p: ["A departure after Fajr reaches Makkah in the late afternoon. Many families prefer to leave after Isha and arrive at dawn. If you do, ask how we plan for a rested driver on a night run."] },
       { h: "Makkah to Riyadh", p: ["After Umrah people are more tired than they expect. If the day allows it, sleep first and leave the next morning."] },
     ],
     vehicle: { id: "van", why: "Room for grandparents, children and Zamzam, with a low step at every stop." },
@@ -470,7 +470,7 @@ export const moreRoutes: RoutePage[] = [
     ],
     vehicle: { id: "suv", why: "Usually a family or a group of friends with weekend bags." },
     faqs: [
-      { q: "Will it be the same car all the way?", a: "Not always. It depends on the partner's permits for both borders. You know before you accept the price." },
+      { q: "Will it be the same car all the way?", a: "Not always. It depends on the permits for both borders. You know before you accept the price." },
     ],
     related: ["dammam-to-kuwait", "dammam-to-bahrain", "bahrain-to-doha"],
   },

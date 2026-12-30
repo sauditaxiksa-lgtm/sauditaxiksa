@@ -2,6 +2,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { serviceOpen } from "@/content/launch";
 import { allCorridors, countries, isCrossBorder } from "@/content/places";
 import { endSession, passwordMatches, requireAdmin, startSession } from "./auth";
 import { todayInRiyadh } from "./booking-schema";
@@ -30,8 +31,11 @@ async function load(f: FormData) {
 }
 const tell = async (id: number) => notifyCustomer((await getBooking(id))!);
 
+const closed = "The site is collecting requests only. Prices and bookings start once the service is opened.";
+
 export async function quoteAction(f: FormData) {
   const b = await load(f);
+  if (!serviceOpen) return done(b.id, closed, true);
   const p = z.object({
     amount: z.coerce.number().positive().max(1_000_000), currency: z.enum(["SAR", "BHD", "AED", "QAR", "KWD", "JOD", "USD"]),
     includes: z.string().trim().min(5).max(2000), validUntil: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -44,6 +48,7 @@ export async function quoteAction(f: FormData) {
 }
 export async function confirmAction(f: FormData) {
   const b = await load(f);
+  if (!serviceOpen) return done(b.id, closed, true);
   if (!(await confirmBooking(b.id, "admin", b.quoted_at))) return done(b.id, stale, true);
   await tell(b.id);
   done(b.id, "Marked as confirmed.");

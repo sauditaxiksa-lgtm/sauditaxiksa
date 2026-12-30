@@ -15,7 +15,7 @@ export const locations: Location[] = [
     intro: "Every main road in the Kingdom meets here, so Riyadh is where most of our long trips begin. Pickup from your home, hotel, office or the airport.",
     sections: [
       { h: "Leaving the city", p: ["Where you are in Riyadh changes your departure time more than your destination does. From Al Malqa or Hittin you are on the Qassim road in minutes. From Al Malaz it is the Dammam road that is close. Send the district and we plan the exit."] },
-      { h: "Gulf capitals by road", p: ["Bahrain, Doha and Kuwait are each a day trip in distance and an overnight trip in comfort. Abu Dhabi is a long single day. The partner's permit for your border is checked before you get a price."] },
+      { h: "Gulf capitals by road", p: ["Bahrain, Doha and Kuwait are each a day trip in distance and an overnight trip in comfort. Abu Dhabi is a long single day. The vehicle's permit for your border is checked before you get a price."] },
     ],
     to: ["dammam", "alahsa", "qassim", "makkah", "madinah", "jeddah", "manama", "doha", "kuwait", "abudhabi", "dubai", "amman"],
     faqs: [{ q: "Can I book a car for a trip inside Riyadh?", a: "No. We only arrange trips to another city or country. For a ride across town, an app or a city taxi will serve you better." }],
@@ -228,7 +228,7 @@ export const locations: Location[] = [
       { h: "Airport pickups", p: ["We meet arrivals at Abu Dhabi Airport for trips to Saudi Arabia or Qatar. Give the flight number, and keep your visa for the next country at hand."] },
     ],
     to: ["riyadh", "alahsa", "dammam", "doha", "manama", "makkah"],
-    faqs: [{ q: "Is Abu Dhabi to Riyadh possible in one day?", a: "Yes: nine to ten hours plus the border. We ask the partner to confirm the driver's rest or a second driver." }],
+    faqs: [{ q: "Is Abu Dhabi to Riyadh possible in one day?", a: "Yes: nine to ten hours plus the border. We plan the driver's rest or a second driver." }],
   },
   {
     slug: "doha", placeId: "doha", name: "Doha", title: "Private car from Doha to Saudi Arabia, Bahrain and the UAE",
@@ -236,10 +236,10 @@ export const locations: Location[] = [
     intro: "Qatar has one land border, so the first ninety minutes are always the same: south-west to Abu Samra. After Salwa the whole Gulf is open to you.",
     sections: [
       { h: "Nearest Saudi cities", p: ["Al Ahsa is about 270 km from Doha and Dammam about 340. Riyadh takes a day. All three are popular for long weekends and for cheaper flights."] },
-      { h: "Leaving and returning", p: ["Check your own re-entry rules for Qatar before you go. If you are coming back within a few days, a return booking keeps the same partner and usually makes a car easier to find."] },
+      { h: "Leaving and returning", p: ["Check your own re-entry rules for Qatar before you go. If you are coming back within a few days, a return booking usually makes the car easier to arrange."] },
     ],
     to: ["alahsa", "dammam", "riyadh", "manama", "abudhabi", "dubai", "makkah"],
-    faqs: [{ q: "Can the car collect me at Hamad International Airport?", a: "Yes, for a trip out of Qatar, when the partner's permission covers it. Include your flight number." }],
+    faqs: [{ q: "Can the car collect me at Hamad International Airport?", a: "Yes, for a trip out of Qatar, when the vehicle's permission covers it. Include your flight number." }],
   },
   {
     slug: "kuwait", placeId: "kuwait", name: "Kuwait", title: "Private car from Kuwait to Saudi Arabia and Bahrain",

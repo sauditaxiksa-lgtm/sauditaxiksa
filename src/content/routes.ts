@@ -121,7 +121,7 @@ const mainRoutes: RoutePage[] = [
     vehicle: { id: "suv", why: "Highway comfort and luggage space both matter over ten hours." },
     faqs: [
       { q: "Can we take household goods?", a: "Personal luggage is fine. Commercial quantities, medicines and some electronics can cause a customs delay, so list anything unusual when you book." },
-      { q: "Is one driver enough?", a: "We ask the partner to confirm rest stops or a second driver for this distance, and it is noted on your booking." },
+      { q: "Is one driver enough?", a: "We plan rest stops or a second driver for this distance, and it is noted on your booking." },
     ],
     related: ["jeddah-to-dubai", "riyadh-to-doha", "riyadh-to-bahrain"],
   },
@@ -140,7 +140,7 @@ const mainRoutes: RoutePage[] = [
     vehicle: { id: "suv", why: "Two long days call for space to recline. Groups of seven or more should look at the minibus." },
     faqs: [
       { q: "Can we stay longer in Riyadh?", a: "Yes. If you stop for more than one night, it is normally cheaper to treat it as two separate trips." },
-      { q: "Do you need our passport details in advance?", a: "Cross-border partners have to file a passenger list. We ask for the names and document numbers only after you accept the quote." },
+      { q: "Do you need our passport details in advance?", a: "A passenger list has to be filed for cross-border trips. We ask for the names and document numbers only after you accept the quote." },
     ],
     related: ["riyadh-to-dubai", "jeddah-airport-to-makkah"],
   },
@@ -176,7 +176,7 @@ const mainRoutes: RoutePage[] = [
     vehicle: { id: "suv", why: "Long, straight and sometimes windy. The heavier vehicle is steadier." },
     faqs: [
       { q: "Can I drive on from Kuwait to Iraq with you?", a: "No. We cover Saudi Arabia, Bahrain, the UAE, Qatar, Kuwait and Jordan only." },
-      { q: "Does the driver wait in Kuwait for our return?", a: "For one night, usually. For longer stays the partner may send the car home and back, and prices the return accordingly." },
+      { q: "Does the driver wait in Kuwait for our return?", a: "For one night, usually. For longer stays the car may go home and come back, and the return is priced accordingly." },
     ],
     related: ["dammam-to-bahrain", "riyadh-to-bahrain"],
   },
@@ -211,7 +211,7 @@ const mainRoutes: RoutePage[] = [
     ],
     vehicle: { id: "van", why: "Most requests here are family groups, and the van is the easiest to get in and out of." },
     faqs: [
-      { q: "Can you continue to Makkah afterwards?", a: "Yes. Madinah to Makkah is a separate domestic leg with a local Saudi partner. Request both together and you get one quote." },
+      { q: "Can you continue to Makkah afterwards?", a: "Yes. Madinah to Makkah is a separate domestic leg. Request both together and you get one quote." },
       { q: "Can we carry Zamzam and dates across the border?", a: "Personal quantities are normal. Check Jordanian customs limits if you are carrying more than a few bottles per person." },
     ],
     related: ["jeddah-to-amman", "makkah-to-madinah"],

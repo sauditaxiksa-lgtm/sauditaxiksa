@@ -1,6 +1,7 @@
 import type { Booking } from "./bookings";
 import { refundNote } from "./refund";
 import { site } from "./site";
+import { notice, pick } from "@/content/launch";
 import { placeName } from "@/content/places";
 import { getVehicle } from "@/content/vehicles";
 
@@ -18,8 +19,8 @@ export function statusMessage(b: Booking): { subject: string; body: string } | n
   switch (b.status) {
     case "new":
       return ar
-        ? { subject: `استلمنا طلبك ${b.ref}`, body: `مرحبًا ${b.name}،\nاستلمنا طلبك ${b.ref}: ${route}، ${when}.\nسنراجع التوفر ونرسل لك سعرًا ثابتًا. لا يوجد حجز مؤكد قبل موافقتك على السعر.\nمتابعة الطلب: ${url}` }
-        : { subject: `We have your request ${b.ref}`, body: `Hello ${b.name},\nWe have your request ${b.ref}: ${route}, ${when}.\nWe will check availability and send you a fixed price. Nothing is booked until you accept it.\nFollow your request: ${url}` };
+        ? { subject: `استلمنا طلبك ${b.ref}`, body: `مرحبًا ${b.name}،\nاستلمنا طلبك ${b.ref}: ${route}، ${when}.\n${pick("سنراجع التوفر ونرسل لك سعرًا ثابتًا. لا يوجد حجز مؤكد قبل موافقتك على السعر.", notice.ar.next)}\nمتابعة الطلب: ${url}` }
+        : { subject: `We have your request ${b.ref}`, body: `Hello ${b.name},\nWe have your request ${b.ref}: ${route}, ${when}.\n${pick("We will check availability and send you a fixed price. Nothing is booked until you accept it.", notice.en.next)}\nFollow your request: ${url}` };
     case "quoted":
       return ar
         ? { subject: `السعر الثابت لرحلتك ${b.ref}`, body: `مرحبًا ${b.name}،\nالسعر الثابت لرحلتك ${route} بتاريخ ${when} هو ${price} للسيارة كاملة، وصالح حتى ${b.quote_valid_until}.\n${refundNote(b)}\nللتفاصيل والموافقة: ${url}` }

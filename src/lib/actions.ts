@@ -2,6 +2,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { serviceOpen } from "@/content/launch";
 import { isCrossBorder, tooClose } from "@/content/places";
 import { bookingSchema, todayInRiyadh } from "./booking-schema";
 import { confirmBooking, createBooking, getBooking, getBookingByToken } from "./bookings";
@@ -41,7 +42,7 @@ export async function acceptQuote(form: FormData) {
   const token = String(form.get("token") ?? ""), quotedAt = String(form.get("quotedAt") ?? "");
   const b = await getBookingByToken(token);
   if (!b) redirect("/");
-  if (b.quote_valid_until >= todayInRiyadh() && (await confirmBooking(b.id, "customer", quotedAt))) {
+  if (serviceOpen && b.quote_valid_until >= todayInRiyadh() && (await confirmBooking(b.id, "customer", quotedAt))) {
     const fresh = (await getBooking(b.id))!;
     await Promise.all([notifyCustomer(fresh), notifyOffice(fresh, "Quote accepted")]);
   }

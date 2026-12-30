@@ -18,7 +18,7 @@ export const corridors: Corridor[] = [
     sections: [
       { h: "What changed in September 2026", p: [
         "Since 6 September 2026, officially licensed taxis from both countries may carry passengers across the causeway. Bahrain's Ministry of Transportation and Telecommunications announced it together with the Saudi Transport General Authority. Vehicles can be no more than five years old.",
-        "The permission belongs to the licensed vehicle, not to the website you book through. We ask the partner for that permission before we confirm your trip." ] },
+        "The permission belongs to the licensed vehicle, not to the website you book through. We make sure the vehicle has that permission before we confirm your trip." ] },
       { h: "Saudi Arabia to Bahrain", p: [
         "Most trips start in Dammam, Al Khobar or Riyadh. Travellers landing at Dammam Airport and continuing to Manama should add their flight number, because the pickup time has to follow the landing rather than the timetable." ] },
       { h: "Bahrain to Saudi Arabia", p: [
@@ -27,8 +27,8 @@ export const corridors: Corridor[] = [
         "Thursday evening towards Bahrain, and Saturday night back to Saudi Arabia, are the classic queues. Eid and school holidays are heavier still. For a flight from Bahrain Airport, leave a wide margin." ] },
     ],
     faqs: [
-      { q: "Do I stay in the same car across the causeway?", a: "Normally yes, if the partner's vehicle is permitted to cross. If your trip needs a change of car, we tell you before you accept the quote." },
-      { q: "Is the causeway toll included?", a: "Your quote says so in writing. We ask partners to price the toll in, so there is nothing to settle on the bridge." },
+      { q: "Do I stay in the same car across the causeway?", a: "Normally yes, if the vehicle is permitted to cross. If your trip needs a change of car, we tell you before you accept the quote." },
+      { q: "Is the causeway toll included?", a: "Your quote says so in writing. When the toll is priced in, there is nothing to settle on the bridge." },
     ],
   },
   {
@@ -44,11 +44,11 @@ export const corridors: Corridor[] = [
       { h: "UAE to Saudi Arabia", p: [
         "Leaving early from Dubai puts the border in the late morning and Riyadh in the evening. Visitors need a Saudi visa or residency before they set out. A GCC resident in the UAE should check eligibility for a Saudi eVisa well ahead of the trip." ] },
       { h: "One car or two", p: [
-        "Not every vehicle may carry paying passengers in both countries. Depending on the partner, you either keep the same car throughout or change to a second one at the border. The quote states which, so you can plan for the luggage." ] },
+        "Not every vehicle may carry paying passengers in both countries. Depending on the permits, you either keep the same car throughout or change to a second one at the border. The quote states which, so you can plan for the luggage." ] },
     ],
     faqs: [
       { q: "Can we continue from the UAE to Oman?", a: "No. We do not arrange trips to or from Oman." },
-      { q: "Will one driver do the whole journey?", a: "Riyadh to Dubai is long enough that rest matters. We ask the partner how the driving is covered, and on Jeddah to Dubai we recommend an overnight stop." },
+      { q: "Will one driver do the whole journey?", a: "Riyadh to Dubai is long enough that rest matters. We plan how the driving is covered, and on Jeddah to Dubai we recommend an overnight stop." },
     ],
   },
   {
@@ -68,7 +68,7 @@ export const corridors: Corridor[] = [
     ],
     faqs: [
       { q: "Is there a direct road from Qatar to Bahrain?", a: "No. The drive goes through Salwa, eastern Saudi Arabia and the King Fahd Causeway, which means two borders." },
-      { q: "Can the car take us to Hamad International Airport?", a: "Yes, if the partner's permission covers it. Tell us the flight time and we work back from it with border time included." },
+      { q: "Can the car take us to Hamad International Airport?", a: "Yes, if the vehicle's permission covers it. Tell us the flight time and we work back from it with border time included." },
     ],
   },
   {
@@ -82,7 +82,7 @@ export const corridors: Corridor[] = [
     ],
     sections: [
       { h: "Saudi Arabia to Kuwait", p: [
-        "The coastal road from Dammam passes Jubail and Al Khafji and takes about four and a half hours. From Riyadh, partners choose the crossing on the day according to the queues." ] },
+        "The coastal road from Dammam passes Jubail and Al Khafji and takes about four and a half hours. From Riyadh, the driver chooses the crossing on the day according to the queues." ] },
       { h: "Kuwait to Saudi Arabia", p: [
         "Families from Kuwait often drive to Madinah first, then Makkah, and return by the same road. Booking the legs together matters here, because the vehicle that brings you in may not be allowed to take unrelated passengers home." ] },
       { h: "Seasonal pressure", p: [
@@ -90,7 +90,7 @@ export const corridors: Corridor[] = [
     ],
     faqs: [
       { q: "How long is Kuwait to Makkah by car?", a: "About 1,500 km, so 15 to 16 hours of driving. We recommend breaking it in Qassim or Riyadh." },
-      { q: "Which crossing will we use?", a: "The partner proposes it in the quote and may switch on the day if the other one is moving faster." },
+      { q: "Which crossing will we use?", a: "The quote names it, and the driver may switch on the day if the other one is moving faster." },
     ],
   },
   {
@@ -109,7 +109,7 @@ export const corridors: Corridor[] = [
       { h: "Jordan to Saudi Arabia", p: [
         "Most requests are for Madinah and Makkah. Travellers from Amman should have the Saudi visa or Umrah permit issued before leaving, since it cannot be assumed that anything will be granted at the crossing." ] },
       { h: "Why availability is tighter", p: [
-        "The unified land-transport law agreed between Gulf states does not cover Jordan. Partners depend on bilateral arrangements and need specific approval, so allow several days for us to confirm a vehicle." ] },
+        "The unified land-transport law agreed between Gulf states does not cover Jordan. Trips depend on bilateral arrangements and need specific approval, so allow several days for us to confirm a vehicle." ] },
     ],
     faqs: [
       { q: "Can we stop in Petra or Aqaba?", a: "Usually. Add it to the trip notes: Aqaba uses a different crossing from Amman, which changes the route and the price." },
@@ -126,7 +126,7 @@ export const corridors: Corridor[] = [
       { h: "UAE and Qatar", p: ["Dubai to Doha enters Saudi Arabia at Al Batha and leaves at Salwa. The Saudi section is short, but all travellers still need permission to enter the Kingdom."] },
       { h: "Bahrain with Kuwait, Qatar or the UAE", p: ["Everything by road from Bahrain begins on the King Fahd Causeway. Kuwait is then north along the coast; Qatar and the UAE are south towards Salwa and Al Batha."] },
       { h: "Jordan with the Gulf", p: ["Amman to Dubai is roughly 2,500 km. It is possible, but it is a two or three day journey, and flying is the better answer for most people. We say so when it is."] },
-      { h: "Why these are on request", p: ["A vehicle registered in one Gulf state cannot freely carry paying passengers between two others. We only quote once a partner has confirmed that the exact trip is permitted."] },
+      { h: "Why these are on request", p: ["A vehicle registered in one Gulf state cannot freely carry paying passengers between two others. We only quote once we have confirmed that the exact trip is permitted."] },
     ],
     faqs: [
       { q: "Do I need a Saudi visa just to pass through?", a: "Unless you are a GCC national, plan on needing a valid Saudi visa or transit permission. Check with the Saudi authorities for your nationality before booking." },

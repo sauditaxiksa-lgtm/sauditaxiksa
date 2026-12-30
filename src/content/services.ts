@@ -23,14 +23,14 @@ export const services: Service[] = [
     faqs: [
       { q: "Do you drive between the hotel and the Haram, or on ziyarat tours?", a: "No. Those are local trips. We take you between cities: airport to Makkah, Makkah to Madinah and back to your airport." },
       { q: "Do you provide the Umrah permit or visa?", a: "No. We arrange transport only. Permits are issued through the official Nusuk platform." },
-      { q: "Can we drive to Makkah from Kuwait, Doha or Dubai?", a: "Yes, subject to partner permits. These are long journeys, so we plan at least one overnight stop." },
+      { q: "Can we drive to Makkah from Kuwait, Doha or Dubai?", a: "Yes, subject to permits. These are long journeys, so we plan at least one overnight stop." },
       { q: "How do I book several legs?", a: "Fill in the first leg and list the others, with dates, in the notes. You receive one combined quote." },
     ],
   },
   {
     slug: "intercity", name: "City to city", short: "Between any two Saudi cities, door to door.", photo: "highway", photo2: "riyadh-night",
     title: "Intercity private car between Saudi cities", h1: "From one Saudi city to another",
-    description: "Private car with driver between Riyadh, Jeddah, Dammam, Al Ahsa, Qassim, Hail, Tabuk, Abha, Najran, Jazan, Yanbu and Taif, door to door at a fixed price.",
+    description: "Private car with driver between Riyadh, Jeddah, Dammam, Al Ahsa, Qassim, Hail, Tabuk, Abha, Najran, Jazan, Yanbu and Taif, door to door.",
     intro: "The Kingdom is large and flights do not go everywhere at the hour you need. A private car goes from your door to theirs, with your luggage, at the time you choose.",
     book: "/book?from=riyadh&to=dammam", cta: "Name the two cities",
     sections: [
@@ -53,7 +53,7 @@ export const services: Service[] = [
     book: "/book?vehicle=suv", cta: "Who is travelling?",
     sections: [
       { h: "For executives", p: ["A large SUV is the usual choice, with quiet, water and a phone charger on the list of things we ask for. Send the itinerary, and the driver knows the plan before you sit down."] },
-      { h: "For guests and delegations", p: ["Tell us the vehicle class, dress code and language you want. We ask for them as conditions and confirm in writing what the partner can deliver. If a specific model matters, name it: a promise of 'or similar' is not enough for a state guest."] },
+      { h: "For guests and delegations", p: ["Tell us the vehicle class, dress code and language you want. We confirm in writing what we can deliver. If a specific model matters, name it: a promise of 'or similar' is not enough for a state guest."] },
       { h: "What this is not", p: ["We do not rent out cars by the hour or drive you between meetings inside one city. Every booking goes from one city to another, or over a border."] },
     ],
     routesTitle: "Where chauffeurs are asked for", routes: ["riyadh-to-bahrain", "riyadh-to-doha", "riyadh-to-dubai", "riyadh-to-jeddah"],
@@ -86,14 +86,14 @@ export const services: Service[] = [
     intro: "You sit in the back with the children and someone else watches the road. The car is yours for the trip, so it stops when a three-year-old says so.",
     book: "/book", cta: "Travelling with children?",
     sections: [
-      { h: "Child seats", p: ["Enter the number of seats in the form and the ages in the notes. A baby seat and a booster are different things, and the partner has to bring the right one. The quote confirms them."] },
+      { h: "Child seats", p: ["Enter the number of seats in the form and the ages in the notes. A baby seat and a booster are different things, and the right one has to be in the car. The quote confirms them."] },
       { h: "Stops", p: ["On a long drive we expect one every two hours, and they are included. A longer visit, for lunch with relatives or an afternoon somewhere, should be in the request so the driver's time is covered."] },
       { h: "Privacy", p: ["The car is only for your family. No other passengers join on the way. You can ask for a woman driver in the notes. They are few, so we confirm before you accept."] },
     ],
     routesTitle: "Popular with families", routes: ["riyadh-to-al-ahsa", "jeddah-to-taif", "jeddah-to-abha", "riyadh-to-bahrain"],
     faqs: [
       { q: "Which car for two adults and three children?", a: "The family van if two or more of them need child seats. Otherwise the large SUV." },
-      { q: "Can we bring a pet?", a: "Ask first. Some partners accept pets in a carrier. Crossing a border with one needs import papers." },
+      { q: "Can we bring a pet?", a: "Ask first. It may be possible in a carrier. Crossing a border with one needs import papers." },
     ],
   },
   {

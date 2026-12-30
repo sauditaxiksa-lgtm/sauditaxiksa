@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AdminBar } from "@/components/AdminBar";
 import { Facts, TripFacts } from "@/components/TripFacts";
+import { serviceOpen } from "@/content/launch";
 import { isCrossBorder } from "@/content/places";
 import { assignAction, cancelAction, completeAction, confirmAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/auth";
@@ -53,7 +54,8 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
               <button className="btn btn-line">Send email</button></form>
               : <p className="text-soft">This customer gave no email address. Use WhatsApp.</p>}
           </Card>
-          {(b.status === "new" || b.status === "quoted") && <>
+          {!serviceOpen && (b.status === "new" || b.status === "quoted") && <Card title="Requests only for now"><p className="text-soft">The site tells customers that trips have not started. Prices and bookings can be sent once the service is opened.</p></Card>}
+          {serviceOpen && (b.status === "new" || b.status === "quoted") && <>
             <Card title="Ask partners for a price">
               {usable.length ? <ul>{usable.map(({ p }) => <li key={p.id} className="flex items-center justify-between gap-4 border-t border-line py-2.5"><span>{p.name}<span className="block text-sm text-soft">Licence until {p.licence_expiry}</span></span><a className="link" target="_blank" rel="noopener noreferrer" href={waLink(partnerMessage(b), p.phone)}>Ask on WhatsApp</a></li>)}</ul>
                 : <p className="text-soft">No active partner is cleared for this corridor on this date. Add one, or update its corridors and licence, under Partners.</p>}

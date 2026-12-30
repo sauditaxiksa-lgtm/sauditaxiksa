@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { tripDict } from "@/content/trip-dict";
 import { acceptQuote } from "@/lib/actions";
+import { serviceOpen } from "@/content/launch";
 import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBookingByToken } from "@/lib/bookings";
 import { href } from "@/lib/links";
@@ -28,7 +29,7 @@ export default async function Page({ params }: PageProps<"/trip/[token]">) {
             <p className="text-soft">{t.price}</p>
             <p className="mt-1 text-4xl font-medium text-brand"><bdi dir="ltr">{money(b.quote_amount, b.quote_currency)}</bdi></p>
             {b.quote_includes && <><h2 className="mt-5 text-lg">{t.includes}</h2><p className="mt-1 whitespace-pre-line">{b.quote_includes}</p></>}
-            {b.status === "quoted" && !expired && (
+            {serviceOpen && b.status === "quoted" && !expired && (
               <form action={acceptQuote} className="mt-6">
                 <input type="hidden" name="token" value={b.token} />
                 <input type="hidden" name="quotedAt" value={b.quoted_at} />

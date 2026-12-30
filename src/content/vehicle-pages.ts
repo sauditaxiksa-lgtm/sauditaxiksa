@@ -8,7 +8,7 @@ export type VehiclePage = {
 export const vehiclePages: VehiclePage[] = [
   {
     slug: "sedan", id: "sedan", title: "Private sedan with driver for intercity trips", h1: "Sedan with driver",
-    description: "Private sedan with driver for one to three people between Saudi cities and to Bahrain or Doha. Toyota Camry, Ford Taurus or similar. Fixed price per car.",
+    description: "Private sedan with driver for one to three people between Saudi cities and to Bahrain or Doha. Toyota Camry, Ford Taurus or similar. The whole car is yours.",
     intro: "The right size for one, two or three people travelling light. It costs the least of the five classes, and on a smooth motorway you give up very little.",
     sections: [
       { h: "How people and bags fit", p: ["Two in the back and one in front, with three large suitcases in the boot. A fourth adult fits, but then two suitcases is the limit. If everyone brings a large bag and a carry-on, take the SUV."] },
@@ -24,12 +24,12 @@ export const vehiclePages: VehiclePage[] = [
   },
   {
     slug: "large-suv", id: "suv", title: "Private large SUV with driver: GMC Yukon XL class", h1: "Large SUV with driver",
-    description: "Private GMC Yukon XL class SUV with driver for up to six people. The usual choice for Dubai, Doha, Kuwait and long family drives. Fixed price per car.",
+    description: "Private GMC Yukon XL class SUV with driver for up to six people. The usual choice for Dubai, Doha, Kuwait and long family drives. The whole car is yours.",
     intro: "The car people choose when the drive is long. High, quiet and wide, with room for six people, or for four people and everything they own.",
     sections: [
       { h: "Seats against suitcases", p: ["With all three rows in use, there is space for about six medium cases. With the third row folded, four people can bring as much as they like. Tell us which layout you need."] },
       { h: "On long and mountain roads", p: ["Its weight keeps it steady in the wind on the Kuwait and Al Batha roads, and it has the power for the climbs to Taif and Abha."] },
-      { h: "For VIP guests", p: ["It is also the usual car for executives and official guests. Ask for a black vehicle, a named model or a dress code in the notes, and the quote says what the partner can guarantee."] },
+      { h: "For VIP guests", p: ["It is also the usual car for executives and official guests. Ask for a black vehicle, a named model or a dress code in the notes, and the quote says what we can guarantee."] },
     ],
     good: ["Cross-border trips of five hours or more", "Families of four to six", "Executives and guests"],
     not: ["Elderly passengers who find a high step difficult", "Seven people or more"],
@@ -80,13 +80,13 @@ export const vehiclePages: VehiclePage[] = [
     sections: [
       { h: "Give us more notice", p: ["There are fewer of these than there are cars. Ten days is a fair lead time between Saudi cities. For a trip across a border, or in Ramadan, ask a month ahead."] },
       { h: "Roads it cannot take", p: ["Some mountain roads, Al Hada near Taif among them, are not open to large vehicles. We plan the route around that, and the travel time follows the longer road."] },
-      { h: "Group leaders", p: ["Send one list with names, passport numbers and phone numbers once the quote is accepted. The driver and the partner work from the same list as you do."] },
+      { h: "Group leaders", p: ["Send one list with names, passport numbers and phone numbers once the quote is accepted. The driver works from the same list as you do."] },
     ],
     good: ["Umrah groups of 12 to 20", "Conference and event delegations", "School and university groups"],
     not: ["Last-minute trips", "Narrow streets around hotels near the Haram"],
     routes: ["makkah-to-madinah", "jeddah-airport-to-makkah", "jeddah-airport-to-madinah"],
     faqs: [
-      { q: "Can we cross borders in a coach?", a: "Sometimes. Passenger lists and permits are stricter for larger vehicles, so we only quote once the partner confirms it." },
+      { q: "Can we cross borders in a coach?", a: "Sometimes. Passenger lists and permits are stricter for larger vehicles, so we only quote once we have checked it." },
       { q: "Do you have 50-seat coaches?", a: "They are not one of our classes. For more than 20 people, tell us the number and we will say whether several vehicles make sense." },
     ],
   },

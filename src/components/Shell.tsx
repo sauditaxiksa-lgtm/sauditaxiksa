@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { content } from "@/content";
+import { notice, serviceOpen } from "@/content/launch";
 import { ui } from "@/content/ui";
 import { getVehicle } from "@/content/vehicles";
 import { dicts } from "@/content/dict";
@@ -27,6 +28,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
   const col = "mb-3 font-medium text-white", a = "inline-block py-1 text-white/80 hover:text-white hover:underline";
   return (
     <>
+      {!serviceOpen && <p className="no-print bg-brand px-5 py-2.5 text-center text-[.95rem] text-white">{notice[locale].bar}</p>}
       <Header locale={locale} groups={navFor(locale)} />
       <main className="flex-1">{children}</main>
       <footer className="no-print bg-brand text-[.95rem] text-white/80">
