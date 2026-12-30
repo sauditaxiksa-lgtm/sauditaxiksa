@@ -5,8 +5,8 @@ import { findRoutePage } from "@/content/routes";
 import { ui } from "@/content/ui";
 import { href } from "@/lib/links";
 
-/** Destinations from one place: distance, whether a border is crossed, and the best page to open. */
-export function TripList({ from, to, locale }: { from: string; to: string[]; locale: Locale }) {
+/** Destinations from one place, or with `arriving` the cities people come from: distance, whether a border is crossed, and the best page to open. */
+export function TripList({ from, to, locale, arriving }: { from: string; to: string[]; locale: Locale; arriving?: boolean }) {
   const t = ui[locale];
   return (
     <ul className="border-t-2 border-brand">
@@ -18,7 +18,7 @@ export function TripList({ from, to, locale }: { from: string; to: string[]; loc
             <span className="text-lg font-medium">{page ? <Link className="text-brand hover:underline" href={href(locale, `/routes/${page.slug}`)}>{name}</Link> : name}</span>
             <span className="text-end text-soft sm:text-start">{t.km(findRoute(from, id)!.km.toLocaleString("en-US"))}</span>
             <span className="text-soft">{corridor ? <Link className="link" href={href(locale, `/cross-border/${corridor.slug}`)}>{t.borderLink}</Link> : t.noBorder}</span>
-            <Link href={href(locale, `/book?from=${from}&to=${id}`)} className="btn btn-line min-h-11! justify-self-end">{t.aPrice}<span className="sr-only"> {t.to} {name}</span></Link>
+            <Link href={href(locale, arriving ? `/book?from=${id}&to=${from}` : `/book?from=${from}&to=${id}`)} className="btn btn-line min-h-11! justify-self-end">{t.aPrice}<span className="sr-only"> {arriving ? `${name} ${t.to} ${placeName(from, locale)}` : `${t.to} ${name}`}</span></Link>
           </li>
         );
       })}

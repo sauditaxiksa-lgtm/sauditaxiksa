@@ -77,6 +77,21 @@ const schema = [
     text TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS events_booking ON events(booking_id)`,
+  `CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    booking_id INTEGER NOT NULL UNIQUE REFERENCES bookings(id),
+    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    body TEXT NOT NULL,
+    author TEXT NOT NULL,
+    locale TEXT NOT NULL,
+    from_id TEXT NOT NULL,
+    to_id TEXT NOT NULL,
+    trip_date TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    hidden_reason TEXT NOT NULL DEFAULT '',
+    reply TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS attempts (key TEXT NOT NULL, at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS attempts_key ON attempts(key, at)`,
 ];

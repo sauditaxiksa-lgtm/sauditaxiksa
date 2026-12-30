@@ -1,0 +1,302 @@
+import type { Faq } from "./corridors";
+import type { PhotoId } from "./photos";
+import type { Locale } from "./places";
+
+/** Places to see: name, what it is, how long to allow. */
+type Sight = [name: string, text: string, time: string];
+export type GuideText = {
+  name: string; title: string; h1: string; description: string; intro: string; days: string; season: string; around: string;
+  sights: Sight[]; plan: [when: string, what: string][]; know: { h: string; p: string[] }[]; faqs: Faq[];
+};
+export type Guide = { slug: string; placeId: string; photo: PhotoId; second?: PhotoId; /** Cities people come from. */ from: string[]; en: GuideText; ar: GuideText };
+
+/** Opening hours and prices are left out on purpose: they change, and a wrong one spoils somebody's day. */
+export const guides: Guide[] = [
+  {
+    slug: "alula", placeId: "alula", photo: "alula", second: "hejaz-station", from: ["madinah", "med", "yanbu", "hail", "tabuk", "jeddah"],
+    en: {
+      name: "AlUla", title: "Things to do in AlUla: Hegra, Old Town and more", h1: "Things to do in AlUla", description: "What to see in AlUla, how many days you need, when to go and how Hegra tickets work. With a two-day plan and the roads in from Madinah, Tabuk and Hail.",
+      intro: "Nabataean tombs, a mud-brick old town and sandstone cliffs in one valley. Two full days cover the main sights without rushing.", days: "2 to 3 days", season: "October to April", around: "Official tours and local taxis",
+      sights: [
+        ["Hegra", "More than a hundred tombs cut into the rock by the Nabataeans, who also built Petra. It was the first UNESCO World Heritage Site in Saudi Arabia. You visit on an official tour with a time slot.", "Half a day"],
+        ["AlUla Old Town", "A maze of several hundred mud-brick houses below a small castle, lived in until the 1980s. The restored street beside it has cafés and shops, and is at its best in the evening.", "2 hours"],
+        ["Elephant Rock", "A sandstone arch about 50 metres high that looks like an elephant with its trunk to the ground. Come before sunset, when the rock turns red.", "1 to 2 hours"],
+        ["Dadan and Jabal Ikmah", "The capital of kingdoms older than Hegra, with lion tombs high on the cliff, and a nearby canyon covered in ancient inscriptions.", "Half a day"],
+        ["Maraya", "A concert hall covered in mirrors that seems to vanish into the desert. The outside is the attraction; going in depends on events and bookings.", "1 hour"],
+      ],
+      plan: [["Day 1", "Arrive in daylight and settle in. Elephant Rock before sunset, then dinner in the Old Town."], ["Day 2", "Hegra in the morning slot. Rest through the hot hours, then Dadan and Jabal Ikmah."], ["Day 3, if you have it", "Maraya and a viewpoint over the valley, then the road to Madinah, Tabuk or Hail."]],
+      know: [
+        { h: "Book Hegra before you book anything else", p: ["Tickets are sold for a fixed time on the official Experience AlUla website, and good slots go early in the cool season. You cannot drive your own car around inside the site. Check on the same website that the places you want are open, because some close for conservation work."] },
+        { h: "When to go", p: ["From October to April the days are mild and the nights can be cold, so bring a jacket. In summer it is often above 40 degrees and tours move to the early morning and evening."] },
+      ],
+      faqs: [
+        { q: "How many days do you need in AlUla?", a: "Two full days are enough for Hegra, the Old Town, Elephant Rock and Dadan. A third day lets you slow down or walk." },
+        { q: "Can you visit AlUla as a day trip from Madinah?", a: "It is possible but tiring, with about four hours of driving each way. One night is far better, because the best light is in the early morning and late afternoon." },
+        { q: "Can non-Muslims visit AlUla?", a: "Yes. AlUla and Hegra are open to everyone." },
+      ],
+    },
+    ar: {
+      name: "العُلا", title: "أماكن سياحية في العُلا: الحِجر والبلدة القديمة", h1: "أفضل الأماكن السياحية في العُلا", description: "ماذا تزور في العُلا وكم يومًا تحتاج ومتى تذهب وكيف تحجز تذاكر الحِجر، مع خطة ليومين والطرق من المدينة المنورة وتبوك وحائل.",
+      intro: "مقابر نبطية وبلدة طينية قديمة وجبال رملية في وادٍ واحد. يومان كاملان يكفيان لأهم المواقع دون استعجال.", days: "من يومين إلى 3 أيام", season: "من أكتوبر إلى أبريل", around: "جولات رسمية وسيارات أجرة محلية",
+      sights: [
+        ["الحِجر (مدائن صالح)", "أكثر من مئة مقبرة نحتها الأنباط في الصخر، وهم بناة البتراء أيضًا. وهو أول موقع سعودي في قائمة اليونسكو للتراث العالمي. الزيارة ضمن جولة رسمية بموعد محدد.", "نصف يوم"],
+        ["بلدة العُلا القديمة", "أزقة ومئات البيوت الطينية أسفل قلعة صغيرة، ظلت مسكونة حتى ثمانينيات القرن الماضي. بجوارها شارع مرمم فيه مقاهٍ ومتاجر، وأجمل أوقاته المساء.", "ساعتان"],
+        ["جبل الفيل", "قوس من الحجر الرملي ارتفاعه نحو 50 مترًا يشبه فيلًا يمد خرطومه إلى الأرض. تعال قبل الغروب حين يحمرّ الصخر.", "من ساعة إلى ساعتين"],
+        ["دادان وجبل عكمة", "عاصمة ممالك أقدم من الحِجر، فيها مقابر الأسود في أعلى الجبل، وبالقرب منها وادٍ تغطي صخوره نقوش قديمة.", "نصف يوم"],
+        ["مرايا", "قاعة مغطاة بالمرايا تكاد تختفي في الصحراء. منظرها من الخارج هو المقصد، أما الدخول فبحسب الفعاليات والحجوزات.", "ساعة"],
+      ],
+      plan: [["اليوم الأول", "الوصول نهارًا والاستقرار في السكن. جبل الفيل قبل الغروب ثم العشاء في البلدة القديمة."], ["اليوم الثاني", "الحِجر في موعد صباحي. راحة وقت الحر، ثم دادان وجبل عكمة."], ["اليوم الثالث إن توفر", "مرايا وإطلالة على الوادي، ثم الطريق إلى المدينة المنورة أو تبوك أو حائل."]],
+      know: [
+        { h: "احجز الحِجر قبل أي شيء آخر", p: ["تُباع التذاكر بموعد محدد في الموقع الرسمي Experience AlUla، وتنفد المواعيد الجيدة مبكرًا في موسم الاعتدال. ولا يمكنك التجول بسيارتك داخل الموقع. وتأكد من الموقع نفسه أن الأماكن التي تريدها مفتوحة، فبعضها يُغلق لأعمال الترميم."] },
+        { h: "متى تذهب", p: ["من أكتوبر إلى أبريل يعتدل النهار وقد يبرد الليل، فأحضر سترة. وفي الصيف تتجاوز الحرارة 40 درجة كثيرًا، وتنتقل الجولات إلى الصباح الباكر والمساء."] },
+      ],
+      faqs: [
+        { q: "كم يومًا تحتاج في العُلا؟", a: "يومان كاملان يكفيان للحِجر والبلدة القديمة وجبل الفيل ودادان. واليوم الثالث لمن يريد الهدوء أو المشي." },
+        { q: "هل يمكن زيارة العُلا في يوم واحد من المدينة المنورة؟", a: "ممكن لكنه متعب، فالقيادة نحو أربع ساعات في كل اتجاه. ليلة واحدة أفضل بكثير لأن أجمل ضوء في الصباح الباكر وآخر النهار." },
+        { q: "هل العُلا مفتوحة لغير المسلمين؟", a: "نعم، العُلا والحِجر مفتوحان للجميع." },
+      ],
+    },
+  },
+  {
+    slug: "taif", placeId: "taif", photo: "taif", second: "highway", from: ["makkah", "jeddah", "jed", "riyadh", "abha", "madinah"],
+    en: {
+      name: "Taif", title: "Things to do in Taif: roses, Al Hada, Al Shafa", h1: "Things to do in Taif", description: "What to see in Taif: the rose farms, Al Hada and Al Shafa mountains and the old souq. Best months, a two-day plan and the road up from Makkah and Jeddah.",
+      intro: "The summer city of the west coast, about 1,800 metres up. People come for cool air, roses, fruit and mountain views.", days: "1 to 2 days", season: "March to October", around: "Local taxi or ride app",
+      sights: [
+        ["Rose farms and distilleries", "Taif's pink roses are picked at dawn and boiled into rose water and oil. The harvest runs from about late March to the end of April. Several family distilleries show visitors how it is done.", "2 hours"],
+        ["Al Hada", "The edge of the mountain, with wide views over the road that winds down towards Makkah. A cable car runs from here to the valley floor.", "2 to 3 hours"],
+        ["Al Shafa", "Higher and cooler than the city, with terraced farms, fruit stalls and viewpoints. Afternoons often bring cloud.", "Half a day"],
+        ["Shubra Palace", "A white palace from 1905 with carved wooden windows, later turned into the city's museum.", "1 hour"],
+        ["The old souq", "The market in the centre, good for rose products, honey, spices and gold. Busiest after the evening prayer.", "1 to 2 hours"],
+      ],
+      plan: [["Day 1", "Come up by Al Hada in the morning and stop at the viewpoints. Shubra Palace in the afternoon, the old souq at night."], ["Day 2", "A rose distillery early, in season, then lunch and fresh air in Al Shafa before you leave."]],
+      know: [
+        { h: "Check before you go", p: ["The Al Hada cable car and Shubra Palace both close at times for repairs. Phone or look at their pages on the day. If the mountain road at Al Hada is shut, traffic uses the longer As Sayl road."] },
+        { h: "Combining Taif with Umrah", p: ["There is a miqat on both roads from Taif to Makkah, so Taif fits well before an Umrah. Tell us when you book, and time for ihram is planned in."] },
+      ],
+      faqs: [
+        { q: "When is the rose season in Taif?", a: "Usually from late March to the end of April. The exact weeks depend on the weather each year." },
+        { q: "Is one day enough for Taif?", a: "From Makkah or Jeddah, one day covers Al Hada and the old souq. Stay a night if you also want Al Shafa or the rose farms at dawn." },
+        { q: "Is Taif cold in winter?", a: "Evenings are, from December to February. Bring a jacket, and expect fog or rain on the mountain roads now and then." },
+      ],
+    },
+    ar: {
+      name: "الطائف", title: "أماكن سياحية في الطائف: الورد والهدا والشفا", h1: "أفضل الأماكن السياحية في الطائف", description: "ماذا تزور في الطائف: مزارع الورد وجبال الهدا والشفا والسوق القديم. أفضل الشهور وخطة ليومين والطريق من مكة وجدة.",
+      intro: "مصيف الساحل الغربي على ارتفاع نحو 1,800 متر. يقصدها الناس للهواء البارد والورد والفاكهة وإطلالات الجبال.", days: "من يوم إلى يومين", season: "من مارس إلى أكتوبر", around: "سيارة أجرة محلية أو تطبيق",
+      sights: [
+        ["مزارع الورد ومعامل التقطير", "يُقطف الورد الطائفي فجرًا ويُقطر لاستخراج ماء الورد ودهنه. الموسم تقريبًا من أواخر مارس إلى نهاية أبريل، وتستقبل عدة معامل عائلية الزوار.", "ساعتان"],
+        ["الهدا", "حافة الجبل بإطلالات واسعة على الطريق المتعرج النازل نحو مكة. ومنها ينطلق التلفريك إلى أسفل الوادي.", "من ساعتين إلى 3 ساعات"],
+        ["الشفا", "أعلى من المدينة وأبرد، فيها مدرجات زراعية وبسطات فاكهة ومطلات. وكثيرًا ما تغطيها السحب بعد الظهر.", "نصف يوم"],
+        ["قصر شبرا", "قصر أبيض من عام 1905 بنوافذ خشبية منقوشة، صار لاحقًا متحف المدينة.", "ساعة"],
+        ["السوق القديم", "سوق وسط البلد لمنتجات الورد والعسل والبهارات والذهب. يزدحم بعد صلاة العشاء.", "من ساعة إلى ساعتين"],
+      ],
+      plan: [["اليوم الأول", "الصعود من طريق الهدا صباحًا والوقوف عند المطلات. قصر شبرا بعد الظهر والسوق القديم ليلًا."], ["اليوم الثاني", "معمل ورد في الصباح الباكر خلال الموسم، ثم الغداء والهواء النقي في الشفا قبل المغادرة."]],
+      know: [
+        { h: "تأكد قبل الذهاب", p: ["يُغلق تلفريك الهدا وقصر شبرا أحيانًا للصيانة، فاتصل أو راجع صفحاتهما في يومك. وإذا أُغلق طريق جبل الهدا تتحول الحركة إلى طريق السيل الأطول."] },
+        { h: "الطائف مع العمرة", p: ["يوجد ميقات على كلا الطريقين من الطائف إلى مكة، لذلك تناسب الطائف أن تكون قبل العمرة. أخبرنا عند الطلب لنحسب وقت الإحرام."] },
+      ],
+      faqs: [
+        { q: "متى موسم الورد في الطائف؟", a: "عادة من أواخر مارس إلى نهاية أبريل. وتختلف الأسابيع بحسب الطقس كل عام." },
+        { q: "هل يكفي يوم واحد للطائف؟", a: "من مكة أو جدة يكفي يوم للهدا والسوق القديم. وابقَ ليلة إن أردت الشفا أو مزارع الورد عند الفجر." },
+        { q: "هل الطائف باردة في الشتاء؟", a: "الأمسيات باردة من ديسمبر إلى فبراير. أحضر سترة، وتوقع ضبابًا أو مطرًا على طرق الجبال أحيانًا." },
+      ],
+    },
+  },
+  {
+    slug: "abha", placeId: "abha", photo: "abha", second: "jazan", from: ["jazan", "najran", "taif", "jeddah", "makkah", "riyadh"],
+    en: {
+      name: "Abha", title: "Things to do in Abha and the Asir mountains", h1: "Things to do in Abha and Asir", description: "What to see around Abha: Rijal Almaa stone village, the Soudah mountains, Al Habala and the old market. Best months, a three-day plan and roads in.",
+      intro: "Green mountains, stone villages and cool summers above 2,000 metres. The sights are spread out, so give the region more than one day.", days: "2 to 3 days", season: "April to October", around: "Local driver or rental car",
+      sights: [
+        ["Rijal Almaa", "A village of tall stone houses, some up to eight storeys, trimmed with white quartz and painted shutters. It once lived from trade between Yemen and the holy cities.", "Half a day"],
+        ["The Soudah mountains", "The highest ground in Saudi Arabia, at about 3,000 metres, with juniper forest and a view down to the Tihamah plain.", "Half a day"],
+        ["Al Habala", "A deserted village on a ledge under a cliff, which its people used to reach by rope. The name comes from the Arabic word for rope.", "Half a day"],
+        ["Al Muftaha", "The old quarter of Abha turned into an arts village, with painted walls and the geometric Asiri style called Al Qatt.", "1 to 2 hours"],
+        ["The Tuesday market", "Abha's traditional market, for honey, basil garlands, silver and mountain clothing.", "1 to 2 hours"],
+      ],
+      plan: [["Day 1", "Arrive before the afternoon fog. Al Muftaha and the market in the centre."], ["Day 2", "Rijal Almaa in the morning, by the steep road down. Back up before dark."], ["Day 3", "Al Habala to the south-east, or the Soudah viewpoints, depending on what is open."]],
+      know: [
+        { h: "Ask what is open", p: ["Cable cars in Asir run by season and stop for wind or maintenance. Parts of the Soudah mountains are a building site for a new resort. Ask your hotel or the Asir tourism office before you plan a day around either."] },
+        { h: "Fog and steep roads", p: ["Fog can cover the high roads within minutes, most often in the afternoon. The road down to Rijal Almaa is very steep, so go with somebody who knows it and leave in the morning."] },
+      ],
+      faqs: [
+        { q: "What is the best month to visit Abha?", a: "June to September for cool air while the rest of the country is hot. That is also the busy season, so book rooms early. April, May and October are quieter." },
+        { q: "How far is Rijal Almaa from Abha?", a: "About 45 km, and more than an hour by car because of the descent." },
+        { q: "Does it rain in Abha in summer?", a: "Often, in short afternoon showers. Mornings are usually clear." },
+      ],
+    },
+    ar: {
+      name: "أبها", title: "أماكن سياحية في أبها وجبال عسير", h1: "أفضل الأماكن السياحية في أبها وعسير", description: "ماذا تزور حول أبها: قرية رجال ألمع وجبال السودة والحبلة والسوق الشعبي. أفضل الشهور وخطة لثلاثة أيام والطرق المؤدية إليها.",
+      intro: "جبال خضراء وقرى حجرية وصيف بارد فوق 2,000 متر. المواقع متباعدة، فخصص للمنطقة أكثر من يوم.", days: "من يومين إلى 3 أيام", season: "من أبريل إلى أكتوبر", around: "سائق محلي أو سيارة مستأجرة",
+      sights: [
+        ["رجال ألمع", "قرية من بيوت حجرية عالية يصل بعضها إلى ثمانية طوابق، تزينها أحجار المرو البيضاء والنوافذ الملونة. عاشت قديمًا على التجارة بين اليمن والحرمين.", "نصف يوم"],
+        ["جبال السودة", "أعلى منطقة في السعودية على ارتفاع نحو 3,000 متر، فيها غابات العرعر وإطلالة على سهل تهامة.", "نصف يوم"],
+        ["الحبلة", "قرية مهجورة على حافة أسفل جرف كان أهلها يصلون إليها بالحبال، ومن هنا جاء اسمها.", "نصف يوم"],
+        ["المفتاحة", "حي قديم في أبها صار قرية للفنون، بجدران ملونة ونقوش القط العسيري الهندسية.", "من ساعة إلى ساعتين"],
+        ["سوق الثلاثاء", "سوق أبها الشعبي للعسل وأطواق الريحان والفضة والملابس الجبلية.", "من ساعة إلى ساعتين"],
+      ],
+      plan: [["اليوم الأول", "الوصول قبل ضباب بعد الظهر، ثم المفتاحة والسوق وسط المدينة."], ["اليوم الثاني", "رجال ألمع صباحًا عبر الطريق المنحدر، والعودة قبل حلول الظلام."], ["اليوم الثالث", "الحبلة في الجنوب الشرقي أو مطلات السودة، بحسب المفتوح منها."]],
+      know: [
+        { h: "اسأل عما هو مفتوح", p: ["يعمل التلفريك في عسير بحسب الموسم ويتوقف بسبب الرياح أو الصيانة. وأجزاء من جبال السودة موقع بناء لمنتجع جديد. اسأل فندقك أو مكتب السياحة في عسير قبل أن تخصص يومًا لأي منهما."] },
+        { h: "الضباب والطرق المنحدرة", p: ["قد يغطي الضباب الطرق العالية خلال دقائق، وغالبًا بعد الظهر. وطريق النزول إلى رجال ألمع شديد الانحدار، فاذهب مع من يعرفه وانطلق صباحًا."] },
+      ],
+      faqs: [
+        { q: "ما أفضل شهر لزيارة أبها؟", a: "من يونيو إلى سبتمبر للجو البارد حين تشتد الحرارة في بقية المملكة. وهو أيضًا موسم الزحام فاحجز السكن مبكرًا. أما أبريل ومايو وأكتوبر فأهدأ." },
+        { q: "كم تبعد رجال ألمع عن أبها؟", a: "نحو 45 كم، وأكثر من ساعة بالسيارة بسبب المنحدر." },
+        { q: "هل تمطر في أبها صيفًا؟", a: "كثيرًا، على شكل زخات قصيرة بعد الظهر. والصباح صافٍ في الغالب." },
+      ],
+    },
+  },
+  {
+    slug: "madinah", placeId: "madinah", photo: "madinah", second: "madinah-umbrellas", from: ["makkah", "jed", "jeddah", "yanbu", "alula", "qassim", "hail", "riyadh"],
+    en: {
+      name: "Madinah", title: "Places to visit in Madinah: a visitor's guide", h1: "Places to visit in Madinah", description: "The Prophet's Mosque, Quba, Uhud, Qiblatain and the Hejaz Railway: what to see in Madinah, how the Rawdah permit works and a two-day plan.",
+      intro: "The second holy city, calmer than Makkah and easy to walk around the mosque. Most visitors stay two or three nights before or after Umrah.", days: "2 to 3 days", season: "November to March", around: "On foot, bus or local taxi",
+      sights: [
+        ["The Prophet's Mosque", "The heart of the city, with the green dome and the great umbrellas that open in the courtyards by day. The Rawdah inside is visited by permit.", "Several visits"],
+        ["Quba Mosque", "The first mosque in Islam, a few kilometres south of the Prophet's Mosque. A walking path joins the two.", "1 to 2 hours"],
+        ["Mount Uhud", "The site of the battle of 625 and the graves of the martyrs, on the north side of the city.", "1 to 2 hours"],
+        ["Qiblatain Mosque", "The mosque of the two prayer directions, where the qibla changed from Jerusalem to Makkah.", "30 minutes"],
+        ["Hejaz Railway Station", "The end of the Ottoman line from Damascus, completed in 1908, with a museum in the old station.", "1 to 2 hours"],
+      ],
+      plan: [["Day 1", "Settle in near the mosque and keep the day for prayer. Go to the courtyards at sunset, when the umbrellas close."], ["Day 2", "Quba early in the morning, then Uhud and Qiblatain before the heat. The railway station in the late afternoon."], ["Day 3, if you have it", "Your Rawdah slot if it falls today, dates from the market, then the road to Makkah."]],
+      know: [
+        { h: "The Rawdah needs a permit", p: ["Visits to the Rawdah are booked in the official Nusuk app, with separate times for men and women. Slots fill quickly in Ramadan and school holidays, so book as soon as your dates are fixed."] },
+        { h: "Who may visit", p: ["The Prophet's Mosque and the central Haram area are for Muslims. Signs on the roads show where the area begins. Other parts of the city are open to everyone."] },
+      ],
+      faqs: [
+        { q: "How many days should I spend in Madinah?", a: "Two nights give time for the mosque, Quba and Uhud. Many pilgrims stay three or more to pray longer." },
+        { q: "How do I get a Rawdah permit?", a: "Through the official Nusuk app, free of charge. Be careful with anyone who offers to sell you one." },
+        { q: "Can you take me to Quba and Uhud?", a: "We do not run tours inside the city. If you travel with us from Madinah to Makkah, you can ask for one stop such as Quba on the way out." },
+      ],
+    },
+    ar: {
+      name: "المدينة المنورة", title: "أماكن للزيارة في المدينة المنورة: دليل الزائر", h1: "أماكن للزيارة في المدينة المنورة", description: "المسجد النبوي وقباء وأُحد والقبلتان وسكة حديد الحجاز: ماذا تزور في المدينة المنورة وكيف تحصل على تصريح الروضة، مع خطة ليومين.",
+      intro: "أهدأ من مكة ويسهل المشي فيها حول المسجد النبوي. يبقى معظم الزوار ليلتين أو ثلاثًا قبل العمرة أو بعدها.", days: "من يومين إلى 3 أيام", season: "من نوفمبر إلى مارس", around: "مشيًا أو بالحافلة أو سيارة أجرة محلية",
+      sights: [
+        ["المسجد النبوي", "قلب المدينة بقبته الخضراء والمظلات الكبيرة التي تُفتح في الساحات نهارًا. وزيارة الروضة الشريفة تكون بتصريح.", "زيارات متعددة"],
+        ["مسجد قباء", "أول مسجد في الإسلام، على بعد بضعة كيلومترات جنوب المسجد النبوي، ويصل بينهما ممشى.", "من ساعة إلى ساعتين"],
+        ["جبل أُحد", "موقع الغزوة في السنة الثالثة للهجرة ومقبرة الشهداء، شمال المدينة.", "من ساعة إلى ساعتين"],
+        ["مسجد القبلتين", "المسجد الذي ارتبط بتحويل القبلة من بيت المقدس إلى مكة.", "30 دقيقة"],
+        ["محطة سكة حديد الحجاز", "نهاية الخط العثماني القادم من دمشق والمكتمل عام 1908، وفي المحطة القديمة متحف.", "من ساعة إلى ساعتين"],
+      ],
+      plan: [["اليوم الأول", "الاستقرار قرب المسجد وتخصيص اليوم للصلاة. واذهب إلى الساحات عند الغروب حين تُغلق المظلات."], ["اليوم الثاني", "قباء في الصباح الباكر، ثم أُحد والقبلتان قبل اشتداد الحر. ومحطة الحجاز في آخر النهار."], ["اليوم الثالث إن توفر", "موعد الروضة إن كان في هذا اليوم، وشراء التمر من السوق، ثم الطريق إلى مكة."]],
+      know: [
+        { h: "الروضة الشريفة تحتاج إلى تصريح", p: ["تُحجز زيارة الروضة في تطبيق نُسك الرسمي بأوقات منفصلة للرجال والنساء. وتمتلئ المواعيد سريعًا في رمضان والإجازات، فاحجز فور تحديد تاريخك."] },
+        { h: "من يمكنه الزيارة", p: ["المسجد النبوي ومنطقة الحرم المركزية للمسلمين، وتبين اللوحات على الطرق بداية المنطقة. وبقية المدينة مفتوحة للجميع."] },
+      ],
+      faqs: [
+        { q: "كم يومًا أقضي في المدينة المنورة؟", a: "ليلتان تكفيان للمسجد النبوي وقباء وأُحد. ويبقى كثير من المعتمرين ثلاث ليالٍ أو أكثر." },
+        { q: "كيف أحصل على تصريح الروضة؟", a: "من خلال تطبيق نُسك الرسمي مجانًا. واحذر ممن يعرض بيع التصاريح." },
+        { q: "هل توصلوننا إلى قباء وأُحد؟", a: "لا ننظم جولات داخل المدينة. لكن إذا سافرت معنا من المدينة إلى مكة يمكنك طلب توقف واحد مثل قباء عند الخروج." },
+      ],
+    },
+  },
+  {
+    slug: "bahrain", placeId: "manama", photo: "bahrain", second: "causeway", from: ["khobar", "dammam", "alahsa", "riyadh", "jeddah", "doha", "kuwait"],
+    en: {
+      name: "Bahrain", title: "Things to do in Bahrain: a guide from Saudi", h1: "Things to do in Bahrain", description: "What to see in Bahrain on a day trip or weekend from Saudi Arabia: the fort, Al Fateh Mosque, Muharraq and the souq. With causeway timing and a plan.",
+      intro: "A small island country at the other end of the King Fahd Causeway. The main sights are close together, so even one day shows you a lot.", days: "1 to 2 days", season: "November to March", around: "Local taxi or ride app",
+      sights: [
+        ["Qal'at al-Bahrain", "A fort by the sea on a mound that holds four thousand years of settlement, listed by UNESCO. There is a museum beside it. Late afternoon is the best time.", "2 hours"],
+        ["Bahrain National Museum", "The island's story from the Dilmun burial mounds to the pearl trade, on the waterfront in Manama.", "2 hours"],
+        ["Al Fateh Grand Mosque", "One of the largest mosques in the region. Visitors of any faith are welcome outside prayer times, with modest dress, and not on Fridays.", "1 hour"],
+        ["The Pearling Path in Muharraq", "A walk of about 3 km through the old pearl merchants' quarter, with restored houses and small squares, also listed by UNESCO.", "Half a day"],
+        ["Bab Al Bahrain and Manama Souq", "The old gateway to the market, with spices, gold, textiles and simple places to eat behind it.", "2 hours"],
+      ],
+      plan: [["One day", "Cross early. National Museum and Al Fateh in the morning, lunch in the souq, the fort before sunset, then back over the causeway."], ["A second day", "Muharraq on foot in the morning. The Tree of Life in the southern desert if you have the afternoon."]],
+      know: [
+        { h: "Timing the causeway", p: ["Queues build on Thursday evening and Friday towards Bahrain, and on Saturday evening back to Saudi Arabia. Early morning in the middle of the week is easiest."] },
+        { h: "Papers", p: ["Everybody needs a passport, or a GCC national ID, and any visa for Bahrain. Residents of Saudi Arabia should also check that their exit and re-entry permission is valid. Look at the official Bahrain eVisa website for your nationality."] },
+        { h: "Summer visits", p: ["Some heritage houses in Muharraq close or shorten their hours in July and August. Check with the Bahrain culture authority before you go."] },
+      ],
+      faqs: [
+        { q: "Can you visit Bahrain from Saudi Arabia in one day?", a: "Yes. From Al Khobar or Dammam it is a common day trip. Leave early and allow time for both border checks." },
+        { q: "Can non-Muslims visit Al Fateh Mosque?", a: "Yes, outside prayer times and not on Fridays. The mosque lends clothing to visitors who need it." },
+        { q: "Will the car take us around Bahrain?", a: "No. We bring you to your address in Bahrain and collect you for the way back. Inside the country, use a local taxi." },
+      ],
+    },
+    ar: {
+      name: "البحرين", title: "أماكن سياحية في البحرين: دليل القادم من السعودية", h1: "أفضل الأماكن السياحية في البحرين", description: "ماذا تزور في البحرين في يوم أو عطلة من السعودية: القلعة وجامع الفاتح والمحرق والسوق، مع أوقات الجسر وخطة جاهزة.",
+      intro: "دولة صغيرة في الطرف الآخر من جسر الملك فهد. أهم المواقع متقاربة، فحتى يوم واحد يريك الكثير.", days: "من يوم إلى يومين", season: "من نوفمبر إلى مارس", around: "سيارة أجرة محلية أو تطبيق",
+      sights: [
+        ["قلعة البحرين", "قلعة على البحر فوق تل يحمل آثار أربعة آلاف سنة من السكن، مدرجة في قائمة اليونسكو، وبجوارها متحف. أفضل وقت لها آخر النهار.", "ساعتان"],
+        ["متحف البحرين الوطني", "قصة الجزيرة من مدافن دلمون إلى تجارة اللؤلؤ، على الواجهة البحرية في المنامة.", "ساعتان"],
+        ["جامع الفاتح", "من أكبر المساجد في المنطقة. يرحب بالزوار من كل الأديان خارج أوقات الصلاة بملابس محتشمة، وليس يوم الجمعة.", "ساعة"],
+        ["طريق اللؤلؤ في المحرق", "ممشى نحو 3 كم في حي تجار اللؤلؤ القديم بين بيوت مرممة وساحات صغيرة، وهو أيضًا في قائمة اليونسكو.", "نصف يوم"],
+        ["باب البحرين وسوق المنامة", "مدخل السوق القديم، وخلفه البهارات والذهب والأقمشة ومطاعم شعبية.", "ساعتان"],
+      ],
+      plan: [["يوم واحد", "اعبر الجسر مبكرًا. المتحف الوطني وجامع الفاتح صباحًا، والغداء في السوق، والقلعة قبل الغروب، ثم العودة عبر الجسر."], ["يوم ثانٍ", "المحرق مشيًا في الصباح. وشجرة الحياة في صحراء الجنوب إن توفر وقت بعد الظهر."]],
+      know: [
+        { h: "توقيت الجسر", p: ["يزدحم الجسر مساء الخميس ويوم الجمعة نحو البحرين، ومساء السبت عائدًا إلى السعودية. والصباح الباكر وسط الأسبوع أسهل الأوقات."] },
+        { h: "الوثائق", p: ["يحتاج كل مسافر إلى جواز سفر أو هوية وطنية لمواطني الخليج، وإلى تأشيرة البحرين إن لزمت. وعلى المقيمين في السعودية التأكد من سريان تأشيرة الخروج والعودة. راجع موقع التأشيرة الإلكترونية الرسمي للبحرين بحسب جنسيتك."] },
+        { h: "الزيارة صيفًا", p: ["تُغلق بعض البيوت التراثية في المحرق أو تقلص ساعاتها في يوليو وأغسطس. تأكد من هيئة البحرين للثقافة والآثار قبل الذهاب."] },
+      ],
+      faqs: [
+        { q: "هل يمكن زيارة البحرين من السعودية في يوم واحد؟", a: "نعم، وهي رحلة يومية شائعة من الخبر أو الدمام. انطلق مبكرًا واحسب وقت الإجراءات عند الحدود." },
+        { q: "هل يستطيع غير المسلمين زيارة جامع الفاتح؟", a: "نعم، خارج أوقات الصلاة وليس يوم الجمعة. ويعير الجامع الزوار ملابس مناسبة عند الحاجة." },
+        { q: "هل تتجول بنا السيارة داخل البحرين؟", a: "لا. نوصلك إلى عنوانك في البحرين ونأخذك عند العودة. وداخل البلد استخدم سيارة أجرة محلية." },
+      ],
+    },
+  },
+  {
+    slug: "dubai", placeId: "dubai", photo: "dubai", second: "dubai-night", from: ["riyadh", "dammam", "alahsa", "doha", "manama", "jeddah"],
+    en: {
+      name: "Dubai", title: "Things to do in Dubai: a guide for first visits", h1: "Things to do in Dubai", description: "What to see in Dubai, from Burj Khalifa to the old Creek. A three-day plan, the best months, and how to get there by road from Riyadh, Dammam or Doha.",
+      intro: "Two cities in one: the old trading port on the Creek, and the towers along the coast. Three days let you see both.", days: "3 to 4 days", season: "November to March", around: "Metro, tram and local taxi",
+      sights: [
+        ["Burj Khalifa and the fountain", "At 828 metres, the tallest building in the world. Tickets for the viewing decks are sold by time, and sunset goes first. The fountain show at its foot can be watched for free.", "Half a day"],
+        ["Al Fahidi and the Creek", "Lanes of old wind-tower houses with small museums and cafés. From here a wooden abra crosses the water for a small coin.", "2 to 3 hours"],
+        ["The Gold and Spice Souqs", "The old markets of Deira, on the other side of the Creek. Bargaining is expected. Best in the late afternoon.", "1 to 2 hours"],
+        ["Museum of the Future", "The ring-shaped building covered in Arabic calligraphy, with exhibits about life in the coming decades. Book ahead.", "2 to 3 hours"],
+        ["Palm Jumeirah and the beach", "The island shaped like a palm tree, with viewpoints, restaurants and a water park. The public beaches are nearby.", "Half a day"],
+      ],
+      plan: [["Day 1", "Al Fahidi in the morning, the abra to Deira, and the souqs. An easy evening by the Creek."], ["Day 2", "Museum of the Future, then Dubai Mall, Burj Khalifa before sunset and the fountain after dark."], ["Day 3", "The beach and Palm Jumeirah, or a desert evening with a local operator."]],
+      know: [
+        { h: "Driving or flying from Saudi Arabia", p: ["From Dammam or Al Ahsa the road is a day's drive through the Al Batha and Al Ghuwaifat border. From Riyadh it is a very long day. From Jeddah most people should fly. Our trip planner compares them for your group."] },
+        { h: "Book the famous ones", p: ["Burj Khalifa and the Museum of the Future sell out on weekends and holidays. Buy from their own websites a few days ahead."] },
+      ],
+      faqs: [
+        { q: "How many days are enough for Dubai?", a: "Three full days cover the old town, the towers and the beach. Add one for the desert or for Abu Dhabi." },
+        { q: "Is Dubai too hot in summer?", a: "From June to September it is often above 40 degrees and humid. Malls and museums are cooled, but walking outside is hard in the middle of the day." },
+        { q: "Do I need a visa for Dubai as a resident of Saudi Arabia?", a: "That depends on your nationality and residence permit. Check the official UAE government website before you book." },
+      ],
+    },
+    ar: {
+      name: "دبي", title: "أماكن سياحية في دبي: دليل الزيارة الأولى", h1: "أفضل الأماكن السياحية في دبي", description: "ماذا تزور في دبي من برج خليفة إلى الخور القديم. خطة لثلاثة أيام وأفضل الشهور وكيف تصل برًا من الرياض أو الدمام أو الدوحة.",
+      intro: "مدينتان في مدينة: ميناء التجارة القديم على الخور، والأبراج على الساحل. ثلاثة أيام تكفي لرؤية الاثنتين.", days: "من 3 إلى 4 أيام", season: "من نوفمبر إلى مارس", around: "المترو والترام وسيارات الأجرة المحلية",
+      sights: [
+        ["برج خليفة والنافورة", "أعلى مبنى في العالم بارتفاع 828 مترًا. تُباع تذاكر المطل بحسب الوقت وتنفد مواعيد الغروب أولًا. أما عرض النافورة أسفله فمشاهدته مجانية.", "نصف يوم"],
+        ["الفهيدي والخور", "أزقة بيوت البراجيل القديمة وفيها متاحف صغيرة ومقاهٍ. ومنها تعبر العبرة الخشبية الخور بأجرة زهيدة.", "من ساعتين إلى 3 ساعات"],
+        ["سوق الذهب وسوق التوابل", "أسواق ديرة القديمة على الضفة الأخرى من الخور. المساومة معتادة، وأفضل وقت آخر النهار.", "من ساعة إلى ساعتين"],
+        ["متحف المستقبل", "المبنى الحلقي المغطى بالخط العربي، ومعارضه عن الحياة في العقود القادمة. احجز مسبقًا.", "من ساعتين إلى 3 ساعات"],
+        ["نخلة جميرا والشاطئ", "جزيرة على شكل نخلة فيها مطلات ومطاعم وحديقة مائية، والشواطئ العامة قريبة منها.", "نصف يوم"],
+      ],
+      plan: [["اليوم الأول", "الفهيدي صباحًا ثم العبرة إلى ديرة والأسواق، ومساء هادئ على الخور."], ["اليوم الثاني", "متحف المستقبل ثم دبي مول، وبرج خليفة قبل الغروب، والنافورة بعد حلول الظلام."], ["اليوم الثالث", "الشاطئ ونخلة جميرا، أو أمسية في الصحراء مع منظم محلي."]],
+      know: [
+        { h: "بالسيارة أم بالطائرة من السعودية", p: ["من الدمام أو الأحساء الطريق مسيرة يوم عبر منفذي البطحاء والغويفات. ومن الرياض يوم طويل جدًا. ومن جدة الطائرة أنسب لمعظم الناس. ويقارن مخطط الرحلات لدينا بينها بحسب مجموعتك."] },
+        { h: "احجز المواقع المشهورة", p: ["تنفد تذاكر برج خليفة ومتحف المستقبل في عطلات نهاية الأسبوع والإجازات. اشترها من موقعيهما قبل الزيارة بأيام."] },
+      ],
+      faqs: [
+        { q: "كم يومًا يكفي لدبي؟", a: "ثلاثة أيام كاملة تكفي للمدينة القديمة والأبراج والشاطئ. وأضف يومًا للصحراء أو لأبوظبي." },
+        { q: "هل دبي حارة جدًا في الصيف؟", a: "من يونيو إلى سبتمبر تتجاوز الحرارة 40 درجة كثيرًا مع رطوبة. المراكز والمتاحف مكيفة، لكن المشي في الخارج صعب وقت الظهيرة." },
+        { q: "هل يحتاج المقيم في السعودية إلى تأشيرة لدبي؟", a: "يعتمد ذلك على جنسيتك وإقامتك. راجع الموقع الحكومي الرسمي لدولة الإمارات قبل الحجز." },
+      ],
+    },
+  },
+];
+export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
+export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);
+
+export const guideUi: Record<Locale, { days: string; season: string; around: string; sights: string; plan: string; get: (n: string) => string; getText: string; faq: (n: string) => string; more: string; cta: (n: string) => string; ctaText: string; link: (n: string) => string; note: string }> = {
+  en: {
+    days: "How long", season: "Best months", around: "Getting around", sights: "What to see", plan: "A suggested plan", get: (n) => `Getting to ${n} by private car`, getText: "We drive you from your city to your hotel, and collect you when you leave. We do not run tours inside the city.",
+    faq: (n) => `Questions about visiting ${n}`, more: "Other city guides", cta: (n) => `Ready for ${n}?`, ctaText: "Tell us your city and date. You see one price for the whole car before you decide.",
+    link: (n) => `What to see in ${n}`, note: "Opening hours and tickets change. Check the official website of each place before you go.",
+  },
+  ar: {
+    days: "المدة", season: "أفضل الشهور", around: "التنقل", sights: "ماذا تزور", plan: "خطة مقترحة", get: (n) => `الوصول إلى ${n} بسيارة خاصة`, getText: "نوصلك من مدينتك إلى فندقك ونأخذك عند المغادرة. ولا ننظم جولات داخل المدينة.",
+    faq: (n) => `أسئلة عن زيارة ${n}`, more: "أدلة مدن أخرى", cta: (n) => `مستعد لزيارة ${n}؟`, ctaText: "أخبرنا بمدينتك وتاريخك، ويصلك سعر واحد للسيارة كاملة قبل أن تقرر.",
+    link: (n) => `ماذا تزور في ${n}`, note: "تتغير أوقات العمل والتذاكر. راجع الموقع الرسمي لكل مكان قبل الذهاب.",
+  },
+};

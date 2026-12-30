@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReviewBox } from "@/components/ReviewBox";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { tripDict } from "@/content/trip-dict";
 import { acceptQuote } from "@/lib/actions";
@@ -9,12 +10,13 @@ import { getBookingByToken } from "@/lib/bookings";
 import { href } from "@/lib/links";
 import { money, routeLabel } from "@/lib/messages";
 import { refundNote } from "@/lib/refund";
+import { getReviewFor } from "@/lib/reviews";
 import { site, waLink } from "@/lib/site";
 
-export default async function Page({ params }: PageProps<"/trip/[token]">) {
+export default async function Page({ params, searchParams }: PageProps<"/trip/[token]">) {
   const b = await getBookingByToken((await params).token);
   if (!b) notFound();
-  const t = tripDict[b.locale];
+  const t = tripDict[b.locale], review = b.status === "completed" ? await getReviewFor(b.id) : null, invalid = (await searchParams).review === "invalid";
   const expired = b.status === "quoted" && b.quote_valid_until < todayInRiyadh();
   const showDriver = b.status === "assigned" || b.status === "completed";
   return (
@@ -42,6 +44,7 @@ export default async function Page({ params }: PageProps<"/trip/[token]">) {
           </section>
         )}
         {showDriver && <section className="mt-8"><Facts items={[[t.driver, b.driver_name], [t.phone, b.driver_phone, true], [t.vehicle, b.vehicle_model], [t.plate, b.plate, true]]} /></section>}
+        {b.status === "completed" && <ReviewBox b={b} review={review} invalid={invalid} />}
         {site.whatsapp && <a className="btn btn-line mt-8" href={waLink(`${b.ref}: `)}>{t.wa}</a>}
       </div>
       <section>

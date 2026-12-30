@@ -10,6 +10,7 @@ import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking
 import { clientKey } from "./client-key";
 import { underLimit } from "./db";
 import { notifyCustomer, replyToCustomer } from "./notify";
+import { hideReasons, hideReview, publishReview, replyToReview } from "./reviews";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const done = (id: number, msg: string, bad = false): never => redirect(`/admin/bookings/${id}/?${bad ? "error" : "ok"}=${encodeURIComponent(msg)}`);
@@ -55,15 +56,16 @@ export async function confirmAction(f: FormData) {
 }
 export async function assignAction(f: FormData) {
   const b = await load(f);
-  const partner = await getPartner(Number(f.get("partner")));
-  if (!partner) return done(b.id, "Choose a partner.", true);
-  const problem = partnerProblem(partner, b);
-  if (problem) return done(b.id, `${partner.name} cannot take this trip: ${problem}.`, true);
+  // "own" is a car of our own. Anything else is another company, whose licence is checked.
+  const own = s(f, "partner") === "own", partner = own ? null : await getPartner(Number(f.get("partner")));
+  if (!own && !partner) return done(b.id, "Choose who drives.", true);
+  const problem = partner && partnerProblem(partner, b);
+  if (partner && problem) return done(b.id, `${partner.name} cannot take this trip: ${problem}.`, true);
   const a = { driverName: s(f, "driverName"), driverPhone: s(f, "driverPhone"), model: s(f, "model"), plate: s(f, "plate"), permitNote: s(f, "permitNote") };
   if (!a.driverName || !a.driverPhone || !a.model || !a.plate) return done(b.id, "Driver name, phone, vehicle and plate are all required.", true);
   if (b.to_id && isCrossBorder(b.from_id, b.to_id) && !a.permitNote) return done(b.id, "Write down how the cross-border permit was checked.", true);
   const costText = s(f, "cost"), cost = costText ? Number(costText) : null;
-  if (cost !== null && !(cost >= 0)) return done(b.id, "Partner cost must be a number.", true);
+  if (cost !== null && !(cost >= 0)) return done(b.id, "The cost must be a number.", true);
   if (!(await assignPartner(b.id, { partner, cost, ...a }))) return done(b.id, stale, true);
   await tell(b.id);
   done(b.id, "Driver assigned. Send the details to the customer below.");
@@ -108,4 +110,23 @@ export async function partnerAction(f: FormData) {
   if (!p.name || !p.phone || !(p.country in countries)) redirect(`/admin/partners/?${id ? `edit=${id}&` : ""}error=${encodeURIComponent("Name, phone and country are required.")}`);
   await savePartner(id, p);
   redirect("/admin/partners/?ok=Saved");
+}
+
+const reviewDone = (msg: string, bad = false): never => redirect(`/admin/reviews/?${bad ? "error" : "ok"}=${encodeURIComponent(msg)}`);
+export async function publishReviewAction(f: FormData) {
+  await requireAdmin();
+  if (!(await publishReview(Number(f.get("id"))))) return reviewDone("This review was not found.", true);
+  reviewDone("Published. It is on the site now.");
+}
+export async function hideReviewAction(f: FormData) {
+  await requireAdmin();
+  const reason = hideReasons.find((x) => x === s(f, "reason"));
+  if (!reason) return reviewDone("Choose a reason from the list.", true);
+  if (!(await hideReview(Number(f.get("id")), reason))) return reviewDone("This review was not found.", true);
+  reviewDone("Hidden.");
+}
+export async function replyReviewAction(f: FormData) {
+  await requireAdmin();
+  if (!(await replyToReview(Number(f.get("id")), s(f, "reply").replace(/\r\n/g, "\n").slice(0, 1000)))) return reviewDone("This review was not found.", true);
+  reviewDone("Answer saved.");
 }

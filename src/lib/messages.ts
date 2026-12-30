@@ -35,8 +35,8 @@ export function statusMessage(b: Booking): { subject: string; body: string } | n
         : { subject: `Driver details for ${b.ref}`, body: `Hello ${b.name}, here are the details for ${b.ref} on ${when}:\nDriver: ${b.driver_name}, ${b.driver_phone}\nVehicle: ${b.vehicle_model}, plate ${b.plate}\n${url}` };
     case "completed":
       return ar
-        ? { subject: `شكرًا لسفرك معنا ${b.ref}`, body: `شكرًا ${b.name}. نأمل أن تكون رحلتك ${route} مريحة. يسعدنا سماع ملاحظاتك بالرد على هذه الرسالة.\nالإيصال: ${url}document/` }
-        : { subject: `Thank you for travelling, ${b.ref}`, body: `Thank you ${b.name}. We hope the trip ${route} went well. Reply to this message and tell us how it was.\nYour receipt: ${url}document/` };
+        ? { subject: `شكرًا لسفرك معنا ${b.ref}`, body: `شكرًا ${b.name}. نأمل أن تكون رحلتك ${route} مريحة.\nأخبرنا وأخبر المسافرين الآخرين برأيك. تجد نموذج التقييم والإيصال هنا: ${url}` }
+        : { subject: `Thank you for travelling, ${b.ref}`, body: `Thank you ${b.name}. We hope the trip ${route} went well.\nPlease tell us and other travellers how it was. The review form and your receipt are here: ${url}` };
     case "cancelled":
       return ar
         ? { subject: `إلغاء الطلب ${b.ref}`, body: `مرحبًا ${b.name}، تم إلغاء طلبك ${b.ref} (${route}، ${when}). إذا كان هذا غير صحيح فيرجى الرد على هذه الرسالة.` }

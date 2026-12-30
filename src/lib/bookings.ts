@@ -117,13 +117,13 @@ export async function confirmBooking(id: number, actor: "admin" | "customer", qu
   return ok;
 }
 export async function assignPartner(id: number, a: {
-  partner: Partner; cost: number | null; driverName: string; driverPhone: string; model: string; plate: string; permitNote: string;
+  partner: Partner | null; cost: number | null; driverName: string; driverPhone: string; model: string; plate: string; permitNote: string;
 }) {
   const ok = await change(id, ["confirmed", "assigned"], {
-    status: "assigned", partner_id: a.partner.id, partner_cost: a.cost, driver_name: a.driverName, driver_phone: a.driverPhone,
+    status: "assigned", partner_id: a.partner?.id ?? null, partner_cost: a.cost, driver_name: a.driverName, driver_phone: a.driverPhone,
     vehicle_model: a.model, plate: a.plate, permit_note: a.permitNote,
   });
-  if (ok) await addEvent(id, "admin", `Assigned to ${a.partner.name}: ${a.driverName}, ${a.plate}.${a.permitNote ? ` Permit check: ${a.permitNote}` : ""}`);
+  if (ok) await addEvent(id, "admin", `Assigned to ${a.partner?.name ?? "our own car"}: ${a.driverName}, ${a.plate}.${a.permitNote ? ` Permit check: ${a.permitNote}` : ""}`);
   return ok;
 }
 export async function completeBooking(id: number) {

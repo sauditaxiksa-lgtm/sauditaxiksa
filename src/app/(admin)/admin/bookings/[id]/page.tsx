@@ -35,7 +35,7 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
         <div className="grid gap-6">
           <Card title="Customer"><Facts items={[["Name", b.name], ["Phone", b.phone, true], ["Email", b.email, true], ["Language", b.locale === "ar" ? "Arabic" : "English"], ["Notes", b.notes], ["Border documents", b.documents === "ready" ? "Says all are ready" : b.documents === "help" ? "NEEDS GUIDANCE" : ""]]} /></Card>
           <Card title="Trip"><TripFacts b={b} locale="en" />
-            {b.partner_id && <div className="mt-5"><Facts items={[["Partner", partners.find((p) => p.id === b.partner_id)?.name], ["Driver", b.driver_name], ["Driver phone", b.driver_phone, true], ["Vehicle", b.vehicle_model], ["Plate", b.plate], ["Permit check", b.permit_note], ["Partner cost", b.partner_cost == null ? "" : money(b.partner_cost, b.quote_currency)], ["Margin", b.partner_cost == null || b.quote_amount == null ? "" : money(b.quote_amount - b.partner_cost, b.quote_currency)]]} /></div>}
+            {b.driver_name && <div className="mt-5"><Facts items={[["Car", partners.find((p) => p.id === b.partner_id)?.name ?? "Our own"], ["Driver", b.driver_name], ["Driver phone", b.driver_phone, true], ["Vehicle", b.vehicle_model], ["Plate", b.plate], ["Permit check", b.permit_note], ["Cost", b.partner_cost == null ? "" : money(b.partner_cost, b.quote_currency)], ["Margin", b.partner_cost == null || b.quote_amount == null ? "" : money(b.quote_amount - b.partner_cost, b.quote_currency)]]} /></div>}
           </Card>
           <Card title="History">
             <form action={noteAction} className="mb-4 flex gap-2">{id}<label className="sr-only" htmlFor="note">Note</label><input id="note" name="text" required className="field" placeholder="Add an internal note" /><button className="btn btn-line">Add</button></form>
@@ -56,10 +56,10 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
           </Card>
           {!serviceOpen && (b.status === "new" || b.status === "quoted") && <Card title="Requests only for now"><p className="text-soft">The site tells customers that trips have not started. Prices and bookings can be sent once the service is opened.</p></Card>}
           {serviceOpen && (b.status === "new" || b.status === "quoted") && <>
-            <Card title="Ask partners for a price">
+            {partners.length > 0 && <Card title="Ask partners for a price">
               {usable.length ? <ul>{usable.map(({ p }) => <li key={p.id} className="flex items-center justify-between gap-4 border-t border-line py-2.5"><span>{p.name}<span className="block text-sm text-soft">Licence until {p.licence_expiry}</span></span><a className="link" target="_blank" rel="noopener noreferrer" href={waLink(partnerMessage(b), p.phone)}>Ask on WhatsApp</a></li>)}</ul>
                 : <p className="text-soft">No active partner is cleared for this corridor on this date. Add one, or update its corridors and licence, under Partners.</p>}
-            </Card>
+            </Card>}
             <Card title={b.status === "new" ? "Send a price" : "Change the price"}>
               <form action={quoteAction} className="grid gap-4 sm:grid-cols-2">{id}
                 <F name="amount" label="Total price, whole vehicle" type="number" step="0.01" min="1" required defaultValue={b.quote_amount ?? ""} />
@@ -73,10 +73,10 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
             </Card></>}
           {(b.status === "confirmed" || b.status === "assigned") && <Card title={b.status === "confirmed" ? "Assign a driver" : "Change the driver"}>
             <form action={assignAction} className="grid gap-4 sm:grid-cols-2">{id}
-              <div className="sm:col-span-2"><label className="label" htmlFor="partner">Partner</label><select id="partner" name="partner" required className="field" defaultValue={b.partner_id ?? ""}><option value="">Choose a partner</option>{checked.map(({ p, problem }) => <option key={p.id} value={p.id} disabled={!!problem}>{p.name}{problem ? ` (${problem})` : ""}</option>)}</select></div>
+              <div className="sm:col-span-2"><label className="label" htmlFor="partner">Who drives</label><select id="partner" name="partner" required className="field" defaultValue={b.partner_id ?? "own"}><option value="own">Our own car</option>{checked.map(({ p, problem }) => <option key={p.id} value={p.id} disabled={!!problem}>{p.name}{problem ? ` (${problem})` : ""}</option>)}</select></div>
               <F name="driverName" label="Driver name" required defaultValue={b.driver_name} /><F name="driverPhone" label="Driver phone" type="tel" required defaultValue={b.driver_phone} />
               <F name="model" label="Vehicle and year" required defaultValue={b.vehicle_model} /><F name="plate" label="Plate number" required defaultValue={b.plate} />
-              <F name="cost" label={`Partner cost (${b.quote_currency})`} type="number" min="0" step="0.01" defaultValue={b.partner_cost ?? ""} />
+              <F name="cost" label={`Cost, optional (${b.quote_currency})`} type="number" min="0" step="0.01" defaultValue={b.partner_cost ?? ""} />
               {crosses && <div className="sm:col-span-2"><label className="label" htmlFor="permitNote">Cross-border permit check</label><textarea id="permitNote" name="permitNote" required rows={3} className="field" defaultValue={b.permit_note} placeholder="Operating card number, expiry, who confirmed it and when" /></div>}
               <button className="btn btn-blue sm:col-span-2">Save driver</button>
             </form>
