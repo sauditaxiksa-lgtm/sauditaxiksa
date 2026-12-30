@@ -50,17 +50,14 @@ new → quoted → confirmed → assigned → completed, or cancelled at any poi
 - Cross-border trips also need a written permit check.
 - WhatsApp messages are prepared by the system and sent by a person. Email is automatic once SMTP is set.
 
-## Go live on Cloudflare
+## Live on Cloudflare
 
-The site runs as a Cloudflare Worker (`wrangler.jsonc`, `open-next.config.ts`). Bookings are kept in a Cloudflare D1 database, which the first deploy creates.
+https://sauditaxiksa.com runs as the Cloudflare Worker `sauditaxiksa` (`wrangler.jsonc`, `open-next.config.ts`). Bookings are in the D1 database of the same name.
 
-1. Cloudflare dashboard: Workers & Pages, Create, Import a repository, choose this repository. Project name: `sauditaxiksa`.
-2. Build command `npm run cf:build`, deploy command `npm run cf:deploy`.
-3. After the first deploy, under Settings, Variables and Secrets, add the secrets `ADMIN_PASSWORD` (10+ characters) and `SESSION_SECRET` (32+ random characters). The office login stays closed until both are set.
-4. Under Settings, Domains & Routes, add the custom domain `sauditaxiksa.com`.
-5. Submit `/sitemap.xml` in Google Search Console.
-
-Every push to `main` then publishes itself. WhatsApp number, company name and the other `NEXT_PUBLIC_` details go in `.env.production`, which is public: never put a password there.
+- To publish every push to `main` by itself: Cloudflare dashboard, Workers & Pages, sauditaxiksa, Settings, Builds, connect this repository. Build command `npm run cf:build`, deploy command `npm run cf:deploy`.
+- Do not run `cf:build` in a folder that has `.env.local`: its passwords and local address would be copied into the published code. Use a fresh clone.
+- The office password and session secret are the Worker secrets `ADMIN_PASSWORD` and `SESSION_SECRET`. The SMTP values from `.env.example` go in the same place.
+- WhatsApp number, company name and the other `NEXT_PUBLIC_` details go in `.env.production`, which is public: never put a password there.
 
 ## Photos
 

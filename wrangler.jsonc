@@ -4,10 +4,14 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [
+    { "pattern": "sauditaxiksa.com", "custom_domain": true },
+    { "pattern": "www.sauditaxiksa.com", "custom_domain": true }
+  ],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "sauditaxiksa" }],
   "images": { "binding": "IMAGES" },
-  // Bookings and partners. The database is created on the first deploy.
-  "d1_databases": [{ "binding": "DB", "database_name": "sauditaxiksa" }],
+  // Bookings and partners.
+  "d1_databases": [{ "binding": "DB", "database_name": "sauditaxiksa", "database_id": "37ed8fd1-b933-407f-9308-2e318dbf0b1c" }],
   "observability": { "enabled": true }
 }
