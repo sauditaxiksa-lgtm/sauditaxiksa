@@ -1,12 +1,16 @@
 import "server-only";
-import { createClient, type Client } from "@libsql/client";
-import { mkdirSync } from "node:fs";
 
 /**
- * Local development uses a file in ./data. In production set DATABASE_URL (libsql://...)
- * and DATABASE_AUTH_TOKEN, because serverless hosts do not keep local files.
+ * On Cloudflare the data lives in the D1 database bound as DB (see wrangler.jsonc).
+ * On your own computer it is a SQLite file, ./data/app.db. Both speak the same SQL.
  */
-const g = globalThis as unknown as { __db?: Promise<Client> };
+type Value = string | number | null;
+type Result = { rows: Record<string, unknown>[]; rowsAffected: number; lastInsertRowid: number };
+type Query = string | { sql: string; args: Value[] };
+type Database = { execute(q: Query): Promise<Result> };
+
+type D1Statement = { bind(...v: Value[]): D1Statement; all(): Promise<{ results: Record<string, unknown>[]; meta: { changes: number; last_row_id: number } }> };
+type D1 = { prepare(sql: string): D1Statement; batch(s: D1Statement[]): Promise<unknown> };
 
 const schema = [
   `CREATE TABLE IF NOT EXISTS partners (
@@ -77,16 +81,50 @@ const schema = [
   `CREATE INDEX IF NOT EXISTS attempts_key ON attempts(key, at)`,
 ];
 
-async function open() {
-  const url = process.env.DATABASE_URL?.trim() || "file:./data/app.db";
-  if (url.startsWith("file:./data")) mkdirSync("./data", { recursive: true });
-  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || undefined });
-  await client.batch(schema, "write");
-  return client;
+const parts = (q: Query) => (typeof q === "string" ? { sql: q, args: [] } : q);
+
+let d1Ready = false;
+/** Requests on Cloudflare cannot wait for each other, so only the finished flag is shared, never a pending promise. */
+async function openD1(d1: D1): Promise<Database> {
+  if (!d1Ready) {
+    await d1.batch(schema.map((s) => d1.prepare(s)));
+    d1Ready = true;
+  }
+  return {
+    async execute(q) {
+      const { sql, args } = parts(q);
+      const r = await d1.prepare(sql).bind(...args).all();
+      return { rows: r.results, rowsAffected: r.meta.changes, lastInsertRowid: r.meta.last_row_id };
+    },
+  };
 }
 
-export function db() {
-  g.__db ??= open().catch((e) => {
+const g = globalThis as unknown as { __db?: Promise<Database> };
+async function openFile(): Promise<Database> {
+  const { DatabaseSync } = await import("node:sqlite");
+  const { mkdirSync } = await import("node:fs");
+  const file = process.env.DATABASE_FILE || "./data/app.db";
+  if (file.startsWith("./data")) mkdirSync("./data", { recursive: true });
+  const c = new DatabaseSync(file);
+  c.exec("PRAGMA busy_timeout = 5000");
+  for (const s of schema) c.exec(s);
+  return {
+    async execute(q) {
+      const { sql, args } = parts(q);
+      const s = c.prepare(sql);
+      if (/^\s*SELECT/i.test(sql)) return { rows: s.all(...args) as Record<string, unknown>[], rowsAffected: 0, lastInsertRowid: 0 };
+      const r = s.run(...args);
+      return { rows: [], rowsAffected: Number(r.changes), lastInsertRowid: Number(r.lastInsertRowid) };
+    },
+  };
+}
+
+export async function db(): Promise<Database> {
+  if (navigator.userAgent === "Cloudflare-Workers") {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    return openD1((getCloudflareContext().env as unknown as { DB: D1 }).DB);
+  }
+  g.__db ??= openFile().catch((e) => {
     g.__db = undefined;
     throw e;
   });

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sauditaxiksa",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "sauditaxiksa" }],
+  "images": { "binding": "IMAGES" },
+  // Bookings and partners. The database is created on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "sauditaxiksa" }],
+  "observability": { "enabled": true }
+}

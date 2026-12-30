@@ -1,15 +1,20 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { dicts } from "@/content/dict";
 import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } from "@/content/places";
 import { href } from "@/lib/links";
+import { todayInRiyadh } from "@/lib/today";
 import { Photo } from "./Photo";
 import { RouteMap } from "./RouteMap";
 import { PlaceOptions } from "./PlaceSelect";
 
 const EXAMPLE = ["riyadh", "dubai"] as const;
 
-export function Hero({ locale, today }: { locale: Locale; today: string }) {
+const never = () => () => {};
+
+export function Hero({ locale }: { locale: Locale }) {
+  // The page is built once and may be weeks old, so the browser works out today.
+  const today = useSyncExternalStore(never, todayInRiyadh, () => undefined);
   const t = dicts[locale], f = t.form;
   const [type, setType] = useState<"oneway" | "return">("oneway");
   const [from, setFrom] = useState("");

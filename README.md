@@ -1,6 +1,6 @@
 # SaudiTaxiKSA
 
-Booking website and office dashboard. Next.js 16, TypeScript, Tailwind 4, libSQL (SQLite) database.
+Booking website and office dashboard. Next.js 16, TypeScript, Tailwind 4, SQLite database (Cloudflare D1 when live).
 
 ## Run it
 
@@ -13,7 +13,7 @@ Site: http://localhost:3000, Arabic: http://localhost:3000/ar/, office: http://l
 
 | What | File |
 | --- | --- |
-| WhatsApp, email, company name, CR, TGA licence, site address | `.env.local` (all options in `.env.example`) |
+| WhatsApp, email, company name, CR, TGA licence, site address | `.env.production` for the live site, `.env.local` on your computer (all options in `.env.example`) |
 | Published prices | `src/content/prices.ts` |
 | Route pages | `src/content/routes.ts`, `src/content/routes-more.ts` |
 | Location pages | `src/content/locations.ts` |
@@ -50,12 +50,17 @@ new → quoted → confirmed → assigned → completed, or cancelled at any poi
 - Cross-border trips also need a written permit check.
 - WhatsApp messages are prepared by the system and sent by a person. Email is automatic once SMTP is set.
 
-## Go live
+## Go live on Cloudflare
 
-1. Create a libSQL database (for example Turso) and set `DATABASE_URL` and `DATABASE_AUTH_TOKEN`. Hosts such as Vercel do not keep local files.
-2. Set everything else from `.env.example`, with new values for `ADMIN_PASSWORD` and `SESSION_SECRET`.
-3. The host must set `x-real-ip` or `x-forwarded-for` itself, since request limits depend on it.
-4. Deploy, then submit `/sitemap.xml` in Google Search Console.
+The site runs as a Cloudflare Worker (`wrangler.jsonc`, `open-next.config.ts`). Bookings are kept in a Cloudflare D1 database, which the first deploy creates.
+
+1. Cloudflare dashboard: Workers & Pages, Create, Import a repository, choose this repository. Project name: `sauditaxiksa`.
+2. Build command `npm run cf:build`, deploy command `npm run cf:deploy`.
+3. After the first deploy, under Settings, Variables and Secrets, add the secrets `ADMIN_PASSWORD` (10+ characters) and `SESSION_SECRET` (32+ random characters). The office login stays closed until both are set.
+4. Under Settings, Domains & Routes, add the custom domain `sauditaxiksa.com`.
+5. Submit `/sitemap.xml` in Google Search Console.
+
+Every push to `main` then publishes itself. WhatsApp number, company name and the other `NEXT_PUBLIC_` details go in `.env.production`, which is public: never put a password there.
 
 ## Photos
 

@@ -6,7 +6,6 @@ import { placeName, type Locale } from "@/content/places";
 import type { RoutePage } from "@/content/routes";
 import { vehiclePath } from "@/content/vehicle-pages";
 import { vehicles } from "@/content/vehicles";
-import { todayInRiyadh } from "@/lib/booking-schema";
 import { href } from "@/lib/links";
 import { site } from "@/lib/site";
 import { Hero } from "./Hero";
@@ -34,7 +33,7 @@ export function Home({ locale }: { locale: Locale }) {
   ];
   return (
     <>
-      <Hero locale={locale} today={todayInRiyadh()} />
+      <Hero locale={locale} />
 
       <Scope locale={locale} />
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { todayInRiyadh } from "./today";
 import { getPlace, isCrossBorder, tooClose } from "@/content/places";
 import { getVehicle } from "@/content/vehicles";
 
@@ -8,7 +9,7 @@ const text = (max: number) => z.string().trim().max(max).default("");
 const count = (min: number, max: number) => z.coerce.number().int().min(min).max(max);
 
 /** Earliest acceptable travel date. Riyadh time, so a UTC server does not lag behind. */
-export const todayInRiyadh = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" }).format(new Date());
+export { todayInRiyadh };
 
 /** Error messages are keys that the form translates. */
 export const bookingSchema = z
