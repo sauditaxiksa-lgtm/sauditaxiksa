@@ -7,6 +7,7 @@ import { content } from "@/content";
 import { pages, paths, type PageKey } from "@/content/pages";
 import { airportPhoto, corridorPhoto, placePhoto, type PhotoId } from "@/content/photos";
 import { getPlace, places, type Locale } from "@/content/places";
+import { planner } from "@/content/planner";
 import { ui } from "@/content/ui";
 import { vehiclePath } from "@/content/vehicle-pages";
 import { vehicles } from "@/content/vehicles";
@@ -28,6 +29,7 @@ export function RoutesView({ locale }: P) {
     <>
       <Head locale={locale} page="routes" photo="riyadh" />
       <div className="wrap grid gap-16 py-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{planner[locale].linkText}</p><Link href={href(locale, "/trip-planner")} className="btn btn-blue">{planner[locale].link}</Link></div>
         <section><h2 className="h-section mb-6">{ui[locale].inside}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor)} /></section>
         {c.corridors.map((x) => <section key={x.slug}><h2 className="h-section mb-6">{x.name}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => r.corridor === x.slug)} /></section>)}
       </div>

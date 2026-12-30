@@ -7,8 +7,10 @@ import { submitBooking } from "@/lib/actions";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
 
-export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle", string>>;
+export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags", string>>;
 type TripType = "oneway" | "return";
+
+const whole = (v: string | undefined, min: number, max: number) => (v && /^\d{1,2}$/.test(v) && +v >= min && +v <= max ? +v : 2);
 
 export function BookingForm({ locale, today, initial }: { locale: Locale; today: string; initial: Initial }) {
   const t = dicts[locale], f = t.form;
@@ -97,8 +99,8 @@ export function BookingForm({ locale, today, initial }: { locale: Locale; today:
         <fieldset>
           <legend className="mb-5 text-2xl font-medium">{f.details}</legend>
           <div className="grid gap-x-4 gap-y-5 sm:grid-cols-3">
-            {row("passengers", f.passengers, <input {...attrs("passengers")} type="number" min={1} max={60} defaultValue={2} />)}
-            {row("bags", f.bags, <input {...attrs("bags")} type="number" min={0} max={99} defaultValue={2} />)}
+            {row("passengers", f.passengers, <input {...attrs("passengers")} type="number" min={1} max={60} defaultValue={whole(initial.passengers, 1, 60)} />)}
+            {row("bags", f.bags, <input {...attrs("bags")} type="number" min={0} max={99} defaultValue={whole(initial.bags, 0, 99)} />)}
             {row("childSeats", f.childSeats, <input {...attrs("childSeats")} type="number" min={0} max={6} defaultValue={0} />)}
           </div>
           <fieldset className="mt-6">

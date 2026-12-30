@@ -6,7 +6,7 @@ import type { Locale } from "./places";
 export type PageText = { title: string; description: string; crumb: string; h1: string; intro: string; sections?: { h: string; p: string[] }[]; faqTitle?: string; faqs?: Faq[]; cta?: [string, string] };
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
-  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
+  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
   about: "/about/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
 export type PageKey = keyof typeof paths;
@@ -20,6 +20,16 @@ const pagesEn: Record<PageKey, PageText> = {
     cta: ["Your town is not listed?","Choose the nearest city and write the address in the form. We will check it."], },
   routes: { title: "Private car routes, domestic and cross-border", description: "Compare distance, driving time and border crossing for private transfers between Saudi cities, the Gulf states and Jordan. All routes run both ways.", crumb: "Routes", h1: "Routes", intro: "These have a page of their own because the drive needs explaining. Any other pair of cities can be chosen in the booking form.",
     cta: ["Your route is not here?","Choose any two cities and we will check it."], },
+  planner: { title: "Trip planner for Saudi Arabia, the Gulf and Jordan", description: "Choose two cities to see the road, driving time, border crossing and where to stop. Compares car, plane, train and bus, and suggests a car for your group.", crumb: "Trip planner", h1: "Plan your trip", intro: "Any two cities we drive between. See how far it is, how long it takes, which border you cross and what suits your group.",
+    sections: [
+      { h: "What the times mean", p: ["The driving time is for normal traffic and does not include breaks or the wait at a border. Above twelve hours of driving, the planner suggests a night on the way."] },
+      { h: "Why it sometimes says fly", p: ["A private car is not the best answer for every trip. For one or two people on a very long road, a plane or a train is often better, and the planner says so."] },
+    ],
+    faqTitle: "Questions about the planner", faqs: [
+      { q: "Does the planner show ticket prices or timetables?", a: "No. Airlines, railways and coach companies change them all the time, so look them up with the company. We only show whether the option makes sense." },
+      { q: "Is a trip booked when I use it?", a: "No. The planner does not save your plan. It only carries your cities, people and bags over to the request form if you choose to send one." },
+      { q: "Can I plan a trip inside one city?", a: "No. We drive between cities and countries, so the planner starts at about 50 km." },
+    ], },
   vehicles: { title: "Vehicle classes: sedan, SUV, van, minibus and coach", description: "Compare the vehicle classes you can book by seats and luggage. The model and plate number are confirmed before pickup.", crumb: "Vehicles", h1: "Vehicles, by seats and luggage", intro: "You choose the size, and we confirm the model and plate number before pickup. The photos show an example of each class.",
     cta: ["Not sure what fits?","Tell us how many people and bags, and we recommend one."], },
   crossBorder: { title: "Cross-border private transfers: Saudi Arabia, GCC and Jordan", description: "How private cars cross between Saudi Arabia, Bahrain, the UAE, Qatar, Kuwait and Jordan: permits, borders, car changes and documents, in both directions.", crumb: "Cross-border", h1: "Cross-border private transfers", intro: "Five neighbours, both directions. The driving is simple. Whether a given car may legally carry you across is the part that needs checking, and we do that before we send a price.",

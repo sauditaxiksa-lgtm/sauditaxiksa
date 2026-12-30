@@ -1,0 +1,91 @@
+import { pick } from "./launch";
+import type { CrossingId, MiqatId, RailId } from "@/lib/plan";
+import type { Locale } from "./places";
+
+const parts: Record<string, string> = { "0.25": "¼", "0.5": "½", "0.75": "¾" };
+const num = (n: number, ar: boolean) => (ar || n % 1 === 0 ? String(n) : `${Math.floor(n) || ""}${parts[n % 1]}`);
+
+const en = {
+  from: "From", to: "To", people: "People", bags: "Large bags", swap: "Swap start and end", choose: "Choose a city or airport",
+  empty: "Choose two cities to see the road, the driving time, the border and the car that fits.", tryH: "Or try one of these",
+  mapLabel: (a: string, b: string) => `Map of the road from ${a} to ${b}`,
+  distance: "Distance", drive: "Driving time", borders: "Borders", overnight: "Night on the way",
+  km: (n: string) => `about ${n} km`, hours: ([a, b]: [number, number]) => `${num(a, false)} to ${num(b, false)} h`,
+  none: "None", nights: (n: number) => (n === 1 ? "1 suggested" : `${n} suggested`), noNight: "Not needed",
+  roadH: "The road", start: "Start", end: "Arrive", after: (n: string) => `after about ${n} km`, night: "Good place to sleep", border: "Border",
+  breaks: (n: number) => (n < 1 ? "Short enough to drive in one go." : n === 1 ? "Plan one short break." : `Plan ${n} short breaks, about one every two and a half hours.`),
+  borderTime: "Border time comes on top of the driving time. It can take under an hour or several, and nobody can promise it.",
+  longDay: "This is a long day. Leave early, or split it over two days.",
+  carH: "The car that fits", carFor: (p: number, b: number) => `For ${p} ${p === 1 ? "person" : "people"} and ${b} large ${b === 1 ? "bag" : "bags"}`, seats: (s: number, b: number) => `up to ${s} people and ${b} bags`,
+  roomier: "More room:", tooMany: "This group needs more than one vehicle. Send the details and we plan them together.",
+  knowH: "Good to know",
+  enter: (c: string) => `Everyone needs permission to enter: ${c}. Check it for each traveller before you fix the date.`, crossLink: "Border rules for this trip",
+  miqat: {
+    qarn: "For Umrah, the miqat on this road is Qarn al-Manazil, near Taif. Allow 45 minutes.",
+    hulayfah: "For Umrah, the miqat after Madinah is Dhul Hulayfah, just outside the city. Allow 45 minutes.",
+    yalamlam: "For Umrah, the miqat on the coast road from the south is Yalamlam. Allow 45 minutes.",
+    juhfah: "For Umrah, the miqat on the coast road from the north is Al Juhfah, near Rabigh. Allow 45 minutes.",
+    jeddah: "Arriving by plane for Umrah, you pass the miqat in the air, so enter ihram before landing. People who live in Jeddah enter ihram at home.",
+  } as Record<MiqatId, string>,
+  makkahOnly: "Makkah is open to Muslims only.", madinahOnly: "The central area of Madinah is open to Muslims only.", around: "The road passes Makkah. Travellers who are not Muslim take the signed road around it.",
+  modesH: "Car, plane, train or bus?", modesP: "An honest comparison. We only sell the first one.",
+  car: "Private car", plane: "Plane", train: "Train", bus: "Bus",
+  carText: "Door to door, stops when you want, one vehicle for your group only.",
+  planeText: (h: number, a: string, b: string) => `About ${num(h, false)} h in the air between ${a} and ${b}, plus two to three hours for the airports. Ask the airlines whether there is a direct flight.`,
+  planeNo: "Too short to be worth a flight.",
+  trainText: { haramain: "The Haramain high-speed train links these cities.", east: "The passenger train between Riyadh, Al Ahsa and Dammam covers this trip.", north: "The northern passenger train links Riyadh, Qassim and Hail." } as Record<RailId, string>,
+  trainKhobar: " For Al Khobar, use Dammam station.", trainMore: " See times and tickets on the Saudi railways site.", trainNo: "No direct passenger train for this trip.",
+  busText: "Usually the cheapest for one person, and slower than a car. Ask a coach company whether it runs between these two cities.",
+  busCross: "Some coach companies run between countries. Usually the cheapest and the slowest, as the whole bus waits at the border.",
+  suits: "Suits you best",
+  best: { train: "For one or two people, the train is usually the better choice here.", plane: "At this distance and with so few people, flying is usually quicker and often cheaper.", car: "A car is a practical choice here: door to door, with no changes.", group: "With four or more people and their bags, one private car usually makes the most sense." },
+  send: pick("Get a fixed price for this trip", "Send a request for this trip"), sendNote: "Your cities, people and bags are already filled in.",
+  copy: "Copy the link to this plan", copied: "Link copied", page: "Read more about this route",
+  note: "Distances and times are planning figures for normal traffic. Roads, borders and timetables change, so check before you travel.",
+  crossing: { causeway: "King Fahd Causeway", khafji: "Al Khafji – Al Nuwaiseeb", ruqi: "Al Ruqi – Al Salmi", salwa: "Salwa – Abu Samra", batha: "Al Batha – Al Ghuwaifat", ammar: "Halat Ammar – Al Mudawwara", haditha: "Al Haditha – Al Omari" } as Record<CrossingId, string>,
+  link: "Plan a trip", linkText: "See the road, driving time and borders between any two cities.", all: "All routes",
+};
+export type PlannerText = typeof en;
+
+const hoursAr = (n: number) => (n > 2 && n <= 10 ? "ساعات" : "ساعة");
+const ar: PlannerText = {
+  from: "من", to: "إلى", people: "عدد الأشخاص", bags: "الحقائب الكبيرة", swap: "تبديل الانطلاق والوصول", choose: "اختر مدينة أو مطارًا",
+  empty: "اختر مدينتين لترى الطريق ومدة القيادة والمنفذ والسيارة المناسبة.", tryH: "أو جرّب إحدى هذه الرحلات",
+  mapLabel: (a, b) => `خريطة الطريق من ${a} إلى ${b}`,
+  distance: "المسافة", drive: "مدة القيادة", borders: "المنافذ", overnight: "المبيت في الطريق",
+  km: (n) => `نحو ${n} كم`, hours: ([a, b]) => `${num(a, true)} إلى ${num(b, true)} ${hoursAr(b)}`,
+  none: "لا يوجد", nights: (n) => (n === 1 ? "ليلة واحدة مقترحة" : n === 2 ? "ليلتان مقترحتان" : `${n} ليالٍ مقترحة`), noNight: "غير ضروري",
+  roadH: "الطريق", start: "الانطلاق", end: "الوصول", after: (n) => `بعد نحو ${n} كم`, night: "مكان مناسب للمبيت", border: "منفذ حدودي",
+  breaks: (n) => (n < 1 ? "الطريق قصير ويمكن قطعه دون توقف." : n === 1 ? "خطط لتوقف قصير واحد." : `عدد مرات التوقف القصير المقترحة: ${n}، أي مرة كل ساعتين ونصف تقريبًا.`),
+  borderTime: "وقت المنفذ يضاف إلى مدة القيادة. قد يستغرق أقل من ساعة أو عدة ساعات، ولا يستطيع أحد ضمانه.",
+  longDay: "هذا يوم طويل. انطلق مبكرًا أو قسّم الرحلة على يومين.",
+  carH: "السيارة المناسبة", carFor: (p, b) => `عدد الأشخاص: ${p}، الحقائب الكبيرة: ${b}`, seats: (s, b) => `حتى ${s} أشخاص و${b} حقائب`,
+  roomier: "لمساحة أكبر:", tooMany: "تحتاج هذه المجموعة إلى أكثر من سيارة. أرسل التفاصيل ونخطط لها معًا.",
+  knowH: "معلومات تفيدك",
+  enter: (c) => `يحتاج كل مسافر إلى إذن دخول إلى: ${c}. تأكد من ذلك لكل فرد قبل تحديد الموعد.`, crossLink: "قواعد الحدود لهذه الرحلة",
+  miqat: {
+    qarn: "للعمرة: ميقات هذا الطريق هو قرن المنازل قرب الطائف. احسب 45 دقيقة.",
+    hulayfah: "للعمرة: الميقات بعد المدينة المنورة هو ذو الحليفة عند أطراف المدينة. احسب 45 دقيقة.",
+    yalamlam: "للعمرة: ميقات الطريق الساحلي القادم من الجنوب هو يلملم. احسب 45 دقيقة.",
+    juhfah: "للعمرة: ميقات الطريق الساحلي القادم من الشمال هو الجحفة قرب رابغ. احسب 45 دقيقة.",
+    jeddah: "القادم جوًا للعمرة يمر بالميقات في الطائرة، فليحرم قبل الهبوط. أما المقيم في جدة فيحرم من بيته.",
+  },
+  makkahOnly: "دخول مكة المكرمة للمسلمين فقط.", madinahOnly: "دخول المنطقة المركزية في المدينة المنورة للمسلمين فقط.", around: "يمر الطريق بمكة المكرمة. يسلك المسافرون من غير المسلمين الطريق المحيط بها، ولوحاته واضحة.",
+  modesH: "سيارة أم طائرة أم قطار أم حافلة؟", modesP: "مقارنة صادقة. نحن نقدم الخيار الأول فقط.",
+  car: "سيارة خاصة", plane: "طائرة", train: "قطار", bus: "حافلة",
+  carText: "من الباب إلى الباب، وتتوقف متى شئت، والسيارة لمجموعتك وحدها.",
+  planeText: (h, a, b) => `مدة الطيران بين ${a} و${b} نحو ${h === 1 ? "ساعة واحدة" : h === 2 ? "ساعتين" : `${num(h, true)} ${hoursAr(h)}`}، إضافة إلى ساعتين أو ثلاث للمطارات. اسأل شركات الطيران عن وجود رحلة مباشرة.`,
+  planeNo: "المسافة أقصر من أن تستحق رحلة جوية.",
+  trainText: { haramain: "يربط قطار الحرمين السريع بين هذه المدن.", east: "يغطي هذه الرحلة قطار الركاب بين الرياض والأحساء والدمام.", north: "يربط قطار الشمال للركاب الرياض بالقصيم وحائل." },
+  trainKhobar: " للخبر استخدم محطة الدمام.", trainMore: " تجد المواعيد والتذاكر في موقع الخطوط الحديدية السعودية.", trainNo: "لا يوجد قطار ركاب مباشر لهذه الرحلة.",
+  busText: "الأرخص غالبًا لشخص واحد، وأبطأ من السيارة. اسأل شركات الحافلات إن كانت تسيّر رحلات بين المدينتين.",
+  busCross: "تسيّر بعض شركات الحافلات رحلات بين الدول. هي الأرخص والأبطأ غالبًا، لأن الحافلة كلها تنتظر عند المنفذ.",
+  suits: "الأنسب لك",
+  best: { train: "لشخص أو شخصين يكون القطار هو الخيار الأفضل غالبًا هنا.", plane: "لهذه المسافة وهذا العدد القليل تكون الطائرة أسرع غالبًا، وأرخص في أحيان كثيرة.", car: "السيارة خيار عملي هنا: من الباب إلى الباب ودون تبديل.", group: "لأربعة أشخاص أو أكثر مع حقائبهم تكون سيارة خاصة واحدة هي الأنسب غالبًا." },
+  send: pick("احصل على سعر ثابت لهذه الرحلة", "أرسل طلبًا لهذه الرحلة"), sendNote: "المدينتان وعدد الأشخاص والحقائب مُدخلة مسبقًا.",
+  copy: "انسخ رابط هذه الخطة", copied: "تم نسخ الرابط", page: "اقرأ المزيد عن هذا المسار",
+  note: "المسافات والأوقات تقديرية في حركة مرور عادية. تتغير الطرق والمنافذ والمواعيد، فتحقق منها قبل السفر.",
+  crossing: { causeway: "جسر الملك فهد", khafji: "الخفجي – النويصيب", ruqi: "الرقعي – السالمي", salwa: "سلوى – أبو سمرة", batha: "البطحاء – الغويفات", ammar: "حالة عمار – المدورة", haditha: "الحديثة – العمري" },
+  link: "خطط رحلتك", linkText: "اعرف الطريق ومدة القيادة والمنافذ بين أي مدينتين.", all: "كل المسارات",
+};
+export const planner: Record<Locale, PlannerText> = { en, ar };

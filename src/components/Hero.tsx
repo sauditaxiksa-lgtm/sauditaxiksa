@@ -1,6 +1,8 @@
 "use client";
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { dicts } from "@/content/dict";
+import { planner } from "@/content/planner";
 import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } from "@/content/places";
 import { href } from "@/lib/links";
 import { todayInRiyadh } from "@/lib/today";
@@ -76,6 +78,7 @@ export function Hero({ locale }: { locale: Locale }) {
           {!chosen && <p className="text-white/80">{t.hero.example}</p>}
           <p className="text-[clamp(1.6rem,1.2rem+1.6vw,2.4rem)] font-medium leading-tight">{placeName(a, locale)} – {placeName(b, locale)}</p>
           <p className="mt-3 text-lg text-white/85">{t.hero.about} {route.km.toLocaleString("en-US")} {t.hero.km}{locale === "ar" ? "، " : ", "}{crossings(a, b, t)}</p>
+          <p className="mt-5"><Link href={href(locale, `/trip-planner?from=${a}&to=${b}`)} className="btn btn-white">{planner[locale].link}</Link></p>
         </div>
       </div>
     </section>

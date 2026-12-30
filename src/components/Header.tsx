@@ -27,7 +27,7 @@ export function Header({ locale, groups }: { locale: Locale; groups: NavGroup[] 
               <li key={g.href} className="group relative">
                 <Link href={g.href} className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-md px-2 xl:px-3 hover:bg-mist hover:text-brand">
                   {g.label}
-                  {g.items && <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>}
+                  {g.items && <svg className="hidden xl:block" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>}
                 </Link>
                 {g.items && (
                   <ul className="invisible absolute start-0 top-full min-w-64 rounded-lg border border-line bg-white p-2 opacity-0 shadow-[0_12px_32px_-12px_rgb(0_0_139/.3)] transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
