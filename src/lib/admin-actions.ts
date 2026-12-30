@@ -1,0 +1,100 @@
+"use server";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { allCorridors, countries, isCrossBorder } from "@/content/places";
+import { endSession, passwordMatches, requireAdmin, startSession } from "./auth";
+import { todayInRiyadh } from "./booking-schema";
+import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking, getBooking, getPartner, partnerProblem, recordPayment, savePartner, saveQuote } from "./bookings";
+import { clientKey } from "./client-key";
+import { underLimit } from "./db";
+import { notifyCustomer } from "./notify";
+
+const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+const done = (id: number, msg: string, bad = false): never => redirect(`/admin/bookings/${id}/?${bad ? "error" : "ok"}=${encodeURIComponent(msg)}`);
+const stale = "This booking changed in the meantime. Check its current status and try again.";
+
+export async function login(f: FormData) {
+  if (!(await underLimit(`login:${clientKey(await headers())}`, 8, 15))) redirect("/admin/login/?error=limit");
+  if (!passwordMatches(s(f, "password"))) redirect("/admin/login/?error=wrong");
+  await startSession();
+  redirect("/admin/");
+}
+export async function logout() { await endSession(); redirect("/admin/login/"); }
+
+async function load(f: FormData) {
+  await requireAdmin();
+  const b = await getBooking(Number(f.get("id")));
+  if (!b) redirect("/admin/");
+  return b;
+}
+const tell = async (id: number) => notifyCustomer((await getBooking(id))!);
+
+export async function quoteAction(f: FormData) {
+  const b = await load(f);
+  const p = z.object({
+    amount: z.coerce.number().positive().max(1_000_000), currency: z.enum(["SAR", "BHD", "AED", "QAR", "KWD", "JOD", "USD"]),
+    includes: z.string().trim().min(5).max(2000), validUntil: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  }).safeParse({ amount: s(f, "amount"), currency: s(f, "currency"), includes: s(f, "includes"), validUntil: s(f, "validUntil") });
+  if (!p.success) return done(b.id, "Enter a price, what it includes and a valid-until date.", true);
+  if (p.data.validUntil < todayInRiyadh()) return done(b.id, "The valid-until date has passed.", true);
+  if (!(await saveQuote(b.id, p.data))) return done(b.id, stale, true);
+  await tell(b.id);
+  done(b.id, "Quote saved. Send it to the customer below.");
+}
+export async function confirmAction(f: FormData) {
+  const b = await load(f);
+  if (!(await confirmBooking(b.id, "admin", b.quoted_at))) return done(b.id, stale, true);
+  await tell(b.id);
+  done(b.id, "Marked as confirmed.");
+}
+export async function assignAction(f: FormData) {
+  const b = await load(f);
+  const partner = await getPartner(Number(f.get("partner")));
+  if (!partner) return done(b.id, "Choose a partner.", true);
+  const problem = partnerProblem(partner, b);
+  if (problem) return done(b.id, `${partner.name} cannot take this trip: ${problem}.`, true);
+  const a = { driverName: s(f, "driverName"), driverPhone: s(f, "driverPhone"), model: s(f, "model"), plate: s(f, "plate"), permitNote: s(f, "permitNote") };
+  if (!a.driverName || !a.driverPhone || !a.model || !a.plate) return done(b.id, "Driver name, phone, vehicle and plate are all required.", true);
+  if (b.to_id && isCrossBorder(b.from_id, b.to_id) && !a.permitNote) return done(b.id, "Write down how the cross-border permit was checked.", true);
+  const costText = s(f, "cost"), cost = costText ? Number(costText) : null;
+  if (cost !== null && !(cost >= 0)) return done(b.id, "Partner cost must be a number.", true);
+  if (!(await assignPartner(b.id, { partner, cost, ...a }))) return done(b.id, stale, true);
+  await tell(b.id);
+  done(b.id, "Driver assigned. Send the details to the customer below.");
+}
+export async function completeAction(f: FormData) {
+  const b = await load(f);
+  if (!(await completeBooking(b.id))) return done(b.id, stale, true);
+  await tell(b.id);
+  done(b.id, "Trip completed.");
+}
+export async function cancelAction(f: FormData) {
+  const b = await load(f), reason = s(f, "reason");
+  if (!reason) return done(b.id, "Give a reason for cancelling.", true);
+  if (!(await cancelBooking(b.id, reason))) return done(b.id, stale, true);
+  await tell(b.id);
+  done(b.id, "Booking cancelled.");
+}
+export async function paymentAction(f: FormData) {
+  const b = await load(f), amount = Number(s(f, "amount"));
+  if (!(amount > 0) || !(await recordPayment(b.id, amount, s(f, "method") || "cash"))) return done(b.id, "Enter an amount no larger than the balance.", true);
+  done(b.id, "Payment recorded.");
+}
+export async function noteAction(f: FormData) {
+  const b = await load(f), text = s(f, "text").slice(0, 2000);
+  if (text) await addEvent(b.id, "admin", `Note: ${text}`);
+  done(b.id, "Note added.");
+}
+export async function partnerAction(f: FormData) {
+  await requireAdmin();
+  const id = Number(f.get("id")) || null;
+  const valid = new Set(allCorridors().map((c) => c.key));
+  const p = {
+    name: s(f, "name"), contact: s(f, "contact"), phone: s(f, "phone"), country: s(f, "country"), licence_no: s(f, "licence_no"),
+    licence_expiry: s(f, "licence_expiry"), notes: s(f, "notes"), active: f.get("active") ? 1 : 0, corridors: f.getAll("corridors").map(String).filter((c) => valid.has(c)),
+  };
+  if (!p.name || !p.phone || !(p.country in countries)) redirect(`/admin/partners/?${id ? `edit=${id}&` : ""}error=${encodeURIComponent("Name, phone and country are required.")}`);
+  await savePartner(id, p);
+  redirect("/admin/partners/?ok=Saved");
+}

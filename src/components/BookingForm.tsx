@@ -1,0 +1,154 @@
+"use client";
+import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { dicts } from "@/content/dict";
+import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } from "@/content/places";
+import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
+import { submitBooking } from "@/lib/actions";
+import { Photo } from "./Photo";
+import { PlaceOptions } from "./PlaceSelect";
+
+export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle", string>>;
+type TripType = "oneway" | "return";
+
+export function BookingForm({ locale, today, initial }: { locale: Locale; today: string; initial: Initial }) {
+  const t = dicts[locale], f = t.form;
+  const [state, action, pending] = useActionState(submitBooking, null);
+  const [type, setType] = useState<TripType>(initial.type === "return" ? "return" : "oneway");
+  const [from, setFrom] = useState(getPlace(initial.from)?.id ?? "");
+  const [to, setTo] = useState(tooClose(initial.from, initial.to) ? "" : getPlace(initial.to)?.id ?? "");
+  const [date, setDate] = useState(initial.date ?? "");
+  const [vehicle, setVehicle] = useState<VehicleId | "any">(getVehicle(initial.vehicle)?.id ?? "any");
+  const form = useRef<HTMLFormElement>(null);
+  const errors = state?.errors ?? {};
+  const crosses = isCrossBorder(from, to);
+  const route = findRoute(from, to);
+  const fromAirport = !!getPlace(from)?.airport;
+
+  useEffect(() => {
+    if (!state) return;
+    const el = form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid="true"]') ?? form.current?.querySelector<HTMLElement>("[role=alert]");
+    el?.focus();
+    el?.scrollIntoView({ block: "center" });
+  }, [state]);
+
+  const msg = (k: string) => (errors[k] ? f.errors[errors[k]] ?? f.errors.generic : "");
+  const attrs = (k: string, hint?: boolean) => ({
+    id: `b-${k}`, name: k, className: "field", "aria-invalid": !!errors[k],
+    "aria-describedby": [errors[k] && `e-${k}`, hint && `h-${k}`].filter(Boolean).join(" ") || undefined,
+  });
+  const Err = ({ k }: { k: string }) => (errors[k] ? <p id={`e-${k}`} className="mt-1 text-sm font-medium text-alert">{msg(k)}</p> : null);
+  const row = (k: string, label: string, control: ReactNode, opts: { optional?: boolean; hint?: string; wide?: boolean } = {}) => (
+    <div className={opts.wide ? "sm:col-span-2" : ""}>
+      <label className="label" htmlFor={`b-${k}`}>{label}{opts.optional && <span className="font-normal text-soft"> ({f.optional})</span>}</label>
+      {control}
+      {opts.hint && <p id={`h-${k}`} className="mt-1 text-sm text-soft">{opts.hint}</p>}
+      {Err({ k })}
+    </div>
+  );
+  const group = "grid gap-x-4 gap-y-5 sm:grid-cols-2";
+
+  return (
+    <form
+      ref={form} noValidate
+      onSubmit={(e) => {
+        // Submitting by hand keeps what was typed when the server reports a problem.
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+      className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]"
+    >
+      <input type="hidden" name="locale" value={locale} />
+      <div className="absolute -start-[9999px]" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div className="grid gap-12">
+        <fieldset>
+          <legend className="mb-5 text-2xl font-medium">{f.trip}</legend>
+          <div className="mb-6 grid max-w-sm grid-cols-2 rounded-lg bg-mist p-1">
+            {(["oneway", "return"] as const).map((v) => (
+              <label key={v} className="cursor-pointer rounded-md px-1 py-2.5 text-center font-medium text-soft has-checked:bg-brand has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-[#6f7bff]">
+                <input type="radio" name="tripType" value={v} checked={type === v} onChange={() => setType(v)} className="sr-only" />{f[v]}
+              </label>
+            ))}
+          </div>
+          <p className="mb-5 max-w-[60ch] text-soft">{f.scope}</p>
+          <div className={group}>
+            {row("from", f.from, <select {...attrs("from")} value={from} onChange={(e) => { setFrom(e.target.value); if (tooClose(e.target.value, to)) setTo(""); }}><PlaceOptions locale={locale} placeholder={f.choose} /></select>)}
+            {row("to", f.to, <select {...attrs("to")} value={to} onChange={(e) => setTo(e.target.value)}><PlaceOptions locale={locale} placeholder={f.choose} from={from} /></select>)}
+            {row("fromDetail", f.fromDetail, <input {...attrs("fromDetail")} maxLength={200} />, { optional: true })}
+            {row("toDetail", f.toDetail, <input {...attrs("toDetail")} maxLength={200} />, { optional: true })}
+            {row("date", f.date, <input {...attrs("date")} type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} />)}
+            {row("time", f.time, <input {...attrs("time")} type="time" defaultValue={initial.time} />)}
+            {type === "return" && row("returnDate", f.returnDate, <input {...attrs("returnDate")} type="date" min={date || today} />)}
+            {type === "return" && row("returnTime", f.returnTime, <input {...attrs("returnTime")} type="time" />)}
+            {fromAirport && row("flight", f.flight, <input {...attrs("flight", true)} dir="ltr" maxLength={20} />, { optional: true, hint: f.flightHint, wide: true })}
+          </div>
+          {crosses && (
+            <fieldset className="mt-6 rounded-lg border border-brand p-5">
+              <legend className="px-2 font-medium text-brand">{f.documents}</legend>
+              <p className="text-soft">{f.documentsHint}</p>
+              {([["ready", f.docsReady], ["help", f.docsHelp]] as const).map(([v, l]) => (
+                <label key={v} className="mt-3 flex cursor-pointer items-center gap-3"><input type="radio" name="documents" value={v} data-invalid={!!errors.documents} className="size-5 shrink-0 accent-brand" />{l}</label>
+              ))}
+              {Err({ k: "documents" })}
+            </fieldset>
+          )}
+        </fieldset>
+
+        <fieldset>
+          <legend className="mb-5 text-2xl font-medium">{f.details}</legend>
+          <div className="grid gap-x-4 gap-y-5 sm:grid-cols-3">
+            {row("passengers", f.passengers, <input {...attrs("passengers")} type="number" min={1} max={60} defaultValue={2} />)}
+            {row("bags", f.bags, <input {...attrs("bags")} type="number" min={0} max={99} defaultValue={2} />)}
+            {row("childSeats", f.childSeats, <input {...attrs("childSeats")} type="number" min={0} max={6} defaultValue={0} />)}
+          </div>
+          <fieldset className="mt-6">
+            <legend className="label">{f.vehicle}</legend>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[null, ...vehicles].map((v) => (
+                <label key={v?.id ?? "any"} className="flex cursor-pointer flex-col overflow-hidden rounded-lg border border-line hover:border-brand has-checked:border-brand has-checked:bg-mist has-checked:ring-2 has-checked:ring-brand has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#6f7bff]">
+                  <input type="radio" name="vehicle" value={v?.id ?? "any"} checked={vehicle === (v?.id ?? "any")} onChange={() => setVehicle(v?.id ?? "any")} data-invalid={!!errors.vehicle && vehicle === (v?.id ?? "any")} aria-describedby={errors.vehicle && "e-vehicle"} className="sr-only" />
+                  {v && <Photo id={v.id} locale={locale} decorative sizes="(min-width: 40rem) 16rem, 50vw" className="aspect-[3/2]" />}
+                  <span className="flex flex-1 flex-col justify-center p-3 leading-snug">
+                    <span className="font-medium text-brand">{v ? v[locale] : f.any}</span>
+                    {v && <span className="text-sm text-soft">{f.upTo} {v.seats} {f.people}</span>}
+                  </span>
+                </label>
+              ))}
+            </div>
+            {Err({ k: "vehicle" })}
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend className="mb-5 text-2xl font-medium">{f.contact}</legend>
+          <div className={group}>
+            {row("name", f.name, <input {...attrs("name")} autoComplete="name" maxLength={100} />)}
+            {row("phone", f.phone, <input {...attrs("phone", true)} type="tel" dir="ltr" autoComplete="tel" maxLength={25} />, { hint: f.phoneHint })}
+            {row("email", f.email, <input {...attrs("email")} type="email" dir="ltr" autoComplete="email" maxLength={200} />, { optional: true, wide: true })}
+            {row("notes", f.notes, <textarea {...attrs("notes", true)} rows={4} maxLength={1500} />, { optional: true, hint: f.notesHint, wide: true })}
+          </div>
+          <label className="mt-6 flex cursor-pointer items-start gap-3">
+            <input type="checkbox" name="consent" value="yes" aria-invalid={!!errors.consent} aria-describedby={errors.consent && "e-consent"} className="mt-1 size-5 shrink-0 accent-brand" />
+            <span>{f.consent}</span>
+          </label>
+          {Err({ k: "consent" })}
+        </fieldset>
+      </div>
+
+      <aside className="rounded-xl bg-mist p-6 lg:sticky lg:top-24">
+        <h2 className="text-xl">{f.summary}</h2>
+        {from && to ? (
+          <div className="mt-3">
+            <p className="text-lg font-medium text-brand">{placeName(from, locale)} {type === "return" ? "⇄" : locale === "ar" ? "←" : "→"} {placeName(to, locale)}</p>
+            {route && <p className="mt-1 text-soft">{t.hero.about} {route.km.toLocaleString("en-US")} {t.hero.km}</p>}
+          </div>
+        ) : <p className="mt-3 text-soft">{f.choose}</p>}
+        <h3 className="mt-6 border-t border-line pt-5">{f.after}</h3>
+        <p className="mt-2 text-soft">{f.afterText}</p>
+        {state && <p role="alert" tabIndex={-1} className="mt-5 font-medium text-alert">{state.problem ? f[state.problem] : f.fix}</p>}
+        <button className="btn btn-blue mt-5 w-full text-lg" disabled={pending}>{pending ? f.sending : f.submit}</button>
+        <p className="mt-3 text-center text-sm text-soft">{f.nextNote}</p>
+      </aside>
+    </form>
+  );
+}

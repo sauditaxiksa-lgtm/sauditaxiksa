@@ -1,0 +1,23 @@
+import type { Booking } from "@/lib/bookings";
+import { vehicleLabel } from "@/lib/messages";
+import { tripDict } from "@/content/trip-dict";
+
+export function Facts({ items }: { items: [string, string | number | null | undefined, boolean?][] }) {
+  return (
+    <dl className="border-t border-line">
+      {items.filter(([, v]) => v !== "" && v != null && v !== 0).map(([k, v, ltr]) => (
+        <div key={k} className="grid grid-cols-[9.5rem_1fr] gap-4 border-b border-line py-2.5"><dt className="text-soft">{k}</dt><dd className="break-words">{ltr ? <bdi dir="ltr">{v}</bdi> : v}</dd></div>
+      ))}
+    </dl>
+  );
+}
+export function TripFacts({ b, locale = b.locale }: { b: Booking; locale?: "en" | "ar" }) {
+  const t = tripDict[locale];
+  return (
+    <Facts items={[
+      [t.date, `${b.date} ${b.time}`, true], [t.returnTrip, b.return_date && `${b.return_date} ${b.return_time}`, true],
+      [t.pickup, b.from_detail], [t.dropoff, b.to_detail], [t.flight, b.flight, true],
+      [t.people, b.passengers], [t.bags, b.bags], [t.childSeats, b.child_seats], [t.vehicle, vehicleLabel(b.vehicle, locale)],
+    ]} />
+  );
+}

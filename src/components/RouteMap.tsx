@@ -1,0 +1,54 @@
+import { bends, landSaudi, landServed, mapSize, nodes } from "@/content/map-data";
+import { findRoute, getPlace, placeName, places, roadEdges, type Locale } from "@/content/places";
+
+const segment = (a: string, b: string) => {
+  const fwd = bends[`${a}-${b}`], back = bends[`${b}-${a}`];
+  return [nodes[a], ...(fwd ?? (back ? [...back].reverse() : [])), nodes[b]];
+};
+const line = (pts: [number, number][]) => "M" + pts.map((p) => p.join(" ")).join("L");
+const network = roadEdges.map(([a, b]) => line(segment(a, b))).join("");
+
+type Side = "l" | "r" | "t" | "b";
+/** Always-visible labels. The selected start and end are labelled as well. */
+const labels: [string, Side][] = [
+  ["amman", "r"], ["tabuk", "l"], ["madinah", "l"], ["jeddah", "l"], ["riyadh", "b"], ["kuwait", "r"], ["manama", "r"], ["doha", "r"], ["dubai", "r"], ["abha", "l"], ["hail", "t"],
+];
+const spot: Record<Side, [number, number, "start" | "middle" | "end"]> = { l: [-11, 5, "end"], r: [11, 5, "start"], t: [0, -12, "middle"], b: [0, 24, "middle"] };
+
+export function RouteMap({ from, to, locale, label, className }: { from?: string; to?: string; locale: Locale; label: string; className?: string }) {
+  const route = findRoute(from, to);
+  const a = getPlace(from)?.node, b = getPlace(to)?.node;
+  const path = route ? line(route.path.slice(1).flatMap((n, i) => segment(route.path[i], n).slice(i ? 1 : 0))) : "";
+  const shown = new Map(labels);
+  if (route) for (const n of [a, b]) if (n && !shown.has(n)) shown.set(n, n === "abudhabi" ? "b" : n === "makkah" || n === "taif" ? "r" : "t");
+  // Neighbours whose names would sit on top of each other
+  if (a === "dammam" || b === "dammam" || a === "khobar" || b === "khobar") if (a !== "manama" && b !== "manama") shown.delete("manama");
+  const cityNodes = places.filter((p) => !p.airport).map((p) => p.id);
+
+  return (
+    <svg viewBox={`0 0 ${mapSize.w} ${mapSize.h}`} role="img" aria-label={label} className={className} direction="ltr">
+      <path d={landServed} fill="#fff" fillOpacity=".2" stroke="#fff" strokeOpacity=".4" strokeWidth=".8" />
+      <path d={landSaudi} fill="#fff" fillOpacity=".12" stroke="#fff" strokeOpacity=".4" strokeWidth=".8" />
+      <path d={network} fill="none" stroke="#fff" strokeOpacity=".32" strokeWidth="1.2" strokeLinejoin="round" />
+      {cityNodes.map((n) => <circle key={n} cx={nodes[n][0]} cy={nodes[n][1]} r="2.6" fill="#fff" fillOpacity=".75" />)}
+      {route && (
+        <g key={path}>
+          <path d={path} pathLength={1} className="route-line" fill="none" stroke="#fff" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+          {[a!, b!].map((n) => (
+            <circle key={n} cx={nodes[n][0]} cy={nodes[n][1]} r="7.5" fill="#00008b" stroke="#fff" strokeWidth="3.5" />
+          ))}
+        </g>
+      )}
+      {[...shown].map(([n, side]) => {
+        const [dx, dy, anchor] = spot[side];
+        const on = !!route && (n === a || n === b);
+        return (
+          <text key={n} x={nodes[n][0] + dx} y={nodes[n][1] + dy} textAnchor={anchor} fill="#fff" fillOpacity={on ? 1 : 0.8} fontSize={on ? 19 : 15} fontWeight={on ? 600 : 400}
+            stroke="#00008b" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">
+            {placeName(n, locale).replace(/ \(.*/, "")}
+          </text>
+        );
+      })}
+    </svg>
+  );
+}

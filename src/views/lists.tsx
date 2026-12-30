@@ -1,0 +1,158 @@
+import Link from "next/link";
+import { Photo } from "@/components/Photo";
+import { PhotoCard } from "@/components/PhotoCard";
+import { Scope } from "@/components/Scope";
+import { Cta, Faqs, PageHead, Prose, RouteBoard } from "@/components/ui";
+import { content } from "@/content";
+import { pages, paths, type PageKey } from "@/content/pages";
+import { airportPhoto, corridorPhoto, placePhoto, type PhotoId } from "@/content/photos";
+import { getPlace, places, type Locale } from "@/content/places";
+import { ui } from "@/content/ui";
+import { vehiclePath } from "@/content/vehicle-pages";
+import { vehicles } from "@/content/vehicles";
+import { href } from "@/lib/links";
+
+type P = { locale: Locale };
+export function Head({ locale, page, photo }: { locale: Locale; page: PageKey; photo?: PhotoId }) {
+  const p = pages[locale][page];
+  return <PageHead locale={locale} photo={photo} crumbs={[[p.crumb, paths[page]]]} title={p.h1} intro={p.intro} />;
+}
+export function End({ locale, page, book = "/book" }: { locale: Locale; page: PageKey; book?: string }) {
+  const [title, text] = pages[locale][page].cta!;
+  return <Cta title={title} text={text} href={href(locale, book)} label={ui[locale].getPrice} />;
+}
+
+export function RoutesView({ locale }: P) {
+  const c = content[locale];
+  return (
+    <>
+      <Head locale={locale} page="routes" photo="riyadh" />
+      <div className="wrap grid gap-16 py-16">
+        <section><h2 className="h-section mb-6">{ui[locale].inside}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor)} /></section>
+        {c.corridors.map((x) => <section key={x.slug}><h2 className="h-section mb-6">{x.name}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => r.corridor === x.slug)} /></section>)}
+      </div>
+      <End locale={locale} page="routes" />
+    </>
+  );
+}
+
+export function LocationsView({ locale }: P) {
+  const t = ui[locale], all = content[locale].locations, home = (id: string) => getPlace(id)!.country === "SA";
+  return (
+    <>
+      <Head locale={locale} page="locations" photo="riyadh" />
+      <div className="wrap grid gap-16 py-16">
+        {([[t.saudi, all.filter((l) => home(l.placeId))], [t.abroad, all.filter((l) => !home(l.placeId))]] as const).map(([h, list]) => (
+          <section key={h}>
+            <h2 className="h-section mb-6">{h}</h2>
+            <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {list.map((l) => <li key={l.slug}><PhotoCard locale={locale} href={href(locale, `/locations/${l.slug}`)} photo={placePhoto[l.placeId]} label={l.name} /></li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <End locale={locale} page="locations" />
+    </>
+  );
+}
+
+export function ServicesView({ locale }: P) {
+  return (
+    <>
+      <Head locale={locale} page="services" photo="highway" />
+      <ul className="wrap grid gap-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
+        {content[locale].serviceCards.map((s) => (
+          <li key={s.path}><Link href={href(locale, s.path)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line hover:border-brand">
+            <Photo id={s.photo} locale={locale} decorative sizes="(min-width: 62rem) 24rem, (min-width: 40rem) 50vw, 100vw" className="h-48" />
+            <span className="p-6"><span className="block text-xl font-medium text-brand group-hover:underline">{s.name}</span><span className="mt-2 block text-soft">{s.short}</span></span>
+          </Link></li>
+        ))}
+      </ul>
+      <Scope locale={locale} />
+      <End locale={locale} page="services" />
+    </>
+  );
+}
+
+export function VehiclesView({ locale }: P) {
+  const t = ui[locale], ar = locale === "ar";
+  return (
+    <>
+      <Head locale={locale} page="vehicles" photo="suv-interior" />
+      <ul className="wrap py-10">
+        {vehicles.map((v) => (
+          <li key={v.id} className="grid items-center gap-x-12 gap-y-5 border-b border-line py-10 last:border-0 lg:grid-cols-[21rem_1fr_auto]">
+            <Photo id={v.id} locale={locale} sizes="(min-width: 62rem) 21rem, 100vw" className="aspect-[3/2] w-full max-w-lg rounded-xl" />
+            <div>
+              <h2 className="text-2xl text-brand"><Link className="hover:underline" href={href(locale, vehiclePath(v.id))}>{v[locale]}</Link></h2><p className="text-soft">{ar ? v.exampleAr : v.example}</p>
+              <p className="mt-3 text-lg">{t.seatsLine(v.seats, v.bags, ar ? v.bestAr : v.best)}</p><p className="mt-1 max-w-[60ch] text-soft">{ar ? v.noteAr : v.note}</p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:w-48 lg:flex-col">
+              <Link href={href(locale, vehiclePath(v.id))} className="btn btn-line">{t.details}<span className="sr-only">{t.detailsOf(v[locale])}</span></Link>
+              <Link href={href(locale, `/book?vehicle=${v.id}`)} className="btn btn-blue">{t.aPrice}<span className="sr-only">{t.priceFor(v[locale])}</span></Link>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <End locale={locale} page="vehicles" />
+    </>
+  );
+}
+
+export function CrossBorderView({ locale }: P) {
+  const p = pages[locale].crossBorder, t = ui[locale];
+  return (
+    <>
+      <Head locale={locale} page="crossBorder" photo="causeway" />
+      <div className="wrap py-16">
+        <h2 className="h-section mb-6">{t.chooseCorridor}</h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {content[locale].corridors.map((c) => (
+            <li key={c.slug}><Link href={href(locale, `/cross-border/${c.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line hover:border-brand">
+              <Photo id={corridorPhoto[c.slug]} locale={locale} decorative sizes="(min-width: 62rem) 24rem, (min-width: 40rem) 50vw, 100vw" className="h-44" />
+              <div className="p-6"><h3 className="text-xl text-brand group-hover:underline">{c.name}</h3><p className="mt-3 text-soft">{c.crossings.map((x) => x.name).join(t.comma)}</p></div>
+            </Link></li>
+          ))}
+        </ul>
+      </div>
+      <div className="bg-mist"><div className="wrap grid gap-14 py-16">
+        <Prose locale={locale} photo="causeway-road" sections={p.sections!} />
+        <Faqs title={p.faqTitle!} items={p.faqs!} />
+      </div></div>
+      <End locale={locale} page="crossBorder" />
+    </>
+  );
+}
+
+export function AirportsView({ locale }: P) {
+  const p = pages[locale].airports, t = ui[locale];
+  return (
+    <>
+      <Head locale={locale} page="airports" photo="jeddah-airport" />
+      <div className="wrap grid gap-16 py-16">
+        <section>
+          <h2 className="h-section mb-6">{t.saAirports}</h2>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {content[locale].airports.map((a) => (
+              <li key={a.slug}><Link href={href(locale, `/airport-transfers/${a.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line hover:border-brand">
+                <Photo id={airportPhoto[a.slug]} locale={locale} decorative sizes="(min-width: 40rem) 36rem, 100vw" className="h-48" />
+                <span className="flex gap-6 p-6">
+                  <span className="text-4xl font-medium text-brand">{a.code}</span>
+                  <span><span className="block text-xl font-medium group-hover:underline">{a.city}</span><span className="text-soft">{a.intro}</span></span>
+                </span>
+              </Link></li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2 className="h-section">{t.otherAirports}</h2>
+          <p className="mt-2 max-w-[62ch] text-soft">{t.otherAirportsText}</p>
+          <ul className="mt-6 flex flex-wrap gap-3">{places.filter((x) => x.airport && x.country !== "SA").map((x) => <li key={x.id}><Link href={href(locale, `/book?from=${x.id}`)} className="btn btn-line">{x[locale]}</Link></li>)}</ul>
+        </section>
+        <Prose locale={locale} photo="jeddah-hall" sections={p.sections!} />
+        <Faqs title={p.faqTitle!} items={p.faqs!} />
+      </div>
+      <End locale={locale} page="airports" book="/book?from=jed" />
+    </>
+  );
+}

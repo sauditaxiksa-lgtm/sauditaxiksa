@@ -1,0 +1,48 @@
+import type { Booking } from "./bookings";
+import { refundNote } from "./refund";
+import { site } from "./site";
+import { placeName } from "@/content/places";
+import { getVehicle } from "@/content/vehicles";
+
+export const tripUrl = (b: Booking) => `${site.url}/trip/${b.token}/`;
+export const routeLabel = (b: Booking, locale: "en" | "ar" = "en") =>
+  `${placeName(b.from_id, locale)} ${b.trip_type === "return" ? "⇄" : locale === "ar" ? "←" : "→"} ${placeName(b.to_id, locale)}`;
+export const vehicleLabel = (id: string, locale: "en" | "ar" = "en") =>
+  getVehicle(id)?.[locale] ?? (locale === "ar" ? "حسب اقتراحكم" : "Recommend one for me");
+export const money = (n: number, cur: string) => `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${cur}`;
+
+/** Text for the message that matches the booking's current status, in the customer's language. */
+export function statusMessage(b: Booking): { subject: string; body: string } | null {
+  const ar = b.locale === "ar", url = tripUrl(b), route = routeLabel(b, b.locale), when = `${b.date} ${b.time}`;
+  const price = b.quote_amount != null ? money(b.quote_amount, b.quote_currency) : "";
+  switch (b.status) {
+    case "new":
+      return ar
+        ? { subject: `استلمنا طلبك ${b.ref}`, body: `مرحبًا ${b.name}،\nاستلمنا طلبك ${b.ref}: ${route}، ${when}.\nسنراجع التوفر ونرسل لك سعرًا ثابتًا. لا يوجد حجز مؤكد قبل موافقتك على السعر.\nمتابعة الطلب: ${url}` }
+        : { subject: `We have your request ${b.ref}`, body: `Hello ${b.name},\nWe have your request ${b.ref}: ${route}, ${when}.\nWe will check availability and send you a fixed price. Nothing is booked until you accept it.\nFollow your request: ${url}` };
+    case "quoted":
+      return ar
+        ? { subject: `السعر الثابت لرحلتك ${b.ref}`, body: `مرحبًا ${b.name}،\nالسعر الثابت لرحلتك ${route} بتاريخ ${when} هو ${price} للسيارة كاملة، وصالح حتى ${b.quote_valid_until}.\n${refundNote(b)}\nللتفاصيل والموافقة: ${url}` }
+        : { subject: `Your fixed price for ${b.ref}`, body: `Hello ${b.name},\nThe fixed price for ${route} on ${when} is ${price} for the whole vehicle, valid until ${b.quote_valid_until}.\n${refundNote(b)}\nSee what is included and accept here: ${url}` };
+    case "confirmed":
+      return ar
+        ? { subject: `تم تأكيد رحلتك ${b.ref}`, body: `شكرًا ${b.name}، تم تأكيد رحلتك ${b.ref} (${route}، ${when}) بسعر ${price}.\nسنرسل لك اسم السائق ورقم اللوحة قبل موعد الرحلة.\n${url}` }
+        : { subject: `Your trip ${b.ref} is confirmed`, body: `Thank you ${b.name}. Trip ${b.ref} (${route}, ${when}) is confirmed at ${price}.\nWe will send the driver's name and plate number before pickup.\n${url}` };
+    case "assigned":
+      return ar
+        ? { subject: `بيانات السائق لرحلتك ${b.ref}`, body: `مرحبًا ${b.name}، بيانات رحلتك ${b.ref} بتاريخ ${when}:\nالسائق: ${b.driver_name}، ${b.driver_phone}\nالسيارة: ${b.vehicle_model}، اللوحة ${b.plate}\n${url}` }
+        : { subject: `Driver details for ${b.ref}`, body: `Hello ${b.name}, here are the details for ${b.ref} on ${when}:\nDriver: ${b.driver_name}, ${b.driver_phone}\nVehicle: ${b.vehicle_model}, plate ${b.plate}\n${url}` };
+    case "completed":
+      return ar
+        ? { subject: `شكرًا لسفرك معنا ${b.ref}`, body: `شكرًا ${b.name}. نأمل أن تكون رحلتك ${route} مريحة. يسعدنا سماع ملاحظاتك بالرد على هذه الرسالة.\nالإيصال: ${url}document/` }
+        : { subject: `Thank you for travelling, ${b.ref}`, body: `Thank you ${b.name}. We hope the trip ${route} went well. Reply to this message and tell us how it was.\nYour receipt: ${url}document/` };
+    case "cancelled":
+      return ar
+        ? { subject: `إلغاء الطلب ${b.ref}`, body: `مرحبًا ${b.name}، تم إلغاء طلبك ${b.ref} (${route}، ${when}). إذا كان هذا غير صحيح فيرجى الرد على هذه الرسالة.` }
+        : { subject: `Request ${b.ref} is cancelled`, body: `Hello ${b.name}, your request ${b.ref} (${route}, ${when}) has been cancelled. If this is a mistake, reply to this message.` };
+  }
+}
+
+/** Partner enquiry deliberately leaves out the customer's name and number. */
+export const partnerMessage = (b: Booking) =>
+  `Trip enquiry ${b.ref}\n${routeLabel(b)}\nDate: ${b.date} ${b.time}${b.return_date ? `\nReturn: ${b.return_date} ${b.return_time}` : ""}\nPassengers: ${b.passengers}, bags: ${b.bags}${b.child_seats ? `, child seats: ${b.child_seats}` : ""}\nVehicle: ${vehicleLabel(b.vehicle)}\nPlease send your price, vehicle model and year, and confirm the operating permit for this route.`;

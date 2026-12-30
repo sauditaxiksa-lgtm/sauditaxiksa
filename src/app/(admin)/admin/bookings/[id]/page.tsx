@@ -1,0 +1,84 @@
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { AdminBar } from "@/components/AdminBar";
+import { Facts, TripFacts } from "@/components/TripFacts";
+import { isCrossBorder } from "@/content/places";
+import { assignAction, cancelAction, completeAction, confirmAction, noteAction, paymentAction, quoteAction } from "@/lib/admin-actions";
+import { requireAdmin } from "@/lib/auth";
+import { todayInRiyadh } from "@/lib/booking-schema";
+import { getBooking, getEvents, listPartners, partnerProblem } from "@/lib/bookings";
+import { money, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
+import { waLink } from "@/lib/site";
+
+const Card = ({ title, children }: { title: string; children: ReactNode }) => <section className="rounded-xl border border-line bg-white p-6"><h2 className="mb-4 text-xl">{title}</h2>{children}</section>;
+const F = ({ name, label, ...p }: { name: string; label: string } & React.ComponentProps<"input">) => <div><label className="label" htmlFor={`f-${name}`}>{label}</label><input id={`f-${name}`} name={name} className="field" {...p} /></div>;
+
+export default async function Page({ params, searchParams }: PageProps<"/admin/bookings/[id]">) {
+  await requireAdmin();
+  const b = await getBooking(Number((await params).id));
+  if (!b) notFound();
+  const q = await searchParams;
+  const [events, partners] = await Promise.all([getEvents(b.id), listPartners()]);
+  const open = !["completed", "cancelled"].includes(b.status), crosses = !!b.to_id && isCrossBorder(b.from_id, b.to_id);
+  const checked = partners.map((p) => ({ p, problem: partnerProblem(p, b) })), usable = checked.filter((x) => !x.problem);
+  const m = statusMessage(b)!, today = todayInRiyadh();
+  // Local numbers such as 05XXXXXXXX do not work in wa.me links
+  const phone = b.phone.replace(/\D/g, "").replace(/^00/, "").replace(/^05(\d{8})$/, "9665$1");
+  const balance = b.quote_amount == null ? 0 : b.quote_amount - b.amount_paid;
+  const id = <input type="hidden" name="id" value={b.id} />;
+  return (
+    <><AdminBar ok={typeof q.ok === "string" ? q.ok : undefined} error={typeof q.error === "string" ? q.error : undefined} />
+      <main className="wrap grid items-start gap-6 py-8 lg:grid-cols-[1fr_1.15fr]">
+        <div className="lg:col-span-2"><p className="text-soft">{b.ref}, <span className="capitalize">{b.status}</span></p><h1 className="text-3xl text-brand">{routeLabel(b)}</h1></div>
+        <div className="grid gap-6">
+          <Card title="Customer"><Facts items={[["Name", b.name], ["Phone", b.phone, true], ["Email", b.email, true], ["Language", b.locale === "ar" ? "Arabic" : "English"], ["Notes", b.notes], ["Border documents", b.documents === "ready" ? "Says all are ready" : b.documents === "help" ? "NEEDS GUIDANCE" : ""]]} /></Card>
+          <Card title="Trip"><TripFacts b={b} locale="en" />
+            {b.partner_id && <div className="mt-5"><Facts items={[["Partner", partners.find((p) => p.id === b.partner_id)?.name], ["Driver", b.driver_name], ["Driver phone", b.driver_phone, true], ["Vehicle", b.vehicle_model], ["Plate", b.plate], ["Permit check", b.permit_note], ["Partner cost", b.partner_cost == null ? "" : money(b.partner_cost, b.quote_currency)], ["Margin", b.partner_cost == null || b.quote_amount == null ? "" : money(b.quote_amount - b.partner_cost, b.quote_currency)]]} /></div>}
+          </Card>
+          <Card title="History">
+            <form action={noteAction} className="mb-4 flex gap-2">{id}<label className="sr-only" htmlFor="note">Note</label><input id="note" name="text" required className="field" placeholder="Add an internal note" /><button className="btn btn-line">Add</button></form>
+            <ul>{events.map((e) => <li key={e.id} className="border-t border-line py-2.5"><span className="block text-sm text-soft">{new Date(e.at).toLocaleString("en-GB", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}, {e.actor}</span>{e.text}</li>)}</ul>
+          </Card>
+        </div>
+        <div className="grid gap-6">
+          <Card title="Message to the customer">
+            <p dir="auto" className="whitespace-pre-line rounded-lg bg-mist p-4">{m.body}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-4"><a className="btn btn-blue" target="_blank" rel="noopener noreferrer" href={waLink(m.body, phone)}>Send on WhatsApp</a><a className="link" target="_blank" rel="noopener noreferrer" href={tripUrl(b)}>Customer page</a></div>
+          </Card>
+          {(b.status === "new" || b.status === "quoted") && <>
+            <Card title="Ask partners for a price">
+              {usable.length ? <ul>{usable.map(({ p }) => <li key={p.id} className="flex items-center justify-between gap-4 border-t border-line py-2.5"><span>{p.name}<span className="block text-sm text-soft">Licence until {p.licence_expiry}</span></span><a className="link" target="_blank" rel="noopener noreferrer" href={waLink(partnerMessage(b), p.phone)}>Ask on WhatsApp</a></li>)}</ul>
+                : <p className="text-soft">No active partner is cleared for this corridor on this date. Add one, or update its corridors and licence, under Partners.</p>}
+            </Card>
+            <Card title={b.status === "new" ? "Send a price" : "Change the price"}>
+              <form action={quoteAction} className="grid gap-4 sm:grid-cols-2">{id}
+                <F name="amount" label="Total price, whole vehicle" type="number" step="0.01" min="1" required defaultValue={b.quote_amount ?? ""} />
+                <div><label className="label" htmlFor="currency">Currency</label><select id="currency" name="currency" className="field" defaultValue={b.quote_currency}>{["SAR", "BHD", "AED", "QAR", "KWD", "JOD", "USD"].map((c) => <option key={c}>{c}</option>)}</select></div>
+                <F name="validUntil" label="Valid until" type="date" min={today} max={b.date} required defaultValue={b.quote_valid_until} />
+                <div className="sm:col-span-2"><label className="label" htmlFor="includes">Included and conditions, in the customer&apos;s language</label><textarea id="includes" name="includes" required rows={6} className="field" defaultValue={b.quote_includes} aria-describedby="inc-h" />
+                  <p id="inc-h" className="mt-1 text-sm text-soft">Cover: fuel and tolls, waiting time, payment method and timing{crosses ? ", same car or car change at the border, border waiting" : ""}. The 7-day refund rule is shown to the customer automatically, so do not write a different one here.</p></div>
+                <button className="btn btn-blue sm:col-span-2">Save price</button>
+              </form>
+              {b.status === "quoted" && <form action={confirmAction} className="mt-5 border-t border-line pt-5">{id}<p className="mb-3 text-soft">Did the customer agree by phone or WhatsApp?</p><button className="btn btn-line">Mark as accepted</button></form>}
+            </Card></>}
+          {(b.status === "confirmed" || b.status === "assigned") && <Card title={b.status === "confirmed" ? "Assign a driver" : "Change the driver"}>
+            <form action={assignAction} className="grid gap-4 sm:grid-cols-2">{id}
+              <div className="sm:col-span-2"><label className="label" htmlFor="partner">Partner</label><select id="partner" name="partner" required className="field" defaultValue={b.partner_id ?? ""}><option value="">Choose a partner</option>{checked.map(({ p, problem }) => <option key={p.id} value={p.id} disabled={!!problem}>{p.name}{problem ? ` (${problem})` : ""}</option>)}</select></div>
+              <F name="driverName" label="Driver name" required defaultValue={b.driver_name} /><F name="driverPhone" label="Driver phone" type="tel" required defaultValue={b.driver_phone} />
+              <F name="model" label="Vehicle and year" required defaultValue={b.vehicle_model} /><F name="plate" label="Plate number" required defaultValue={b.plate} />
+              <F name="cost" label={`Partner cost (${b.quote_currency})`} type="number" min="0" step="0.01" defaultValue={b.partner_cost ?? ""} />
+              {crosses && <div className="sm:col-span-2"><label className="label" htmlFor="permitNote">Cross-border permit check</label><textarea id="permitNote" name="permitNote" required rows={3} className="field" defaultValue={b.permit_note} placeholder="Operating card number, expiry, who confirmed it and when" /></div>}
+              <button className="btn btn-blue sm:col-span-2">Save driver</button>
+            </form>
+            {b.status === "assigned" && <form action={completeAction} className="mt-5 border-t border-line pt-5">{id}<button className="btn btn-line">Mark trip as completed</button></form>}
+          </Card>}
+          {b.quote_amount != null && ["confirmed", "assigned", "completed"].includes(b.status) && <Card title="Payment">
+            <p>Paid {money(b.amount_paid, b.quote_currency)} of {money(b.quote_amount, b.quote_currency)}</p>
+            {balance > 0 && <form action={paymentAction} className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">{id}<F name="amount" label="Amount received" type="number" min="0.01" step="0.01" max={balance} required /><F name="method" label="Method" placeholder="Cash, transfer" /><button className="btn btn-line">Record</button></form>}
+            {b.amount_paid > 0 && <a className="link mt-4 inline-block" target="_blank" rel="noopener noreferrer" href={`/trip/${b.token}/document`}>Open receipt</a>}
+          </Card>}
+          {open && <Card title="Cancel this booking"><form action={cancelAction} className="flex gap-2">{id}<label className="sr-only" htmlFor="reason">Reason</label><input id="reason" name="reason" required className="field" placeholder="Reason, for your records" /><button className="btn btn-line shrink-0 text-alert">Cancel booking</button></form></Card>}
+        </div>
+      </main></>
+  );
+}

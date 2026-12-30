@@ -1,0 +1,70 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { content } from "@/content";
+import { ui } from "@/content/ui";
+import { getVehicle } from "@/content/vehicles";
+import { dicts } from "@/content/dict";
+import type { Locale } from "@/content/places";
+import { href } from "@/lib/links";
+import { site, waLink } from "@/lib/site";
+import { Header, type NavGroup } from "./Header";
+
+function navFor(locale: Locale): NavGroup[] {
+  const t = dicts[locale].nav, c = content[locale], to = (p: string) => href(locale, p);
+  const popular = ["riyadh", "jeddah", "makkah", "madinah", "dammam", "bahrain", "dubai", "doha", "kuwait"];
+  return [
+    { label: t.services, href: to("/services"), items: c.serviceCards.map((s) => ({ label: s.name, href: to(s.path) })) },
+    { label: t.locations, href: to("/locations"), items: [...popular.map((s) => ({ label: c.location(s)!.name, href: to(`/locations/${s}`) })), { label: ui[locale].allLoc, href: to("/locations") }] },
+    { label: t.routes, href: to("/routes") },
+    { label: t.crossBorder, href: to("/cross-border"), items: c.corridors.map((x) => ({ label: x.name, href: to(`/cross-border/${x.slug}`) })) },
+    { label: t.airports, href: to("/airport-transfers"), items: c.airports.map((a) => ({ label: `${a.city} (${a.code})`, href: to(`/airport-transfers/${a.slug}`) })) },
+    { label: t.vehicles, href: to("/vehicles"), items: c.vehiclePages.map((v) => ({ label: getVehicle(v.id)![locale], href: to(`/vehicles/${v.slug}`) })) },
+  ];
+}
+
+export function Shell({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const t = dicts[locale], f = t.footer;
+  const col = "mb-3 font-medium text-white", a = "inline-block py-1 text-white/80 hover:text-white hover:underline";
+  return (
+    <>
+      <Header locale={locale} groups={navFor(locale)} />
+      <main className="flex-1">{children}</main>
+      <footer className="no-print bg-brand text-[.95rem] text-white/80">
+        <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div>
+            <p className="text-xl font-semibold text-white" dir="ltr" style={{ textAlign: "start" }}>{site.name}</p>
+            <p className="mt-3 max-w-[34ch]">{f.line}</p>
+            {site.whatsapp && <p className="mt-4"><a className={a} href={waLink(t.waText)}>WhatsApp <span dir="ltr">+{site.whatsapp}</span></a></p>}
+            {site.email && <p><a className={a} href={`mailto:${site.email}`}>{site.email}</a></p>}
+          </div>
+          <FooterCol h={t.nav.crossBorder} col={col}>
+            {content[locale].corridors.map((c) => <li key={c.slug}><Link className={a} href={href(locale, `/cross-border/${c.slug}`)}>{c.name}</Link></li>)}
+          </FooterCol>
+          <FooterCol h={t.nav.airports} col={col}>
+            {content[locale].airports.map((x) => <li key={x.slug}><Link className={a} href={href(locale, `/airport-transfers/${x.slug}`)}>{ui[locale].airport(x.city)}</Link></li>)}
+          </FooterCol>
+          <FooterCol h={f.company} col={col}>
+            {[[t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
+              <li key={h}><Link className={a} href={href(locale, h)}>{l}</Link></li>
+            ))}
+          </FooterCol>
+        </div>
+        <div className="border-t border-white/20">
+          <p className="wrap flex flex-wrap gap-x-6 gap-y-1 py-5 text-sm">
+            <span dir="ltr">© {site.legalName || site.name}</span>
+            {site.crNumber && <span>{f.cr} {site.crNumber}</span>}
+            {site.tgaLicence && <span>{f.licence} {site.tgaLicence}</span>}
+          </p>
+        </div>
+      </footer>
+      {site.whatsapp && (
+        <a href={waLink(t.waText)} className="no-print fixed bottom-4 end-4 z-30 flex size-14 items-center justify-center rounded-full border-2 border-white bg-brand text-white shadow-lg hover:bg-brand-deep" aria-label={t.wa}>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.600-6.100c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.800 6.800 0 0 1-3.400-3c-.2-.4.2-.4.6-1.200.1-.200 0-.3 0-.5l-.8-1.800c-.2-.500-.4-.400-.6-.400h-.5a1 1 0 0 0-.7.300c-.8.800-1 1.800-.7 2.900.3 1 1 2 1.200 2.200a10 10 0 0 0 5.600 3.900c1.300.2 2.400-.3 2.900-1.100.2-.4.2-.9.1-1l-.5-.3Z" /></svg>
+        </a>
+      )}
+    </>
+  );
+}
+function FooterCol({ h, col, children }: { h: string; col: string; children: ReactNode }) {
+  return <div><p className={col}>{h}</p><ul>{children}</ul></div>;
+}
