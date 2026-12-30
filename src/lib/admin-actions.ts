@@ -9,7 +9,8 @@ import { todayInRiyadh } from "./booking-schema";
 import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking, getBooking, getPartner, partnerProblem, recordPayment, savePartner, saveQuote } from "./bookings";
 import { clientKey } from "./client-key";
 import { underLimit } from "./db";
-import { notifyCustomer, replyToCustomer } from "./notify";
+import { notifyCustomer, replyToCustomer, sendAnswer } from "./notify";
+import { answerQuestion, getQuestion, hideQuestion } from "./questions";
 import { hideReasons, hideReview, publishReview, replyToReview } from "./reviews";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -129,4 +130,21 @@ export async function replyReviewAction(f: FormData) {
   await requireAdmin();
   if (!(await replyToReview(Number(f.get("id")), s(f, "reply").replace(/\r\n/g, "\n").slice(0, 1000)))) return reviewDone("This review was not found.", true);
   reviewDone("Answer saved.");
+}
+
+const questionDone = (msg: string, bad = false): never => redirect(`/admin/questions/?${bad ? "error" : "ok"}=${encodeURIComponent(msg)}`);
+export async function answerQuestionAction(f: FormData) {
+  await requireAdmin();
+  const q = await getQuestion(Number(f.get("id"))), body = s(f, "body").replace(/\r\n/g, "\n").slice(0, 600), answer = s(f, "answer").replace(/\r\n/g, "\n").slice(0, 2000);
+  if (!q) return questionDone("This question was not found.", true);
+  if (body.length < 5 || answer.length < 2) return questionDone("Write an answer first.", true);
+  await answerQuestion(q.id, body, answer);
+  // Only the first answer is emailed, not later corrections.
+  const mailed = q.status === "pending" && (await sendAnswer(q, answer));
+  questionDone(mailed ? "Published, and emailed to the person who asked." : "Published. It is on the site now.");
+}
+export async function hideQuestionAction(f: FormData) {
+  await requireAdmin();
+  await hideQuestion(Number(f.get("id")));
+  questionDone("Hidden.");
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
 import { RouteMap } from "@/components/RouteMap";
+import { TopicQuestions } from "@/components/TopicQuestions";
 import { TripList } from "@/components/TripList";
 import { Cta, Faqs, JsonLd, PageHead, PriceTable, Prose, RouteBoard } from "@/components/ui";
 import { content } from "@/content";
@@ -10,6 +11,7 @@ import { pages } from "@/content/pages";
 import { airportPhoto, corridorPhoto, placePhoto, routePhoto } from "@/content/photos";
 import { findRoute, getPlace, placeName, type Locale } from "@/content/places";
 import type { RoutePage } from "@/content/routes";
+import { questionText } from "@/content/questions";
 import { ui } from "@/content/ui";
 import { vehiclePath } from "@/content/vehicle-pages";
 import { getVehicle } from "@/content/vehicles";
@@ -50,6 +52,7 @@ export function RouteView({ locale, slug }: P) {
           <Photo id={routePhoto(r.slug, r.to)} locale={locale} sizes="(min-width: 62rem) 50rem, 100vw" className="aspect-[16/8] rounded-xl" />
           <Prose sections={r.sections} />
           <Faqs title={t.routeFaq} items={r.faqs} />
+          <TopicQuestions about={`route:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         </div>
         <aside className="grid gap-6 lg:sticky lg:top-24">
           <PriceTable slug={r.slug} book={book} locale={locale} />
@@ -91,6 +94,7 @@ export function LocationView({ locale, slug }: P) {
         {guide && <p className="text-lg"><Link className="link" href={href(locale, `/guides/${guide.slug}`)}>{guideUi[locale].link(guide[locale].name)}</Link></p>}
         {airport && <p className="max-w-[68ch] text-lg">{t.landing(airport.name)}<Link className="link" href={href(locale, `/airport-transfers/${airport.slug}`)}>{t.landingLink(airport.city)}</Link>.</p>}
         <Faqs title={t.locFaq(l.name)} items={[...l.faqs, t.share]} />
+        <TopicQuestions about={`location:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         <section>
           <h2 className="text-2xl">{t.otherLoc}</h2>
           <ul className="mt-5 flex flex-wrap gap-3">{near.map((x) => <li key={x.slug}><Link className="btn btn-line" href={href(locale, `/locations/${x.slug}`)}>{x.name}</Link></li>)}</ul>

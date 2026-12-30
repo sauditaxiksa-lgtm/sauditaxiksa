@@ -4,10 +4,12 @@ import { dicts } from "@/content/dict";
 import type { PhotoId } from "@/content/photos";
 import { placeName, type Locale } from "@/content/places";
 import type { RoutePage } from "@/content/routes";
+import { tours, tourUi } from "@/content/tours";
 import { vehiclePath } from "@/content/vehicle-pages";
 import { vehicles } from "@/content/vehicles";
 import { href } from "@/lib/links";
 import { site } from "@/lib/site";
+import { TourCards } from "@/views/tours";
 import { Hero } from "./Hero";
 import { PhotoCard } from "./PhotoCard";
 import { Scope } from "./Scope";
@@ -54,6 +56,12 @@ export function Home({ locale }: { locale: Locale }) {
         <p className="mb-8 mt-2 text-soft">{h.routesP}</p>
         <RouteBoard routes={top.map(c.route) as RoutePage[]} locale={locale} />
         <Link href={href(locale, "/routes")} className="btn btn-line mt-8">{h.allRoutes}</Link>
+      </section>
+
+      <section className="wrap pb-16 lg:pb-20">
+        <h2 className="h-section mb-8">{tourUi[locale].link}</h2>
+        <TourCards locale={locale} list={tours.slice(0, 3)} />
+        <Link href={href(locale, "/tours")} className="btn btn-line mt-8">{tourUi[locale].more}</Link>
       </section>
 
       <section id="services" className="scroll-mt-20 bg-mist">

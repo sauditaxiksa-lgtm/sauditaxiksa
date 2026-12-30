@@ -4,7 +4,7 @@ export function AdminBar({ ok, error }: { ok?: string; error?: string }) {
   return (
     <>
       <header className="bg-brand text-white"><div className="wrap flex min-h-14 flex-wrap items-center gap-x-6">
-        <Link href="/admin/" className="py-3 font-medium">Bookings</Link><Link href="/admin/reviews/" className="py-3 font-medium">Reviews</Link><Link href="/admin/partners/" className="py-3 font-medium">Partners</Link>
+        <Link href="/admin/" className="py-3 font-medium">Bookings</Link><Link href="/admin/reviews/" className="py-3 font-medium">Reviews</Link><Link href="/admin/questions/" className="py-3 font-medium">Questions</Link><Link href="/admin/partners/" className="py-3 font-medium">Partners</Link>
         <Link href="/" className="ms-auto py-3 text-white/80 hover:text-white">View site</Link>
         <form action={logout}><button className="cursor-pointer py-3 text-white/80 hover:text-white">Sign out</button></form>
       </div></header>

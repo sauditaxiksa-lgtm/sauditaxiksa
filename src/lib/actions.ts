@@ -4,12 +4,17 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { serviceOpen } from "@/content/launch";
 import { isCrossBorder, tooClose } from "@/content/places";
+import { MAX_STOPS, stopsFor } from "@/content/stops";
+import { getTour, planFits } from "@/content/tours";
 import { bookingSchema, todayInRiyadh } from "./booking-schema";
 import { confirmBooking, createBooking, getBooking, getBookingByToken } from "./bookings";
 import { underLimit } from "./db";
-import { notifyCustomer, notifyOffice } from "./notify";
+import { alertOffice, notifyCustomer, notifyOffice } from "./notify";
 import { clientKey } from "./client-key";
+import { href } from "./links";
+import { createQuestion } from "./questions";
 import { createReview } from "./reviews";
+import { topic } from "./topics";
 
 export type FormState = { errors?: Record<string, string>; problem?: "failed" | "limited" } | null;
 
@@ -29,7 +34,9 @@ export async function submitBooking(_: FormState, form: FormData): Promise<FormS
     // Hidden field that people never see. Bots fill it in and get a neutral answer.
     if (form.get("website")) return { problem: "failed" };
     if (!(await underLimit(`book:${clientKey(await headers())}`, 8, 60))) return { problem: "limited" };
-    const b = await createBooking(parsed.data);
+    const d = parsed.data, tour = getTour(String(form.get("plan") ?? "")), can = stopsFor(d.from, d.to);
+    const plan = tour && d.tripType === "return" && planFits(tour, d.from, d.to) ? tour.slug : "";
+    const b = await createBooking(d, { plan, stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
     token = b.token;
     await Promise.all([notifyCustomer(b), notifyOffice(b, "New request")]);
   } catch (e) {
@@ -61,4 +68,18 @@ export async function sendReview(form: FormData) {
   if (await createReview(b, { rating, body, author })) await notifyOffice(b, `New review, ${rating} of 5`);
   // The query makes this a new address. With only the hash, the browser would keep showing the old form.
   redirect(`/trip/${b.token}/?review=sent#review`);
+}
+
+export async function askQuestion(form: FormData) {
+  const text = (k: string) => String(form.get(k) ?? "").trim();
+  const locale = text("locale") === "ar" ? "ar" : "en", asked = topic(text("about"), locale), about = asked ? text("about") : "";
+  const back = (q: string): never => redirect(href(locale, `/questions?${q}${about ? `&about=${about}` : ""}#ask`));
+  const body = text("body").replace(/\r\n/g, "\n"), author = text("name").replace(/\s+/g, " "), email = text("email");
+  if (body.length < 10 || body.length > 600 || author.length < 2 || author.length > 40 || email.length > 200 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || text("consent") !== "yes") return back("error=invalid");
+  // Bots fill in the hidden field. They get the same thanks, and nothing is saved.
+  if (form.get("website")) return back("sent=1");
+  if (!(await underLimit(`ask:${clientKey(await headers())}`, 5, 60))) return back("error=limited");
+  await createQuestion({ about, locale, author, email, body });
+  await alertOffice(`New question${asked ? `: ${asked.label}` : ""}`, body, "/admin/questions/");
+  back("sent=1");
 }

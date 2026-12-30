@@ -1,6 +1,7 @@
 import "server-only";
 import { addEvent, type Booking } from "./bookings";
-import { routeLabel, statusMessage, tripUrl } from "./messages";
+import { href } from "./links";
+import { extraLines, routeLabel, statusMessage, tripUrl } from "./messages";
 import { site } from "./site";
 
 /** Every email leaves from, and is answered to, the company address. Cloudflare forwards what arrives there to the office inbox. */
@@ -69,12 +70,31 @@ export async function notifyCustomer(b: Booking) {
 export const replyToCustomer = (b: Booking, text: string) =>
   toCustomer(b, b.locale === "ar" ? `بخصوص طلبك ${b.ref}` : `About your request ${b.ref}`, text, `Email sent to the customer: ${text}`);
 
+/** An alert that belongs to no booking. */
+export async function alertOffice(what: string, text: string, path: string) {
+  if (!officeReady()) return;
+  const url = site.url + path;
+  try {
+    await sendToOffice({ to: process.env.OPERATIONS_EMAIL!, subject: what, text: `${what}\n${text}\n\n${url}`, html: layout({ ar: false, body: `${what}\n${text}`, ref: "", button: ["Open in the office", url] }) });
+  } catch (e) { console.error("office email failed", e); }
+}
+/** Sends the answer to whoever asked, if they left an address. */
+export async function sendAnswer(q: { email: string; locale: "en" | "ar"; author: string; body: string }, answer: string) {
+  if (!q.email || !customerEmailReady()) return false;
+  const ar = q.locale === "ar", url = site.url + href(q.locale, "/questions"), subject = ar ? "إجابة سؤالك" : "The answer to your question";
+  const body = ar ? `مرحبًا ${q.author}،\nسألت: ${q.body}\n\n${answer}` : `Hello ${q.author},\nYou asked: ${q.body}\n\n${answer}`;
+  try {
+    await sendToCustomer({ to: q.email, subject, text: `${body}\n\n${url}`, html: layout({ ar, body, ref: "", button: [ar ? "كل الأسئلة" : "All questions", url] }) });
+    return true;
+  } catch (e) { console.error("answer email failed", e); return false; }
+}
+
 export async function notifyOffice(b: Booking, what: string) {
   if (!officeReady()) return;
   const to = process.env.OPERATIONS_EMAIL!;
   const url = `${site.url}/admin/bookings/${b.id}/`;
   const text = [routeLabel(b), `Pickup: ${b.date} ${b.time}`, b.return_date && `Return: ${b.return_date} ${b.return_time}`, `${b.passengers} passengers, ${b.bags} bags`,
-    `Name: ${b.name}`, `Phone: ${b.phone}`, b.email && `Email: ${b.email}`, b.notes && `Notes: ${b.notes}`].filter(Boolean).join("\n");
+    ...extraLines(b), `Name: ${b.name}`, `Phone: ${b.phone}`, b.email && `Email: ${b.email}`, b.notes && `Notes: ${b.notes}`].filter(Boolean).join("\n");
   try {
     await sendToOffice({ to, subject: `${what}: ${b.ref} ${routeLabel(b)}`, text: `${what}\n${text}\n\n${url}`, html: layout({ ar: false, body: `${what}\n${text}`, ref: b.ref, button: ["Open in the office", url] }) });
   } catch (e) {

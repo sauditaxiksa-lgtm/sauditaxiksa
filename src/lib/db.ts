@@ -92,6 +92,24 @@ const schema = [
     reply TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL
   )`,
+  // Kept apart from bookings because that table was already in use when stops were added.
+  `CREATE TABLE IF NOT EXISTS booking_extras (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    stops TEXT NOT NULL DEFAULT '[]',
+    plan TEXT NOT NULL DEFAULT ''
+  )`,
+  `CREATE TABLE IF NOT EXISTS questions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    about TEXT NOT NULL DEFAULT '',
+    locale TEXT NOT NULL,
+    author TEXT NOT NULL,
+    email TEXT NOT NULL DEFAULT '',
+    body TEXT NOT NULL,
+    answer TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS questions_public ON questions(status, locale, about)`,
   `CREATE TABLE IF NOT EXISTS attempts (key TEXT NOT NULL, at INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS attempts_key ON attempts(key, at)`,
 ];

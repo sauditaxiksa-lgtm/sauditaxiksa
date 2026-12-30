@@ -2,17 +2,21 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { dicts } from "@/content/dict";
 import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } from "@/content/places";
+import { MAX_STOPS, stopLabel, stopsFor, stopText } from "@/content/stops";
+import { legsOf, planFits } from "@/content/tour-plan";
 import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
 import { submitBooking } from "@/lib/actions";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
 
-export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags", string>>;
+export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags" | "plan", string>>;
+type PlanInfo = { slug: string; name: string; via: string[]; to: string; days: number };
+const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 type TripType = "oneway" | "return";
 
 const whole = (v: string | undefined, min: number, max: number) => (v && /^\d{1,2}$/.test(v) && +v >= min && +v <= max ? +v : 2);
 
-export function BookingForm({ locale, today, initial }: { locale: Locale; today: string; initial: Initial }) {
+export function BookingForm({ locale, today, initial, tour }: { locale: Locale; today: string; initial: Initial; tour?: PlanInfo }) {
   const t = dicts[locale], f = t.form;
   const [state, action, pending] = useActionState(submitBooking, null);
   const [type, setType] = useState<TripType>(initial.type === "return" ? "return" : "oneway");
@@ -20,6 +24,10 @@ export function BookingForm({ locale, today, initial }: { locale: Locale; today:
   const [to, setTo] = useState(tooClose(initial.from, initial.to) ? "" : getPlace(initial.to)?.id ?? "");
   const [date, setDate] = useState(initial.date ?? "");
   const [vehicle, setVehicle] = useState<VehicleId | "any">(getVehicle(initial.vehicle)?.id ?? "any");
+  const [returnDate, setReturnDate] = useState("");
+  const [picked, setPicked] = useState<string[]>([]);
+  const stops = stopsFor(from, to), chosen = picked.filter((x) => stops.includes(x)), st = stopText[locale];
+  const plan = tour && type === "return" && planFits(tour, from, to) ? tour : undefined;
   const form = useRef<HTMLFormElement>(null);
   const errors = state?.errors ?? {};
   const crosses = isCrossBorder(from, to);
@@ -72,18 +80,40 @@ export function BookingForm({ locale, today, initial }: { locale: Locale; today:
               </label>
             ))}
           </div>
-          <p className="mb-5 max-w-[60ch] text-soft">{f.scope}</p>
+          {plan ? (
+            <div className="mb-5 rounded-lg border-2 border-brand p-4"><input type="hidden" name="plan" value={plan.slug} />
+              <p className="font-medium text-brand">{plan.name}</p><p>{legsOf(plan, from).map((x) => placeName(x, locale)).join(locale === "ar" ? " ← " : " → ")}</p></div>
+          ) : <p className="mb-5 max-w-[60ch] text-soft">{f.scope}</p>}
           <div className={group}>
             {row("from", f.from, <select {...attrs("from")} value={from} onChange={(e) => { setFrom(e.target.value); if (tooClose(e.target.value, to)) setTo(""); }}><PlaceOptions locale={locale} placeholder={f.choose} /></select>)}
             {row("to", f.to, <select {...attrs("to")} value={to} onChange={(e) => setTo(e.target.value)}><PlaceOptions locale={locale} placeholder={f.choose} from={from} /></select>)}
             {row("fromDetail", f.fromDetail, <input {...attrs("fromDetail")} maxLength={200} />, { optional: true })}
             {row("toDetail", f.toDetail, <input {...attrs("toDetail")} maxLength={200} />, { optional: true })}
-            {row("date", f.date, <input {...attrs("date")} type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} />)}
+            {row("date", f.date, <input {...attrs("date")} type="date" min={today} value={date} onChange={(e) => {
+              const d = e.target.value;
+              // A plan has a set length, so its last day follows the first until the customer picks another.
+              if (plan && d && (!returnDate || (date && returnDate === addDays(date, plan.days - 1)))) setReturnDate(addDays(d, plan.days - 1));
+              setDate(d);
+            }} />)}
             {row("time", f.time, <input {...attrs("time")} type="time" defaultValue={initial.time} />)}
-            {type === "return" && row("returnDate", f.returnDate, <input {...attrs("returnDate")} type="date" min={date || today} />)}
+            {type === "return" && row("returnDate", f.returnDate, <input {...attrs("returnDate")} type="date" min={date || today} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />)}
             {type === "return" && row("returnTime", f.returnTime, <input {...attrs("returnTime")} type="time" />)}
             {fromAirport && row("flight", f.flight, <input {...attrs("flight", true)} dir="ltr" maxLength={20} />, { optional: true, hint: f.flightHint, wide: true })}
           </div>
+          {stops.length > 0 && (
+            <fieldset className="mt-6">
+              <legend className="label">{st.h}<span className="font-normal text-soft"> ({f.optional})</span></legend>
+              <p className="mb-3 text-sm text-soft">{st.hint}</p>
+              <div className="grid gap-2 sm:grid-cols-2">{stops.map((x) => {
+                const on = chosen.includes(x);
+                return (
+                  <label key={x} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line px-3 py-2 has-checked:border-brand has-checked:bg-mist has-disabled:cursor-default has-disabled:opacity-50">
+                    <input type="checkbox" name="stop" value={x} checked={on} disabled={!on && chosen.length >= MAX_STOPS} onChange={() => setPicked(on ? chosen.filter((y) => y !== x) : [...chosen, x])} className="size-5 shrink-0 accent-brand" />{stopLabel(x, locale)}
+                  </label>
+                );
+              })}</div>
+            </fieldset>
+          )}
           {crosses && (
             <fieldset className="mt-6 rounded-lg border border-brand p-5">
               <legend className="px-2 font-medium text-brand">{f.documents}</legend>

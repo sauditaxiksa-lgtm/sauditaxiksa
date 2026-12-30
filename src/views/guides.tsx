@@ -2,16 +2,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
 import { PhotoCard } from "@/components/PhotoCard";
+import { TopicQuestions } from "@/components/TopicQuestions";
 import { TripList } from "@/components/TripList";
 import { Cta, Faqs, JsonLd, PageHead, Prose } from "@/components/ui";
 import { content } from "@/content";
 import { getGuide, guides, guideUi } from "@/content/guides";
 import { pages } from "@/content/pages";
 import type { Locale } from "@/content/places";
+import { questionText } from "@/content/questions";
+import { tours, tourUi } from "@/content/tours";
 import { href } from "@/lib/links";
 import { meta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { End, Head } from "./lists";
+import { TourCards } from "./tours";
 
 export function guideMeta(locale: Locale, slug: string) {
   const g = getGuide(slug)?.[locale];
@@ -38,7 +42,7 @@ export function GuidesView({ locale }: { locale: Locale }) {
 export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
   const g = getGuide(slug);
   if (!g) notFound();
-  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!;
+  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!, trips = tours.filter((o) => o.via.includes(g.placeId)).slice(0, 3);
   return (
     <>
       <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].guides.crumb, "/guides/"], [x.name, `/guides/${slug}/`]]} title={x.h1} intro={x.intro} />
@@ -72,6 +76,8 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
           <p className="mt-5"><Link className="link" href={href(locale, `/locations/${city.slug}`)}>{city.title}</Link></p>
         </section>
         <Faqs title={t.faq(x.name)} items={x.faqs} />
+        <TopicQuestions about={`guide:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
+        {trips.length > 0 && <section><h2 className="h-section mb-6">{tourUi[locale].link}</h2><TourCards locale={locale} list={trips} /></section>}
         <section>
           <h2 className="text-2xl">{t.more}</h2>
           <ul className="mt-5 flex flex-wrap gap-3">{guides.filter((o) => o !== g).map((o) => <li key={o.slug}><Link className="btn btn-line" href={href(locale, `/guides/${o.slug}`)}>{o[locale].name}</Link></li>)}</ul>

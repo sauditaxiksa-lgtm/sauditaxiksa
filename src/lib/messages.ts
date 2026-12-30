@@ -3,6 +3,8 @@ import { refundNote } from "./refund";
 import { site } from "./site";
 import { notice, pick } from "@/content/launch";
 import { placeName } from "@/content/places";
+import { stopLabel } from "@/content/stops";
+import { getTour, legsOf } from "@/content/tours";
 import { getVehicle } from "@/content/vehicles";
 
 export const tripUrl = (b: Booking) => `${site.url}/trip/${b.token}/`;
@@ -44,6 +46,14 @@ export function statusMessage(b: Booking): { subject: string; body: string } | n
   }
 }
 
+export const stopNames = (b: Booking, locale: "en" | "ar" = "en") => (JSON.parse(b.stops || "[]") as string[]).map((x) => stopLabel(x, locale)).join(locale === "ar" ? "، " : ", ");
+/** The tour plan with its cities in order, from where this customer starts. */
+export function planName(b: Booking, locale: "en" | "ar" = "en") {
+  const t = getTour(b.plan);
+  return t ? `${t[locale].name}: ${legsOf(t, b.from_id).map((x) => placeName(x, locale)).join(locale === "ar" ? " ← " : " → ")}` : "";
+}
+export const extraLines = (b: Booking) => [planName(b) && `Tour plan: ${planName(b)}`, stopNames(b) && `Stops: ${stopNames(b)}`].filter(Boolean);
+
 /** Partner enquiry deliberately leaves out the customer's name and number. */
 export const partnerMessage = (b: Booking) =>
-  `Trip enquiry ${b.ref}\n${routeLabel(b)}\nDate: ${b.date} ${b.time}${b.return_date ? `\nReturn: ${b.return_date} ${b.return_time}` : ""}\nPassengers: ${b.passengers}, bags: ${b.bags}${b.child_seats ? `, child seats: ${b.child_seats}` : ""}\nVehicle: ${vehicleLabel(b.vehicle)}\nPlease send your price, vehicle model and year, and confirm the operating permit for this route.`;
+  `Trip enquiry ${b.ref}\n${routeLabel(b)}\nDate: ${b.date} ${b.time}${b.return_date ? `\nReturn: ${b.return_date} ${b.return_time}` : ""}\nPassengers: ${b.passengers}, bags: ${b.bags}${b.child_seats ? `, child seats: ${b.child_seats}` : ""}\nVehicle: ${vehicleLabel(b.vehicle)}${extraLines(b).map((x) => `\n${x}`).join("")}\nPlease send your price, vehicle model and year, and confirm the operating permit for this route.`;

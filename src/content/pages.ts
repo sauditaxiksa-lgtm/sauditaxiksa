@@ -6,7 +6,7 @@ import type { Locale } from "./places";
 export type PageText = { title: string; description: string; crumb: string; h1: string; intro: string; sections?: { h: string; p: string[] }[]; faqTitle?: string; faqs?: Faq[]; cta?: [string, string] };
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
-  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", guides: "/guides/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
+  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
   about: "/about/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
 export type PageKey = keyof typeof paths;
@@ -22,6 +22,8 @@ const pagesEn: Record<PageKey, PageText> = {
     cta: ["Your route is not here?","Choose any two cities and we will check it."], },
   guides: { title: "City guides: what to see in Saudi Arabia and the Gulf", description: "Short guides to AlUla, Taif, Abha, Madinah, Bahrain and Dubai: what to see, how many days, the best months, a day plan and how to get there by private car.", crumb: "City guides", h1: "City guides for Saudi Arabia and the Gulf", intro: "What to see, how long to stay and when to go. Written for people arriving by road.",
     cta: ["Know where you are going?","Tell us the cities and the date. You get one price for the whole car."], },
+  tours: { title: "Tour plans in Saudi Arabia and Bahrain by car", description: "Ready trip plans of 3 to 7 days by private car: Umrah and Taif, Makkah and Madinah, AlUla, Bahrain and the Asir mountains. Day by day, with distances.", crumb: "Tour plans", h1: "Ready tour plans by private car", intro: "Trips of three to seven days between cities, planned day by day. Take one as it is, or change it to suit you.",
+    cta: ["Have your own plan?","Send us the cities and dates, and we price the whole trip."], },
   planner: { title: "Trip planner for Saudi Arabia, the Gulf and Jordan", description: "Choose two cities to see the road, driving time, border crossing and where to stop. Compares car, plane, train and bus, and suggests a car for your group.", crumb: "Trip planner", h1: "Trip planner: Saudi Arabia, the GCC and Jordan", intro: "Any two cities we drive between. See how far it is, how long it takes, which border you cross and what suits your group.",
     sections: [
       { h: "What the times mean", p: ["The driving time is for normal traffic and does not include breaks or the wait at a border. Above twelve hours of driving, the planner suggests a night on the way."] },
@@ -101,6 +103,7 @@ const pagesEn: Record<PageKey, PageText> = {
     { h: "What we collect", p: ["Your name, phone number and, if you give it, email address. Trip details: places, addresses, dates, passenger and bag counts, flight number and your notes.", "For cross-border trips we may need passenger names and travel document numbers. We ask for these only after you accept a quote.", "To stop automated abuse, we store a scrambled form of your internet address for up to a day or so. It cannot be read back."] },
     { h: "Who receives it", p: ["Our own team, and the driver assigned to your trip.", "Providers that run our hosting, database and email. Authorities, where the law requires a passenger record or a lawful request is made.", "These providers store and process data outside Saudi Arabia. For a cross-border trip, passenger details may also go to the authorities of the countries you cross."] },
     { h: "Reviews", p: ["If you write a review, we publish your text and rating with the name you chose, the route and the month of the trip. You can ask us to remove it at any time."] },
+    { h: "Questions", p: ["If you ask a question on the site, we publish it with our answer and the name you gave. Your email address is optional, is never shown, and is used only to send you the answer. You can ask us to remove both at any time."] },
     { h: "WhatsApp", p: ["If you contact us on WhatsApp, that conversation is also subject to WhatsApp's own terms."] },
     { h: "Cookies", p: ["The public website sets no advertising or tracking cookies. We count visits with Cloudflare Web Analytics, which does not use cookies or follow you to other websites."] },
     { h: "How long we keep it", p: ["As long as needed to complete the trip, handle questions about it and meet accounting and transport record duties. After that it is deleted or made anonymous."] },

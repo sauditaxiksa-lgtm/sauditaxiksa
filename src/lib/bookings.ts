@@ -16,6 +16,8 @@ export type Booking = {
   quote_amount: number | null; quote_currency: string; quote_includes: string; quote_valid_until: string; quoted_at: string;
   partner_id: number | null; partner_cost: number | null;
   driver_name: string; driver_phone: string; vehicle_model: string; plate: string; permit_note: string;
+  /** JSON list of stop ids, and the tour plan it started from. Null when nothing was chosen. */
+  stops: string | null; plan: string | null;
   amount_paid: number; paid_at: string; created_at: string; updated_at: string;
 };
 export type Partner = {
@@ -35,7 +37,7 @@ const toPartner = (row: unknown): Partner => {
 const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const newRef = () => "STK-" + Array.from({ length: 6 }, () => alphabet[randomInt(alphabet.length)]).join("");
 
-export async function createBooking(v: BookingInput) {
+export async function createBooking(v: BookingInput, extras: { stops: string[]; plan: string } = { stops: [], plan: "" }) {
   const c = await db();
   const ref = newRef(), token = randomBytes(18).toString("base64url"), at = now();
   const ret = v.tripType === "return";
@@ -48,6 +50,7 @@ export async function createBooking(v: BookingInput) {
       v.passengers, v.bags, v.childSeats, v.vehicle, v.flight, v.documents, v.name, v.phone, v.email, v.notes, at, at],
   });
   const id = Number(r.lastInsertRowid);
+  if (extras.stops.length || extras.plan) await c.execute({ sql: "INSERT INTO booking_extras (booking_id, stops, plan) VALUES (?,?,?)", args: [id, JSON.stringify(extras.stops), extras.plan] });
   await addEvent(id, "customer", "Request received from the website");
   return (await getBooking(id))!;
 }
@@ -61,12 +64,13 @@ export async function getEvents(bookingId: number) {
   const r = await (await db()).execute({ sql: "SELECT * FROM events WHERE booking_id = ? ORDER BY id DESC", args: [bookingId] });
   return r.rows.map((x) => plain<BookingEvent>(x));
 }
+const withExtras = "SELECT * FROM bookings LEFT JOIN booking_extras ON booking_extras.booking_id = bookings.id";
 export async function getBooking(id: number) {
-  const r = await (await db()).execute({ sql: "SELECT * FROM bookings WHERE id = ?", args: [id] });
+  const r = await (await db()).execute({ sql: `${withExtras} WHERE id = ?`, args: [id] });
   return r.rows[0] ? plain<Booking>(r.rows[0]) : null;
 }
 export async function getBookingByToken(token: string) {
-  const r = await (await db()).execute({ sql: "SELECT * FROM bookings WHERE token = ?", args: [token] });
+  const r = await (await db()).execute({ sql: `${withExtras} WHERE token = ?`, args: [token] });
   return r.rows[0] ? plain<Booking>(r.rows[0]) : null;
 }
 export async function listBookings(status?: Status, q = "") {

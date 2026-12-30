@@ -14,7 +14,7 @@ const en = {
   } as Record<string, string>,
   expired: "This price has expired. Contact us with your reference and we will check it again.",
   price: "Fixed price for the whole vehicle", validUntil: "Valid until", includes: "Included", accept: "Accept this price", acceptNote: "By accepting you agree to the terms, including the cancellation and refund policies.",
-  driver: "Driver", phone: "Phone", vehicle: "Vehicle", plate: "Plate", date: "Pickup", returnTrip: "Return", pickup: "Pickup address", dropoff: "Drop-off address", people: "Passengers", bags: "Large bags", childSeats: "Child seats", flight: "Flight",
+  driver: "Driver", phone: "Phone", vehicle: "Vehicle", plate: "Plate", date: "Pickup", plan: "Tour plan", stops: "Stops on the way", returnTrip: "Return", pickup: "Pickup address", dropoff: "Drop-off address", people: "Passengers", bags: "Large bags", childSeats: "Child seats", flight: "Flight",
   quoteDoc: "View or save quote", receiptDoc: "View or save receipt", quote: "Quotation", receipt: "Receipt", customer: "Customer", issued: "Issued", paid: "Paid", balance: "Balance due", print: "Print or save as PDF", back: "Back to your trip",
   partnerNote: "Private trips only: one vehicle for one group.", wa: "Ask about this trip on WhatsApp",
 };
@@ -29,7 +29,7 @@ const ar: typeof en = {
   },
   expired: "انتهت صلاحية هذا السعر. تواصل معنا مع ذكر رقم الطلب لنراجعه من جديد.",
   price: "السعر الثابت للسيارة كاملة", validUntil: "صالح حتى", includes: "يشمل", accept: "أوافق على السعر", acceptNote: "بالموافقة فإنك تقبل الشروط وسياستي الإلغاء والاسترداد.",
-  driver: "السائق", phone: "الهاتف", vehicle: "السيارة", plate: "اللوحة", date: "الانطلاق", returnTrip: "العودة", pickup: "عنوان الانطلاق", dropoff: "عنوان الوصول", people: "الركاب", bags: "الحقائب الكبيرة", childSeats: "مقاعد الأطفال", flight: "الرحلة الجوية",
+  driver: "السائق", phone: "الهاتف", vehicle: "السيارة", plate: "اللوحة", date: "الانطلاق", plan: "البرنامج", stops: "التوقفات", returnTrip: "العودة", pickup: "عنوان الانطلاق", dropoff: "عنوان الوصول", people: "الركاب", bags: "الحقائب الكبيرة", childSeats: "مقاعد الأطفال", flight: "الرحلة الجوية",
   quoteDoc: "عرض السعر أو حفظه", receiptDoc: "عرض الإيصال أو حفظه", quote: "عرض سعر", receipt: "إيصال", customer: "العميل", issued: "تاريخ الإصدار", paid: "المدفوع", balance: "المتبقي", print: "طباعة أو حفظ PDF", back: "العودة إلى رحلتك",
   partnerNote: "رحلات خاصة فقط: سيارة واحدة لمجموعة واحدة.", wa: "اسأل عن هذه الرحلة عبر واتساب",
 };

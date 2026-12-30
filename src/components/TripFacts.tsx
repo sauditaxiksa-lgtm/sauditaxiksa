@@ -1,5 +1,5 @@
 import type { Booking } from "@/lib/bookings";
-import { vehicleLabel } from "@/lib/messages";
+import { planName, stopNames, vehicleLabel } from "@/lib/messages";
 import { tripDict } from "@/content/trip-dict";
 
 export function Facts({ items }: { items: [string, string | number | null | undefined, boolean?][] }) {
@@ -16,6 +16,7 @@ export function TripFacts({ b, locale = b.locale }: { b: Booking; locale?: "en" 
   return (
     <Facts items={[
       [t.date, `${b.date} ${b.time}`, true], [t.returnTrip, b.return_date && `${b.return_date} ${b.return_time}`, true],
+      [t.plan, planName(b, locale)], [t.stops, stopNames(b, locale)],
       [t.pickup, b.from_detail], [t.dropoff, b.to_detail], [t.flight, b.flight, true],
       [t.people, b.passengers], [t.bags, b.bags], [t.childSeats, b.child_seats], [t.vehicle, vehicleLabel(b.vehicle, locale)],
     ]} />

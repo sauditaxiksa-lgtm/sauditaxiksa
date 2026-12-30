@@ -40,7 +40,7 @@ export function PageHead({ crumbs, title, intro, children, aside, photo, locale 
       <div className={`wrap py-10 ${aside ? "grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.05fr] lg:py-8" : photo ? "lg:flex lg:min-h-[26rem] lg:items-center lg:py-14" : "lg:py-14"}`}>
        <div className={photo ? "lg:w-1/2 lg:pe-12" : ""}>
         <Crumbs items={crumbs} locale={locale} />
-        <h1 className="mt-5 max-w-[22ch] text-[clamp(2rem,1.4rem+2.3vw,3.1rem)]">{title}</h1>
+        <h1 className="mt-5 max-w-[22ch] text-[clamp(2rem,1.4rem+2.3vw,3.1rem)]">{title.split(/(\d+-day)/).map((x, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{x}</span> : x))}</h1>
         <p className="mt-5 max-w-[62ch] text-lg text-white/85">{intro}</p>
         {children}
        </div>
