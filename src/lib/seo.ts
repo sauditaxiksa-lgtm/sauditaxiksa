@@ -8,6 +8,7 @@ export const baseMeta: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "SaudiTaxiKSA", template: "%s | SaudiTaxiKSA" },
   openGraph: { siteName: site.name, type: "website" },
+  verification: { google: "mTEbcNxO8VWwnWcZWa8OmidpOy6AO82690zv25izVtw" },
 };
 /** Every public page exists in both languages at matching addresses, linked with hreflang. */
 export function meta(locale: Locale, path: string, title: string, description: string): Metadata {
