@@ -4,7 +4,7 @@ import type { RoutePage } from "./routes";
 export const newRoutes: RoutePage[] = [
   {
     slug: "riyadh-to-taif", from: "riyadh", to: "taif", short: "Riyadh ⇄ Taif",
-    title: "Riyadh to Taif private car, both directions", h1: "Riyadh to Taif by private car",
+    title: "Riyadh to Taif taxi and private car", h1: "Riyadh to Taif by private taxi or car",
     description: "Private car with driver between Riyadh and Taif for families, summer stays and onward trips to Makkah. About 780 km, with advice on when to leave.",
     intro: "From the plateau of Najd to a cooler city in the mountains. It is about 780 km of mostly straight road, and the last part is the prettiest.",
     hours: "8 to 9 h",
@@ -23,7 +23,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-abha", from: "riyadh", to: "abha", short: "Riyadh ⇄ Abha",
-    title: "Riyadh to Abha and Khamis Mushait private car", h1: "Riyadh to Abha by private car",
+    title: "Riyadh to Abha and Khamis Mushait taxi and private car", h1: "Riyadh to Abha by private taxi or car",
     description: "Private car with driver between Riyadh and Abha or Khamis Mushait. About 950 km through the south of Najd, in one long day or two easy ones.",
     intro: "The road from the capital to the Asir mountains, about 950 km. Families take it in summer for the weather, and many prefer to split it over two days.",
     hours: "10 to 11½ h",
@@ -42,7 +42,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-hail", from: "riyadh", to: "hail", short: "Riyadh ⇄ Hail",
-    title: "Riyadh to Hail private car, both directions", h1: "Riyadh to Hail by private car",
+    title: "Riyadh to Hail taxi and private car", h1: "Riyadh to Hail by private taxi or car",
     description: "Private car with driver between Riyadh and Hail through Qassim, about 640 km. How it compares with the train and where to stop on the way.",
     intro: "North from the capital, through Qassim and on to the granite hills around Hail. About 640 km on good motorway.",
     hours: "6½ to 7½ h",
@@ -61,7 +61,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "qassim-to-madinah", from: "qassim", to: "madinah", short: "Qassim ⇄ Madinah",
-    title: "Qassim to Madinah private car, both directions", h1: "Qassim to Madinah by private car",
+    title: "Qassim to Madinah taxi and private car", h1: "Qassim to Madinah by private taxi or car",
     description: "Private car with driver from Buraydah or Unaizah to Madinah, about 500 km. Prayer times, onward Umrah plans and the return.",
     intro: "About 500 km west from Buraydah on a quiet motorway. Many families go for one or two nights and come back the same way.",
     hours: "5 to 5½ h",
@@ -80,7 +80,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "madinah-to-yanbu", from: "madinah", to: "yanbu", short: "Madinah ⇄ Yanbu",
-    title: "Madinah to Yanbu private car, both directions", h1: "Madinah to Yanbu by private car",
+    title: "Madinah to Yanbu taxi and private car", h1: "Madinah to Yanbu by private taxi or car",
     description: "Private car with driver between Madinah and Yanbu on the Red Sea, about 230 km. For work in the industrial city, a beach day or a flight.",
     intro: "From the mountains around Madinah down to the Red Sea in a little over two hours. A short trip by Saudi standards, for work as much as for the beach.",
     hours: "2 to 2½ h",
@@ -99,7 +99,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "abha-to-jazan", from: "abha", to: "jazan", short: "Abha ⇄ Jazan",
-    title: "Abha to Jazan private car, both directions", h1: "Abha to Jazan by private car",
+    title: "Abha to Jazan taxi and private car", h1: "Abha to Jazan by private taxi or car",
     description: "Private car with driver between Abha and Jazan, about 200 km from the Asir mountains to the Red Sea coast. Mountain road, fog and ferry advice.",
     intro: "About 200 km, and a drop of more than 2,000 metres from cool mountains to the warm coast. It is short on the map and slow on the road.",
     hours: "3 to 3½ h",
@@ -118,7 +118,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "dammam-to-makkah", from: "dammam", to: "makkah", short: "Dammam & Khobar ⇄ Makkah",
-    title: "Dammam to Makkah by private car for Umrah", h1: "Dammam or Al Khobar to Makkah by private car",
+    title: "Dammam to Makkah taxi and private car for Umrah", h1: "Dammam or Al Khobar to Makkah by private taxi or car",
     description: "Umrah by road from Dammam, Al Khobar or Dhahran with your own car and driver. About 1,270 km, the miqat stop and where to spend the night.",
     intro: "Coast to coast across the Kingdom, about 1,270 km. People choose it for a large family or for grandparents who do not fly.",
     hours: "12½ to 14 h over 2 days",
@@ -137,7 +137,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-to-bahrain", from: "jeddah", to: "manama", short: "Jeddah ⇄ Bahrain",
-    title: "Jeddah to Bahrain private car, both directions", h1: "Jeddah to Bahrain by private car",
+    title: "Jeddah to Bahrain taxi and private car", h1: "Jeddah to Bahrain by private taxi or car",
     description: "Private car with driver between Jeddah and Bahrain through Riyadh and the King Fahd Causeway. About 1,450 km over two days, with border advice.",
     intro: "From the Red Sea to the Gulf, about 1,450 km. The flight takes around two hours, so this trip is for people with a reason to go by road.",
     hours: "14 to 15 h over 2 days", crossing: "King Fahd Causeway", corridor: "saudi-bahrain",
@@ -156,7 +156,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "abu-dhabi-to-makkah", from: "abudhabi", to: "makkah", short: "Abu Dhabi ⇄ Makkah",
-    title: "Abu Dhabi to Makkah by road for Umrah", h1: "Abu Dhabi to Makkah by private car",
+    title: "Abu Dhabi to Makkah taxi and private car for Umrah", h1: "Abu Dhabi to Makkah by private taxi or car",
     description: "Umrah by road from Abu Dhabi with your own car and driver, through Al Ghuwaifat and Riyadh. About 1,730 km, where to sleep and what to prepare.",
     intro: "About 1,730 km each way with one border. Two long days for a group that is used to travelling, three relaxed ones for a family with children.",
     hours: "17 to 19 h over 2–3 days", crossing: "Al Ghuwaifat – Al Batha", corridor: "saudi-uae",
@@ -175,7 +175,7 @@ export const newRoutes: RoutePage[] = [
   },
   {
     slug: "amman-to-makkah", from: "amman", to: "makkah", short: "Amman ⇄ Makkah",
-    title: "Amman to Makkah by road for Umrah", h1: "Amman to Makkah by private car",
+    title: "Amman to Makkah taxi and private car for Umrah", h1: "Amman to Makkah by private taxi or car",
     description: "Umrah by road from Amman with your own car and driver, through Tabuk and Madinah. The miqat, a sensible place to sleep and the papers to prepare.",
     intro: "The land route from Jordan to the holy cities, through Tabuk and Madinah. Most groups stop in Madinah first, and it fits the road perfectly.",
     hours: "16 to 18 h over 2 days", crossing: "Al Mudawwara – Halat Ammar", corridor: "saudi-jordan",

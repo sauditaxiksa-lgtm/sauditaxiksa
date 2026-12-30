@@ -10,7 +10,7 @@ export type Location = {
 
 export const locations: Location[] = [
   {
-    slug: "riyadh", placeId: "riyadh", name: "Riyadh", title: "Private car from Riyadh to other cities and countries",
+    slug: "riyadh", placeId: "riyadh", name: "Riyadh", title: "Private taxi from Riyadh to other cities and countries",
     description: "Private car with driver from Riyadh to Dammam, Al Ahsa, Qassim, Makkah, Madinah, Bahrain, Doha, Kuwait and the UAE. Intercity and cross-border only.",
     intro: "Every main road in the Kingdom meets here, so Riyadh is where most of our long trips begin. Pickup from your home, hotel, office or the airport.",
     sections: [
@@ -21,7 +21,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can I book a car for a trip inside Riyadh?", a: "No. We only arrange trips to another city or country. For a ride across town, an app or a city taxi will serve you better." }],
   },
   {
-    slug: "jeddah", placeId: "jeddah", name: "Jeddah", title: "Private car from Jeddah to other cities",
+    slug: "jeddah", placeId: "jeddah", name: "Jeddah", title: "Private taxi from Jeddah to other cities",
     description: "Private car with driver from Jeddah and its airport to Makkah, Madinah, Taif, Yanbu, Abha, Jazan and Riyadh. One private vehicle, door to door.",
     intro: "Gateway for pilgrims and the main port of the west coast. From here the roads lead to both holy cities, up to Taif, and along the Red Sea in both directions.",
     sections: [
@@ -32,7 +32,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you take passengers from the cruise port?", a: "Yes, to another city. Give the ship's name and arrival time in the notes, and allow time to disembark." }],
   },
   {
-    slug: "makkah", placeId: "makkah", name: "Makkah", title: "Private car from Makkah to Madinah, Jeddah and Taif",
+    slug: "makkah", placeId: "makkah", name: "Makkah", title: "Private taxi from Makkah to Madinah, Jeddah and Taif",
     description: "Private car from your Makkah hotel to Madinah, Jeddah Airport, Taif or Riyadh. Pickup around prayer-time road closures, for families and groups.",
     intro: "Getting out of Makkah is mostly a question of where the car can reach you. Streets around the Haram open and close with the prayers, so we agree the pickup point in advance.",
     sections: [
@@ -44,7 +44,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you drive to Mina, Arafat or Muzdalifah?", a: "No. Those are local trips inside a zone that is open only to authorised vehicles during Hajj." }],
   },
   {
-    slug: "madinah", placeId: "madinah", name: "Madinah", title: "Private car from Madinah to Makkah, AlUla and Jordan",
+    slug: "madinah", placeId: "madinah", name: "Madinah", title: "Private taxi from Madinah to Makkah, AlUla and Jordan",
     description: "Private car from Madinah to Makkah with a miqat stop, to Jeddah Airport, AlUla, Yanbu, Tabuk, Riyadh or Amman. Hotel pickup for families.",
     intro: "The calmest place to begin or end an Umrah, and the junction for the north: AlUla, Tabuk and the road to Jordan all start here.",
     sections: [
@@ -55,7 +55,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you offer ziyarat tours inside Madinah?", a: "No, because that is a local trip. We can add one stop such as Quba on your way out to Makkah, if you ask for it in the request." }],
   },
   {
-    slug: "dammam", placeId: "dammam", name: "Dammam", title: "Private car from Dammam to Riyadh, Bahrain and the Gulf",
+    slug: "dammam", placeId: "dammam", name: "Dammam", title: "Private taxi from Dammam to Riyadh, Bahrain and the Gulf",
     description: "Private car with driver from Dammam to Riyadh, Bahrain, Doha, Kuwait, Dubai and Al Ahsa. Pickups from the city or King Fahd International Airport.",
     intro: "No other Saudi city has so many countries within a morning's drive. Bahrain, Kuwait and Qatar can all be reached before lunch, border willing.",
     sections: [
@@ -66,7 +66,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can you take me from Dammam to Al Khobar?", a: "No. That is a short local ride, and we only arrange trips between separate cities." }],
   },
   {
-    slug: "khobar", placeId: "khobar", name: "Al Khobar", title: "Private car from Al Khobar to Bahrain, Riyadh and Doha",
+    slug: "khobar", placeId: "khobar", name: "Al Khobar", title: "Private taxi from Al Khobar to Bahrain, Riyadh and Doha",
     description: "Private car from Al Khobar and Dhahran across the causeway to Bahrain, or to Riyadh, Doha, Kuwait and Dubai. For business, families and flights.",
     intro: "The last Saudi city before the causeway. Manama is about 60 km away, and on a quiet morning you can have breakfast on one side and a meeting on the other.",
     sections: [
@@ -77,7 +77,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Is Al Khobar to Bahrain too short for you?", a: "No. It crosses a border into another country, so we arrange it even though the distance is small." }],
   },
   {
-    slug: "jubail", placeId: "jubail", name: "Jubail", title: "Private car from Jubail to Riyadh and Bahrain",
+    slug: "jubail", placeId: "jubail", name: "Jubail", title: "Private taxi from Jubail to Riyadh and Bahrain",
     description: "Private car for Jubail staff, contractors and families: Dammam Airport, Riyadh, Bahrain and Kuwait. Gate pickups and crew vehicles.",
     intro: "An industrial city that runs on shifts, so pickups at 3 a.m. are ordinary here. Tell us the gate and the time, and we plan the rest.",
     sections: [
@@ -88,7 +88,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Is there an airport in Jubail?", a: "Not for regular passenger flights. Most people use Dammam Airport, about an hour away." }],
   },
   {
-    slug: "al-ahsa", placeId: "alahsa", name: "Al Ahsa", title: "Private car from Al Ahsa (Hofuf) to Riyadh, Doha and Dammam",
+    slug: "al-ahsa", placeId: "alahsa", name: "Al Ahsa", title: "Private taxi from Al Ahsa (Hofuf) to Riyadh, Doha and Dammam",
     description: "Private car from Hofuf and Al Mubarraz to Riyadh, Doha, Dammam Airport, Bahrain and the UAE. The nearest large Saudi city to Qatar.",
     intro: "Halfway between Riyadh and the coast, and the closest large Saudi city to Qatar. For Doha you are already most of the way there.",
     sections: [
@@ -99,7 +99,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Which airport is best for Al Ahsa?", a: "Al Ahsa has a small airport with few flights. Dammam and Riyadh have far more, and we drive to both." }],
   },
   {
-    slug: "taif", placeId: "taif", name: "Taif", title: "Private car from Taif to Makkah, Jeddah and Riyadh",
+    slug: "taif", placeId: "taif", name: "Taif", title: "Private taxi from Taif to Makkah, Jeddah and Riyadh",
     description: "Private car from Taif down to Makkah and Jeddah, or across to Riyadh and Abha. Mountain road advice and a miqat stop for Umrah.",
     intro: "At around 1,800 metres, Taif is where the west coast goes to breathe. Every trip to Makkah or Jeddah starts with the descent.",
     sections: [
@@ -110,7 +110,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you do sightseeing in Taif?", a: "No, we do not run local tours. We take you to Taif and collect you when you are ready to go on to another city." }],
   },
   {
-    slug: "abha", placeId: "abha", name: "Abha", title: "Private car from Abha and Khamis Mushait",
+    slug: "abha", placeId: "abha", name: "Abha", title: "Private taxi from Abha and Khamis Mushait",
     description: "Private car from Abha or Khamis Mushait to Jazan, Najran, Jeddah, Taif and Riyadh. Drivers for mountain roads, fog and summer traffic.",
     intro: "The cool capital of Asir. Roads out of Abha are among the most beautiful in the country and among the most demanding.",
     sections: [
@@ -121,7 +121,7 @@ export const locations: Location[] = [
     faqs: [{ q: "How long is Abha to Jazan?", a: "About 200 km, but allow three hours. The first part drops more than two thousand metres." }],
   },
   {
-    slug: "tabuk", placeId: "tabuk", name: "Tabuk", title: "Private car from Tabuk to Amman, AlUla and Madinah",
+    slug: "tabuk", placeId: "tabuk", name: "Tabuk", title: "Private taxi from Tabuk to Amman, AlUla and Madinah",
     description: "Private car from Tabuk to Jordan, Madinah, AlUla and Hail. For NEOM staff, families and pilgrims, with border permits checked first.",
     intro: "The north-western corner of the Kingdom and the way into Jordan. The border at Halat Ammar is about 100 km from the city.",
     sections: [
@@ -132,7 +132,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can you take me to Haql or Duba?", a: "Yes, on request, as trips out of Tabuk. Choose Tabuk and describe the destination in the notes." }],
   },
   {
-    slug: "hail", placeId: "hail", name: "Hail", title: "Private car from Hail to Qassim, Madinah and Riyadh",
+    slug: "hail", placeId: "hail", name: "Hail", title: "Private taxi from Hail to Qassim, Madinah and Riyadh",
     description: "Private car from Hail to Buraydah, Madinah, Riyadh, Tabuk and Jordan. Practical for families and for travellers with few flight options.",
     intro: "Between the Aja mountains and the edge of the Nafud, Hail sits at the middle of the northern roads. Qassim is under three hours away and Madinah under five.",
     sections: [
@@ -143,7 +143,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can you take us to the Jubbah rock art?", a: "Only as a stop on a longer trip to another city. A return visit from Hail is a local excursion, which we do not offer." }],
   },
   {
-    slug: "yanbu", placeId: "yanbu", name: "Yanbu", title: "Private car from Yanbu to Jeddah and Madinah",
+    slug: "yanbu", placeId: "yanbu", name: "Yanbu", title: "Private taxi from Yanbu to Jeddah and Madinah",
     description: "Private car from Yanbu Al Bahr or the industrial city to Jeddah Airport, Madinah, AlUla and Makkah. For project staff, divers and families.",
     intro: "Refineries on one side, coral reefs on the other, and two larger cities within half a day: Madinah inland, and Jeddah down the coast.",
     sections: [
@@ -154,7 +154,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can you collect from a company gate?", a: "Yes. Send the gate number. The driver waits outside unless your company arranges a pass." }],
   },
   {
-    slug: "alula", placeId: "alula", name: "AlUla", title: "Private car to and from AlUla",
+    slug: "alula", placeId: "alula", name: "AlUla", title: "Private taxi to and from AlUla",
     description: "Private car between AlUla and Madinah, Tabuk, Hail, Yanbu or Jeddah. Arrive in time for your Hegra slot and leave with your own driver.",
     intro: "Flights to AlUla are few and fill up quickly. By road you can come in from Madinah and go out by Tabuk or Hail without driving the same way twice.",
     sections: [
@@ -165,7 +165,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can the driver stay with us in AlUla?", a: "For an overnight return trip, yes: the driver rests there and takes you back. The car is not for driving around during the stay." }],
   },
   {
-    slug: "qassim", placeId: "qassim", name: "Qassim", title: "Private car from Qassim (Buraydah, Unaizah)",
+    slug: "qassim", placeId: "qassim", name: "Qassim", title: "Private taxi from Qassim (Buraydah, Unaizah)",
     description: "Private car from Buraydah, Unaizah and Ar Rass to Riyadh, Madinah, Hail, Makkah and Kuwait. Door to door for families and business.",
     intro: "Almost exactly in the middle of the country. From Buraydah it is four hours to Riyadh, about five to Madinah and three to Hail.",
     sections: [
@@ -176,7 +176,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you collect from Qassim Airport?", a: "Yes, for a trip to another city. Write the airport and your flight number in the notes." }],
   },
   {
-    slug: "najran", placeId: "najran", name: "Najran", title: "Private car from Najran to Abha, Jazan and Riyadh",
+    slug: "najran", placeId: "najran", name: "Najran", title: "Private taxi from Najran to Abha, Jazan and Riyadh",
     description: "Private car from Najran to Abha, Khamis Mushait, Jazan, Jeddah and Riyadh. Daylight departures and experienced drivers for the south.",
     intro: "Mud-brick towers, palm gardens and long roads. Najran is far from everything, so a private car is often the only direct way to the next city.",
     sections: [
@@ -187,7 +187,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you cross into Yemen?", a: "No. We cover Saudi Arabia, Bahrain, the UAE, Qatar, Kuwait and Jordan only." }],
   },
   {
-    slug: "jazan", placeId: "jazan", name: "Jazan", title: "Private car from Jazan to Abha and Jeddah",
+    slug: "jazan", placeId: "jazan", name: "Jazan", title: "Private taxi from Jazan to Abha and Jeddah",
     description: "Private car from Jazan to Abha, Khamis Mushait, Najran and Jeddah. Timed around the Farasan ferry and the midday heat.",
     intro: "Tropical coast, mango farms, and mountains an hour inland. Abha is close on the map and almost another season when you arrive.",
     sections: [
@@ -198,7 +198,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can you take us to Fayfa?", a: "Only as a stop on the way to another city. A day visit from Jazan is a local trip." }],
   },
   {
-    slug: "bahrain", placeId: "manama", name: "Bahrain", title: "Private car from Bahrain to Saudi Arabia and the Gulf",
+    slug: "bahrain", placeId: "manama", name: "Bahrain", title: "Private taxi from Bahrain to Saudi Arabia and the Gulf",
     description: "Private car from Manama or Bahrain Airport to Al Khobar, Dammam, Riyadh, Makkah, Doha and Kuwait over the King Fahd Causeway.",
     intro: "Every road out of Bahrain begins on the causeway. Because of that, the time you leave matters as much as where you are going.",
     sections: [
@@ -209,7 +209,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you do trips inside Bahrain?", a: "No. We only arrange trips from Bahrain to another country." }],
   },
   {
-    slug: "dubai", placeId: "dubai", name: "Dubai", title: "Private car from Dubai to Saudi Arabia and Qatar",
+    slug: "dubai", placeId: "dubai", name: "Dubai", title: "Private taxi from Dubai to Saudi Arabia and Qatar",
     description: "Private car from Dubai or DXB to Riyadh, Dammam, Jeddah, Makkah and Doha through Al Ghuwaifat. For families, relocations and Umrah.",
     intro: "Riyadh is one long day away, and Jeddah or Makkah two. We are open about when a flight is better, and about when it is not.",
     sections: [
@@ -220,7 +220,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can you take me from Dubai to Oman?", a: "No. Oman is outside our coverage." }],
   },
   {
-    slug: "abu-dhabi", placeId: "abudhabi", name: "Abu Dhabi", title: "Private car from Abu Dhabi to Saudi Arabia and Qatar",
+    slug: "abu-dhabi", placeId: "abudhabi", name: "Abu Dhabi", title: "Private taxi from Abu Dhabi to Saudi Arabia and Qatar",
     description: "Private car from Abu Dhabi, Al Ain or Ruwais to Riyadh, Dammam, Al Ahsa and Doha through the Al Ghuwaifat border.",
     intro: "The UAE capital is the better starting point for a drive to Saudi Arabia: it is about 90 minutes closer to the border than Dubai.",
     sections: [
@@ -231,7 +231,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Is Abu Dhabi to Riyadh possible in one day?", a: "Yes: nine to ten hours plus the border. We plan the driver's rest or a second driver." }],
   },
   {
-    slug: "doha", placeId: "doha", name: "Doha", title: "Private car from Doha to Saudi Arabia, Bahrain and the UAE",
+    slug: "doha", placeId: "doha", name: "Doha", title: "Private taxi from Doha to Saudi Arabia, Bahrain and the UAE",
     description: "Private car from Doha or Hamad Airport to Al Ahsa, Dammam, Riyadh, Bahrain, Dubai and Makkah through Abu Samra and Salwa.",
     intro: "Qatar has one land border, so the first ninety minutes are always the same: south-west to Abu Samra. After Salwa the whole Gulf is open to you.",
     sections: [
@@ -242,7 +242,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Can the car collect me at Hamad International Airport?", a: "Yes, for a trip out of Qatar, when the vehicle's permission covers it. Include your flight number." }],
   },
   {
-    slug: "kuwait", placeId: "kuwait", name: "Kuwait", title: "Private car from Kuwait to Saudi Arabia and Bahrain",
+    slug: "kuwait", placeId: "kuwait", name: "Kuwait", title: "Private taxi from Kuwait to Saudi Arabia and Bahrain",
     description: "Private car from Kuwait City, Salmiya, Fahaheel or the airport to Dammam, Riyadh, Bahrain, Madinah and Makkah. Family vehicles for Umrah.",
     intro: "Two crossings, two very different journeys: down the coast to Dammam and Bahrain, or west towards Qassim and the holy cities.",
     sections: [
@@ -253,7 +253,7 @@ export const locations: Location[] = [
     faqs: [{ q: "Do you go to Iraq?", a: "No. Our coverage is Saudi Arabia, Bahrain, the UAE, Qatar, Kuwait and Jordan." }],
   },
   {
-    slug: "amman", placeId: "amman", name: "Amman", title: "Private car from Amman to Saudi Arabia",
+    slug: "amman", placeId: "amman", name: "Amman", title: "Private taxi from Amman to Saudi Arabia",
     description: "Private car from Amman or Queen Alia Airport to Tabuk, Madinah, Makkah, Jeddah and Riyadh. For Umrah, family visits and moving home.",
     intro: "South on the Desert Highway for the holy cities, or east through Azraq for Riyadh and the Gulf. Which one you take depends on where in the Kingdom you are going.",
     sections: [

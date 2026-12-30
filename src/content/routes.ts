@@ -17,7 +17,7 @@ export type RoutePage = {
 const mainRoutes: RoutePage[] = [
   {
     slug: "jeddah-airport-to-makkah", from: "jed", to: "makkah", short: "Jeddah Airport ⇄ Makkah",
-    title: "Jeddah Airport to Makkah taxi and private transfer", h1: "Jeddah Airport to Makkah by private car",
+    title: "Jeddah Airport to Makkah taxi and private transfer", h1: "Jeddah Airport to Makkah by private taxi or car",
     description: "Private transfer between King Abdulaziz Airport and Makkah hotels. Which terminal, how long it really takes, and when the train is the better choice.",
     intro: "The first leg of most Umrah trips, and the one where tired families lose the most time. The road is easy. The terminal, the luggage and the last kilometre to your hotel are what need planning.",
     hours: "1 to 1½ h",
@@ -36,7 +36,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-airport-to-madinah", from: "jed", to: "madinah", short: "Jeddah Airport ⇄ Madinah",
-    title: "Jeddah Airport to Madinah taxi and private transfer", h1: "Jeddah Airport to Madinah by private car",
+    title: "Jeddah Airport to Madinah taxi and private transfer", h1: "Jeddah Airport to Madinah by private taxi or car",
     description: "Drive from Jeddah Airport straight to your Madinah hotel. Timing, rest stops, night arrivals and how it compares with the train.",
     intro: "For pilgrims who visit Madinah first and enter ihram later. It is a proper intercity drive, so what time you land decides how comfortable it is.",
     hours: "4 to 4½ h",
@@ -55,7 +55,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "makkah-to-madinah", from: "makkah", to: "madinah", short: "Makkah ⇄ Madinah",
-    title: "Makkah to Madinah taxi, both directions", h1: "Makkah to Madinah, and Madinah to Makkah",
+    title: "Makkah to Madinah taxi", h1: "Makkah to Madinah by private taxi or car",
     description: "Private car between the two holy cities, hotel to hotel. Miqat stop at Dhul Hulaifah, best departure times and group vehicles.",
     intro: "The same road, but two different journeys. Going north you are finished with Umrah. Coming south you may be starting one, and that adds a stop you should not skip.",
     hours: "4½ to 5 h",
@@ -73,7 +73,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-bahrain", from: "riyadh", to: "manama", short: "Riyadh ⇄ Bahrain",
-    title: "Riyadh to Bahrain taxi and private car, both directions", h1: "Riyadh to Bahrain by private car",
+    title: "Riyadh to Bahrain taxi and private car", h1: "Riyadh to Bahrain by private taxi or car",
     description: "Door-to-door between Riyadh and Manama over the King Fahd Causeway. Realistic timing by weekday, border steps and return trips.",
     intro: "A weekend trip for much of Riyadh, which is exactly the problem. The same road can take five hours on a Tuesday and eight on a Thursday night.",
     hours: "4½ to 5½ h + border", crossing: "King Fahd Causeway", corridor: "saudi-bahrain",
@@ -91,7 +91,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "dammam-to-bahrain", from: "dammam", to: "manama", short: "Dammam & Khobar ⇄ Bahrain",
-    title: "Dammam and Al Khobar to Bahrain taxi, both directions", h1: "Dammam and Al Khobar to Bahrain",
+    title: "Dammam and Al Khobar to Bahrain taxi", h1: "Dammam and Al Khobar to Bahrain by private taxi or car",
     description: "Private transfers over the causeway between Dammam, Al Khobar, Dammam Airport and Bahrain. Airport timing, day trips and causeway queues.",
     intro: "Less than 90 km from Dammam and nearer 60 from Al Khobar. The distance is trivial; the causeway queue is the whole journey plan.",
     hours: "1 to 1½ h + border", crossing: "King Fahd Causeway", corridor: "saudi-bahrain",
@@ -109,7 +109,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-dubai", from: "riyadh", to: "dubai", short: "Riyadh ⇄ Dubai",
-    title: "Riyadh to Dubai private car, both directions", h1: "Riyadh to Dubai by private car",
+    title: "Riyadh to Dubai taxi and private car", h1: "Riyadh to Dubai by private taxi or car",
     description: "A full-day private drive between Riyadh and Dubai or Abu Dhabi. Hour-by-hour plan, Al Batha border advice and when flying makes more sense.",
     intro: "About 1,000 km. For one or two people a flight is quicker and usually cheaper. For a family of six with ten suitcases, the sums look very different.",
     hours: "10 to 11 h + border", crossing: "Al Batha – Al Ghuwaifat", corridor: "saudi-uae",
@@ -128,7 +128,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-to-dubai", from: "jeddah", to: "dubai", short: "Jeddah ⇄ Dubai",
-    title: "Jeddah to Dubai private transfer, both directions", h1: "Jeddah to Dubai by private car, over two days",
+    title: "Jeddah to Dubai taxi and private car", h1: "Jeddah to Dubai by private taxi or car, over two days",
     description: "Coast-to-coast private transfer between Jeddah, Makkah and Dubai. A two-day plan with a Riyadh stopover, and Umrah by road from the UAE.",
     intro: "Nearly 2,000 km from the Red Sea to the Gulf. We arrange this as a two-day trip. If anyone offers you a single driver, non-stop, in one go, please turn it down.",
     hours: "19 to 21 h over 2 days", crossing: "Al Batha – Al Ghuwaifat", corridor: "saudi-uae",
@@ -147,7 +147,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-doha", from: "riyadh", to: "doha", short: "Riyadh ⇄ Doha",
-    title: "Riyadh to Doha taxi and private car, both directions", h1: "Riyadh to Doha by private car",
+    title: "Riyadh to Doha taxi and private car", h1: "Riyadh to Doha by private taxi or car",
     description: "Private transfer between Riyadh and Doha through Salwa and Abu Samra. Best departure time, Qatar entry steps and Al Ahsa stopover ideas.",
     intro: "A comfortable day trip by Gulf standards: leave after Fajr and be in Doha for a late lunch.",
     hours: "6 to 7 h + border", crossing: "Salwa – Abu Samra", corridor: "saudi-qatar",
@@ -165,7 +165,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-kuwait", from: "riyadh", to: "kuwait", short: "Riyadh ⇄ Kuwait",
-    title: "Riyadh to Kuwait taxi and private car, both directions", h1: "Riyadh to Kuwait City by private car",
+    title: "Riyadh to Kuwait taxi and private car", h1: "Riyadh to Kuwait City by private taxi or car",
     description: "Private transfer between Riyadh and Kuwait City. Which border crossing to use, journey time and booking a return that keeps the same car.",
     intro: "Due north through open desert, with a real choice to make at the end: the coastal crossing or the western one.",
     hours: "6½ to 7½ h + border", crossing: "Al Khafji or Al Ruqi", corridor: "saudi-kuwait",
@@ -183,7 +183,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-to-amman", from: "jeddah", to: "amman", short: "Jeddah ⇄ Amman",
-    title: "Jeddah to Amman private transfer, both directions", h1: "Jeddah to Amman by private car",
+    title: "Jeddah to Amman taxi and private car", h1: "Jeddah to Amman by private taxi or car",
     description: "Private car between Jeddah or Makkah and Amman via Madinah and Tabuk. Overnight planning, the Halat Ammar border and AlUla stopovers.",
     intro: "Roughly 1,500 km up the length of the Hejaz. With a night in Tabuk or AlUla it is one of the most rewarding drives in the region. Without one, it is a slog.",
     hours: "15 to 16 h over 2 days", crossing: "Halat Ammar – Al Mudawwara", corridor: "saudi-jordan",
@@ -201,7 +201,7 @@ const mainRoutes: RoutePage[] = [
   },
   {
     slug: "madinah-to-amman", from: "madinah", to: "amman", short: "Madinah ⇄ Amman",
-    title: "Madinah to Amman private transfer, both directions", h1: "Madinah to Amman by private car",
+    title: "Madinah to Amman taxi and private car", h1: "Madinah to Amman by private taxi or car",
     description: "Private car between Madinah and Amman through Tabuk and Halat Ammar. For pilgrims and families, with one-day and overnight plans.",
     intro: "The route Jordanian pilgrims have used for generations, following the line of the old Hejaz railway for much of the way.",
     hours: "11 to 12 h + border", crossing: "Halat Ammar – Al Mudawwara", corridor: "saudi-jordan",

@@ -14,7 +14,7 @@ Site: http://localhost:3000, Arabic: http://localhost:3000/ar/, office: http://l
 | What | File |
 | --- | --- |
 | WhatsApp, email, company name, CR, TGA licence, site address | `.env.production` for the live site, `.env.local` on your computer (all options in `.env.example`) |
-| Open the site for bookings (now: requests only, with a notice on every page) | `NEXT_PUBLIC_SERVICE_OPEN` in `.env.production`, texts in `src/content/launch.ts` |
+| Open the site for bookings (`yes`, as now) or collect requests only, with a notice on every page (blank) | `NEXT_PUBLIC_SERVICE_OPEN` in `.env.production`, texts in `src/content/launch.ts` |
 | Published prices | `src/content/prices.ts` |
 | Route pages | `src/content/routes.ts`, `src/content/routes-more.ts` |
 | Location pages | `src/content/locations.ts` |

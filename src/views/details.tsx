@@ -78,7 +78,7 @@ export function LocationView({ locale, slug }: P) {
   const near = c.locations.filter((x) => x !== l && l.to.includes(x.placeId)).slice(0, 8), book = href(locale, `/book?from=${l.placeId}`);
   return (
     <>
-      <PageHead locale={locale} photo={placePhoto[l.placeId]} crumbs={[[pages[locale].locations.crumb, "/locations/"], [l.name, `/locations/${slug}/`]]} title={t.locH1(l.name)} intro={l.intro}><PriceButton locale={locale} to={book} /></PageHead>
+      <PageHead locale={locale} photo={placePhoto[l.placeId]} crumbs={[[pages[locale].locations.crumb, "/locations/"], [l.name, `/locations/${slug}/`]]} title={l.title} intro={l.intro}><PriceButton locale={locale} to={book} /></PageHead>
       <div className="wrap grid gap-16 py-16">
         <section>
           <h2 className="h-section">{t.locGo(l.name)}</h2>
@@ -94,7 +94,7 @@ export function LocationView({ locale, slug }: P) {
         </section>
       </div>
       <Cta title={t.locCta(l.name)} text={t.locCtaText} href={book} label={t.getPrice} />
-      {serviceLd(locale, `/locations/${slug}`, t.locH1(l.name), l.description, l.name)}
+      {serviceLd(locale, `/locations/${slug}`, l.title, l.description, l.name)}
     </>
   );
 }
@@ -114,6 +114,7 @@ export function AirportView({ locale, slug }: P) {
         <Prose sections={a.sections} /><Faqs title={t.airFaq(a.city)} items={a.faqs} />
       </div>
       <Cta title={t.airport(a.city)} text={t.airCta} href={book} label={t.getPrice} />
+      {serviceLd(locale, `/airport-transfers/${slug}`, t.airH1(a.city), a.description, a.city)}
     </>
   );
 }
@@ -122,11 +123,12 @@ export function CorridorView({ locale, slug }: P) {
   const all = content[locale], t = ui[locale], c = all.corridor(slug);
   if (!c) notFound();
   const routes = all.routes.filter((r) => r.corridor === c.slug);
+  const ends = all.locations.filter((l) => l.placeId === c.from || l.placeId === c.to);
   const out = href(locale, `/book?from=${c.from}&to=${c.to}`), back = href(locale, `/book?from=${c.to}&to=${c.from}`);
   return (
     <>
       <PageHead locale={locale} aside={<RouteMap from={c.from} to={c.to} locale={locale} label={t.mapOf(c.name)} className="h-auto w-full" />}
-        crumbs={[[pages[locale].crossBorder.crumb, "/cross-border/"], [c.name, `/cross-border/${slug}/`]]} title={c.name} intro={c.intro}><PriceButton locale={locale} to={out} /></PageHead>
+        crumbs={[[pages[locale].crossBorder.crumb, "/cross-border/"], [c.name, `/cross-border/${slug}/`]]} title={c.h1} intro={c.intro}><PriceButton locale={locale} to={out} /></PageHead>
       <div className="wrap grid items-start gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="grid gap-14"><Photo id={corridorPhoto[c.slug]} locale={locale} sizes="(min-width: 62rem) 50rem, 100vw" className="aspect-[16/8] rounded-xl" /><Prose sections={c.sections} /><Faqs title={t.common} items={c.faqs} /></div>
         <aside className="rounded-xl bg-mist p-6 lg:sticky lg:top-24">
@@ -134,10 +136,12 @@ export function CorridorView({ locale, slug }: P) {
           <ul className="mt-3">{c.crossings.map((x) => <li key={x.name} className="border-t border-line py-3"><strong className="font-medium text-brand">{x.name}</strong><span className="block text-soft">{x.note}</span></li>)}</ul>
           <Link href={out} className="btn btn-blue mt-4 w-full">{t.outbound}</Link>
           <Link href={back} className="btn btn-line mt-3 w-full">{t.opposite}</Link>
+          <p className="mt-5 text-soft">{t.moreFrom}{ends.map((l, i) => <span key={l.slug}>{i > 0 && t.and}<Link className="link" href={href(locale, `/locations/${l.slug}`)}>{l.name}</Link></span>)}</p>
         </aside>
       </div>
       {routes.length > 0 && <section className="wrap pb-20"><h2 className="h-section mb-6">{t.onCorridor}</h2><RouteBoard locale={locale} routes={routes} /></section>}
       <Cta title={c.name} text={t.corridorCta} href={out} label={t.getPrice} />
+      {serviceLd(locale, `/cross-border/${slug}`, c.h1, c.description, ends.map((l) => l.name))}
     </>
   );
 }

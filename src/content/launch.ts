@@ -1,7 +1,7 @@
 /**
- * Until the company and its transport licence are in place the site only collects requests:
- * a notice shows on every page, no price can be sent or accepted, and no trip can be confirmed.
- * To open for bookings set NEXT_PUBLIC_SERVICE_OPEN=yes in .env.production and publish again.
+ * The site is open for bookings while NEXT_PUBLIC_SERVICE_OPEN=yes in .env.production.
+ * With it blank the site only collects requests: a notice shows on every page, no price can be
+ * sent or accepted, and no trip can be confirmed. Publish again after changing it.
  */
 export const serviceOpen = process.env.NEXT_PUBLIC_SERVICE_OPEN === "yes";
 /** The first text once the service is open, the second until then. */

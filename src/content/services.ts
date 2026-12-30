@@ -9,7 +9,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "umrah-transport", name: "Umrah transport", short: "Jeddah Airport, Makkah and Madinah, with the miqat stop.", photo: "makkah", photo2: "madinah-umbrellas",
-    title: "Umrah transport: Jeddah Airport, Makkah and Madinah", h1: "Umrah transport in one booking",
+    title: "Umrah transport: Jeddah Airport, Makkah and Madinah", h1: "Umrah transport from Jeddah Airport to Makkah and Madinah",
     description: "Private Umrah transport between cities: Jeddah Airport to Makkah, Makkah to Madinah with a miqat stop, and back to your flight.",
     intro: "Most pilgrims need two or three journeys between cities, on different days. Arrange them together and you have one contact, one written price and no bargaining in ihram.",
     book: "/book?from=jed&to=makkah", cta: "Planning your Umrah?",
@@ -29,7 +29,7 @@ export const services: Service[] = [
   },
   {
     slug: "intercity", name: "City to city", short: "Between any two Saudi cities, door to door.", photo: "highway", photo2: "riyadh-night",
-    title: "Intercity private car between Saudi cities", h1: "From one Saudi city to another",
+    title: "Intercity private car between Saudi cities", h1: "Intercity private taxi between Saudi cities",
     description: "Private car with driver between Riyadh, Jeddah, Dammam, Al Ahsa, Qassim, Hail, Tabuk, Abha, Najran, Jazan, Yanbu and Taif, door to door.",
     intro: "The Kingdom is large and flights do not go everywhere at the hour you need. A private car goes from your door to theirs, with your luggage, at the time you choose.",
     book: "/book?from=riyadh&to=dammam", cta: "Name the two cities",
@@ -47,7 +47,7 @@ export const services: Service[] = [
   },
   {
     slug: "private-chauffeur", name: "Chauffeur for long journeys", short: "A named class of car for executives and guests.", photo: "suv", photo2: "suv-interior",
-    title: "Private chauffeur for long-distance and VIP travel", h1: "A chauffeur for the long journey",
+    title: "Private chauffeur for long-distance and VIP travel", h1: "Private chauffeur for long journeys",
     description: "Private car with chauffeur between cities and across Gulf borders, for executives, delegations and guests. Not hourly hire, not shared, one party per car.",
     intro: "For people who would rather arrive rested than drive. One party, one car and one driver, from your door in one city to the door in the next.",
     book: "/book?vehicle=suv", cta: "Who is travelling?",
@@ -64,7 +64,7 @@ export const services: Service[] = [
   },
   {
     slug: "business-travel", name: "Business travel", short: "Meetings in another city or country, invoiced per trip.", photo: "riyadh-night", photo2: "suv-interior",
-    title: "Business travel by private car between Gulf cities", h1: "Business travel between cities",
+    title: "Business travel by private car between Gulf cities", h1: "Business travel by private car between cities",
     description: "Private cars for companies travelling between Riyadh, Jeddah, Dammam, Bahrain, Doha and Dubai. One quote per trip and written confirmation.",
     intro: "Three colleagues, one car, and four quiet hours to prepare. For trips between nearby cities the road often beats the airport, and nobody has to stop working at security.",
     book: "/book?from=riyadh&to=dammam", cta: "Planning a business trip?",
@@ -81,7 +81,7 @@ export const services: Service[] = [
   },
   {
     slug: "family-travel", name: "Family travel", short: "Child seats, extra stops and grandparents, all in one car.", photo: "van", photo2: "taif",
-    title: "Family road trips in a private car with driver", h1: "Family travel with your own driver",
+    title: "Family road trips in a private car with driver", h1: "Family travel by private car with driver",
     description: "Private car with driver for families travelling between Saudi cities or across the Gulf. Child seats, flexible stops and vehicles for up to 11 people.",
     intro: "You sit in the back with the children and someone else watches the road. The car is yours for the trip, so it stops when a three-year-old says so.",
     book: "/book", cta: "Travelling with children?",
@@ -98,7 +98,7 @@ export const services: Service[] = [
   },
   {
     slug: "group-transport", name: "Group transport", short: "Minibus or small coach for one private group.", photo: "coaster", photo2: "minibus",
-    title: "Private group transport by minibus or small coach", h1: "Group transport between cities",
+    title: "Private group transport by minibus or small coach", h1: "Private group transport between cities",
     description: "Private minibuses and small coaches with driver for groups of 8 to 20 travelling between Saudi cities or Gulf states. The whole vehicle is yours.",
     intro: "For teams, delegations, extended families and Umrah groups. You book the whole vehicle for people who know each other. We never fill empty seats with strangers.",
     book: "/book?vehicle=minibus", cta: "How many are you?",
@@ -133,7 +133,7 @@ export const services: Service[] = [
   },
   {
     slug: "return-and-multi-stop", name: "Return and multi-stop trips", short: "Several cities, or there and back, in one booking.", photo: "causeway-road", photo2: "hejaz-station",
-    title: "Return and multi-city private car trips", h1: "Return and multi-stop trips",
+    title: "Return and multi-city private car trips", h1: "Return and multi-stop trips by private car",
     description: "Book a return or a tour of several cities as one private trip: Riyadh, Makkah and Madinah, or Dammam, Bahrain and Doha. One vehicle plan, one price.",
     intro: "There and back, a triangle, or five cities in a week. Asked for together, the legs are cheaper to arrange and much easier to keep on time.",
     book: "/book?type=return", cta: "More than one stop?",

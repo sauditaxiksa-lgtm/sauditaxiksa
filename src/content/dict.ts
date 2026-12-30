@@ -5,7 +5,7 @@ const en = {
   dir: "ltr" as "ltr" | "rtl",
   nav: { crossBorder: "Cross-border", airports: "Airports", services: "Services", routes: "Routes", locations: "Locations", vehicles: "Vehicles", about: "How we work", book: pick("Book a trip", "Request a trip"), other: "العربية", menu: "Menu", close: "Close" },
   hero: {
-    title: "One car, door to door, across Saudi Arabia and its borders.",
+    title: "Private taxi across Saudi Arabia, the GCC and Jordan",
     sub: "Private cars with driver between Saudi cities and to or from Bahrain, the UAE, Qatar, Kuwait and Jordan. No local rides and no shared seats.",
     example: "Example", mapLabel: "Road map of Saudi Arabia, the Gulf states and Jordan showing the selected route",
     about: "about", km: "km by road", border: "1 border crossing", borders: "2 border crossings", noBorder: "no border",
@@ -80,7 +80,7 @@ const ar: Dict = {
   dir: "rtl",
   nav: { crossBorder: "بين الدول", airports: "المطارات", services: "الخدمات", routes: "المسارات", locations: "المدن", vehicles: "السيارات", about: "كيف نعمل", book: pick("احجز رحلة", "اطلب رحلة"), other: "English", menu: "القائمة", close: "إغلاق" },
   hero: {
-    title: "سيارة خاصة من الباب إلى الباب، داخل السعودية وعبر حدودها.",
+    title: "سيارة خاصة مع سائق في السعودية والخليج والأردن",
     sub: "سيارات خاصة مع سائق بين مدن المملكة ومن وإلى البحرين والإمارات وقطر والكويت والأردن. لا رحلات داخلية ولا مقاعد مشتركة.",
     example: "مثال", mapLabel: "خريطة طرق السعودية ودول الخليج والأردن مع المسار المختار",
     about: "نحو", km: "كم برًا", border: "منفذ حدودي واحد", borders: "منفذان حدوديان", noBorder: "دون حدود",

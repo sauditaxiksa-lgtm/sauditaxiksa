@@ -5,7 +5,7 @@ export const moreRoutes: RoutePage[] = [
   /* Inside Saudi Arabia */
   {
     slug: "riyadh-to-dammam", from: "riyadh", to: "dammam", short: "Riyadh ⇄ Dammam & Khobar",
-    title: "Riyadh to Dammam and Al Khobar private car", h1: "Riyadh to Dammam or Al Khobar by private car",
+    title: "Riyadh to Dammam and Al Khobar taxi and private car", h1: "Riyadh to Dammam or Al Khobar by private taxi or car",
     description: "Private car with driver between Riyadh and Dammam, Al Khobar or Dhahran. Departure times that avoid the queues, and how the drive compares with the train.",
     intro: "The busiest intercity road in the country: 400 km of motorway between the capital and the Gulf coast. It is an easy drive at the right hour and a tiring one at the wrong one.",
     hours: "4 to 4½ h",
@@ -24,7 +24,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-jeddah", from: "riyadh", to: "jeddah", short: "Riyadh ⇄ Jeddah",
-    title: "Riyadh to Jeddah private car, both directions", h1: "Riyadh to Jeddah by private car",
+    title: "Riyadh to Jeddah taxi and private car", h1: "Riyadh to Jeddah by private taxi or car",
     description: "Private long-distance car between Riyadh and Jeddah through Taif. A full day on the road, where to break it, and when a flight is the better idea.",
     intro: "Capital to coast, about 960 km. There are flights all day long, so this drive is for people with a reason: a family, a lot of luggage, a pet, or a stop in Taif or Makkah on the way.",
     hours: "10 to 11 h",
@@ -43,7 +43,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-makkah", from: "riyadh", to: "makkah", short: "Riyadh ⇄ Makkah",
-    title: "Riyadh to Makkah private car for Umrah", h1: "Riyadh to Makkah by private car",
+    title: "Riyadh to Makkah taxi and private car for Umrah", h1: "Riyadh to Makkah by private taxi or car",
     description: "Drive from Riyadh to Makkah for Umrah with your own car and driver. Miqat stop at Qarn al-Manazil, departure times and family vehicles.",
     intro: "The Umrah road from the capital. You travel with your own family only, stop when you need to, and enter ihram at the miqat instead of on an aircraft.",
     hours: "9 to 10 h",
@@ -61,7 +61,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-madinah", from: "riyadh", to: "madinah", short: "Riyadh ⇄ Madinah",
-    title: "Riyadh to Madinah private car, both directions", h1: "Riyadh to Madinah by private car",
+    title: "Riyadh to Madinah taxi and private car", h1: "Riyadh to Madinah by private taxi or car",
     description: "Private family car between Riyadh and Madinah by way of Qassim. Driving time, a halfway stop and how to join it with Umrah.",
     intro: "North-west through Qassim on good motorway. Fewer people drive it than fly, so the road is calm and the rest stops are not crowded.",
     hours: "8 to 9 h",
@@ -79,7 +79,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-al-ahsa", from: "riyadh", to: "alahsa", short: "Riyadh ⇄ Al Ahsa",
-    title: "Riyadh to Al Ahsa (Hofuf) private car", h1: "Riyadh to Al Ahsa by private car",
+    title: "Riyadh to Al Ahsa (Hofuf) taxi and private car", h1: "Riyadh to Al Ahsa by private taxi or car",
     description: "Private car between Riyadh and Hofuf in Al Ahsa. For family visits, university terms, factory visits and trips on to Qatar.",
     intro: "Out of the desert and into the largest palm oasis in the world. It is near enough for a day trip and full enough for a weekend.",
     hours: "3½ to 4 h",
@@ -96,7 +96,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-qassim", from: "riyadh", to: "qassim", short: "Riyadh ⇄ Qassim",
-    title: "Riyadh to Qassim (Buraydah, Unaizah) private car", h1: "Riyadh to Qassim by private car",
+    title: "Riyadh to Qassim (Buraydah, Unaizah) taxi and private car", h1: "Riyadh to Qassim by private taxi or car",
     description: "Private car between Riyadh and Buraydah, Unaizah or Ar Rass. Good for family visits, date season and business calls.",
     intro: "Straight up the north-west motorway to the farming heart of Najd. The road is excellent and the only real decision is which town.",
     hours: "3½ to 4 h",
@@ -113,7 +113,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-to-taif", from: "jeddah", to: "taif", short: "Jeddah ⇄ Taif",
-    title: "Jeddah to Taif private car, both directions", h1: "Jeddah to Taif by private car",
+    title: "Jeddah to Taif taxi and private car", h1: "Jeddah to Taif by private taxi or car",
     description: "Private car from Jeddah or Jeddah Airport up to Taif. The mountain road, the alternative, and a route for travellers who cannot enter Makkah.",
     intro: "From sea level to around 1,800 metres in one drive. On a summer afternoon Taif can feel like a different country, which is why Jeddah goes there.",
     hours: "2 to 2½ h",
@@ -131,7 +131,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "makkah-to-taif", from: "makkah", to: "taif", short: "Makkah ⇄ Taif",
-    title: "Makkah to Taif private car and miqat trips", h1: "Makkah to Taif by private car",
+    title: "Makkah to Taif taxi and private car and miqat trips", h1: "Makkah to Taif by private taxi or car",
     description: "Private car between Makkah and Taif by Al Hada or As Sayl. For a cooler day after Umrah, or to reach the miqat at Qarn al-Manazil.",
     intro: "Ninety kilometres and a very different climate. Pilgrims go up to rest. Residents of Taif come down for Umrah, passing a miqat on the way.",
     hours: "1¼ to 2 h",
@@ -148,7 +148,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-to-yanbu", from: "jeddah", to: "yanbu", short: "Jeddah ⇄ Yanbu",
-    title: "Jeddah to Yanbu private car, both directions", h1: "Jeddah to Yanbu by private car",
+    title: "Jeddah to Yanbu taxi and private car", h1: "Jeddah to Yanbu by private taxi or car",
     description: "Private car from Jeddah or Jeddah Airport to Yanbu for project staff, divers and families. Industrial gates, timing and crew vehicles.",
     intro: "Up the Red Sea coast past Rabigh. Half the passengers are heading for the refineries and the other half for the reefs.",
     hours: "3½ to 4 h",
@@ -165,7 +165,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "madinah-to-alula", from: "madinah", to: "alula", short: "Madinah ⇄ AlUla",
-    title: "Madinah to AlUla private car, both directions", h1: "Madinah to AlUla by private car",
+    title: "Madinah to AlUla taxi and private car", h1: "Madinah to AlUla by private taxi or car",
     description: "Private car from Madinah or its airport to AlUla and Hegra. Drive time, day trip or overnight, and what to book before you leave.",
     intro: "From the Prophet's city to the sandstone valley of Hegra. The road is scenic, quiet and almost without services, so it rewards a little planning.",
     hours: "3½ to 4½ h",
@@ -183,7 +183,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "madinah-to-tabuk", from: "madinah", to: "tabuk", short: "Madinah ⇄ Tabuk",
-    title: "Madinah to Tabuk private car, both directions", h1: "Madinah to Tabuk by private car",
+    title: "Madinah to Tabuk taxi and private car", h1: "Madinah to Tabuk by private taxi or car",
     description: "Private car between Madinah and Tabuk for families, NEOM project staff and travellers heading to Jordan. Timing, fuel and overnight options.",
     intro: "Nearly 700 km through the north-west, much of it empty. This is the road to NEOM, to the Red Sea at Haql, and to Jordan.",
     hours: "7 to 8 h",
@@ -201,7 +201,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-to-abha", from: "jeddah", to: "abha", short: "Jeddah ⇄ Abha",
-    title: "Jeddah to Abha private car, both directions", h1: "Jeddah to Abha by private car",
+    title: "Jeddah to Abha taxi and private car", h1: "Jeddah to Abha by private taxi or car",
     description: "Private car from Jeddah to Abha and Khamis Mushait. The coast road, the mountain climb, fog and the summer season.",
     intro: "Summer in Asir is cool and green when Jeddah is at its worst. The last stretch climbs a mountain wall, and that is what you should plan around.",
     hours: "7½ to 8½ h",
@@ -219,7 +219,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "jeddah-to-jazan", from: "jeddah", to: "jazan", short: "Jeddah ⇄ Jazan",
-    title: "Jeddah to Jazan private car, both directions", h1: "Jeddah to Jazan by private car",
+    title: "Jeddah to Jazan taxi and private car", h1: "Jeddah to Jazan by private taxi or car",
     description: "Private car along the Red Sea coast between Jeddah and Jazan. Travel time, heat, and catching the ferry to the Farasan Islands.",
     intro: "The long coast road south, flat and warm all year. Families going home, students, and more and more people on their way to the Farasan Islands.",
     hours: "8 to 9 h",
@@ -238,7 +238,7 @@ export const moreRoutes: RoutePage[] = [
   /* Across a border */
   {
     slug: "riyadh-to-abu-dhabi", from: "riyadh", to: "abudhabi", short: "Riyadh ⇄ Abu Dhabi",
-    title: "Riyadh to Abu Dhabi private car, both directions", h1: "Riyadh to Abu Dhabi by private car",
+    title: "Riyadh to Abu Dhabi taxi and private car", h1: "Riyadh to Abu Dhabi by private taxi or car",
     description: "Private car between Riyadh and Abu Dhabi through Al Batha and Al Ghuwaifat. A long single day, with border steps and rest stops explained.",
     intro: "The first big city after the border, and an hour and a half nearer than Dubai. That is enough to make this a one-day trip without a very late arrival.",
     hours: "9 to 10 h + border", crossing: "Al Batha – Al Ghuwaifat", corridor: "saudi-uae",
@@ -255,7 +255,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "dammam-to-doha", from: "dammam", to: "doha", short: "Dammam & Khobar ⇄ Doha",
-    title: "Dammam and Al Khobar to Doha private car", h1: "Dammam or Al Khobar to Doha by private car",
+    title: "Dammam and Al Khobar to Doha taxi and private car", h1: "Dammam or Al Khobar to Doha by private taxi or car",
     description: "Private car from Dammam, Al Khobar or Jubail to Doha through Salwa. About 340 km, with Qatar entry steps and same-weekend returns.",
     intro: "The shortest way to Qatar from a large Saudi city after Al Ahsa. A morning on the road and you are in Doha for lunch.",
     hours: "3½ to 4½ h + border", crossing: "Salwa – Abu Samra", corridor: "saudi-qatar",
@@ -272,7 +272,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "dammam-to-kuwait", from: "dammam", to: "kuwait", short: "Dammam & Khobar ⇄ Kuwait",
-    title: "Dammam and Al Khobar to Kuwait private car", h1: "Dammam or Al Khobar to Kuwait by private car",
+    title: "Dammam and Al Khobar to Kuwait taxi and private car", h1: "Dammam or Al Khobar to Kuwait by private taxi or car",
     description: "Private car up the Gulf coast from Dammam, Al Khobar or Jubail to Kuwait City through Al Khafji and Al Nuwaiseeb.",
     intro: "Up the coast past Jubail and Al Khafji. It is a half-day drive that many people in the Eastern Province do for family or for a long weekend.",
     hours: "4½ to 5 h + border", crossing: "Al Khafji – Al Nuwaiseeb", corridor: "saudi-kuwait",
@@ -289,7 +289,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "dammam-to-dubai", from: "dammam", to: "dubai", short: "Dammam & Khobar ⇄ Dubai",
-    title: "Dammam and Al Khobar to Dubai private car", h1: "Dammam or Al Khobar to Dubai by private car",
+    title: "Dammam and Al Khobar to Dubai taxi and private car", h1: "Dammam or Al Khobar to Dubai by private taxi or car",
     description: "Private car between the Eastern Province and Dubai through Salwa and Al Batha. One long day, one border, both directions.",
     intro: "Around 200 km shorter than starting from Riyadh. You go south towards Salwa, pass the Qatar turn-off, and keep going to the UAE border.",
     hours: "8 to 9 h + border", crossing: "Al Batha – Al Ghuwaifat", corridor: "saudi-uae",
@@ -306,7 +306,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "kuwait-to-madinah", from: "kuwait", to: "madinah", short: "Kuwait ⇄ Madinah",
-    title: "Kuwait to Madinah by private car, both directions", h1: "Kuwait to Madinah by private car",
+    title: "Kuwait to Madinah taxi and private car", h1: "Kuwait to Madinah by private taxi or car",
     description: "Private family car from Kuwait to Madinah through Hafar Al Batin and Qassim. For Umrah trips that begin in Madinah, with a planned rest.",
     intro: "Most Kuwaiti families who drive to the holy cities go to Madinah first. The road runs west through Hafar Al Batin and Qassim and misses Riyadh altogether.",
     hours: "12 to 13 h + border", crossing: "Al Salmi – Al Ruqi", corridor: "saudi-kuwait",
@@ -323,7 +323,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "kuwait-to-makkah", from: "kuwait", to: "makkah", short: "Kuwait ⇄ Makkah",
-    title: "Kuwait to Makkah by car for Umrah", h1: "Kuwait to Makkah by private car",
+    title: "Kuwait to Makkah taxi and private car for Umrah", h1: "Kuwait to Makkah by private taxi or car",
     description: "Umrah by road from Kuwait with your own car and driver. A two-day plan, the miqat at Qarn al-Manazil and what each traveller needs.",
     intro: "About 1,500 km, so we plan it over two days. You keep the same private car for the family, and nobody has to do Umrah straight after sixteen hours of driving.",
     hours: "15 to 16 h over 2 days", crossing: "Al Khafji or Al Ruqi", corridor: "saudi-kuwait",
@@ -340,7 +340,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "bahrain-to-makkah", from: "manama", to: "makkah", short: "Bahrain ⇄ Makkah",
-    title: "Bahrain to Makkah by car for Umrah", h1: "Bahrain to Makkah by private car",
+    title: "Bahrain to Makkah taxi and private car for Umrah", h1: "Bahrain to Makkah by private taxi or car",
     description: "Umrah by road from Bahrain over the King Fahd Causeway and through Riyadh. A private car, a planned night and a miqat stop.",
     intro: "The causeway, the capital, and then the long road west. Coach groups do it overnight. A private car lets your family do it at a human pace.",
     hours: "14 to 15 h over 2 days", crossing: "King Fahd Causeway", corridor: "saudi-bahrain",
@@ -357,7 +357,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "doha-to-makkah", from: "doha", to: "makkah", short: "Doha ⇄ Makkah",
-    title: "Doha to Makkah by car for Umrah", h1: "Doha to Makkah by private car",
+    title: "Doha to Makkah taxi and private car for Umrah", h1: "Doha to Makkah by private taxi or car",
     description: "Umrah by road from Qatar through Salwa and Riyadh with a private car and driver. Two-day plan, miqat stop and document checklist.",
     intro: "Qatar's only land border leads straight on to the Riyadh road, so the way to Makkah is simple. It is the distance, about 1,460 km, that needs respect.",
     hours: "15 to 16 h over 2 days", crossing: "Salwa – Abu Samra", corridor: "saudi-qatar",
@@ -374,7 +374,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "dubai-to-makkah", from: "dubai", to: "makkah", short: "Dubai ⇄ Makkah",
-    title: "Dubai to Makkah by car for Umrah", h1: "Dubai to Makkah by private car",
+    title: "Dubai to Makkah taxi and private car for Umrah", h1: "Dubai to Makkah by private taxi or car",
     description: "Umrah by road from Dubai or Abu Dhabi through Al Batha and Riyadh. About 1,900 km, planned over two or three days in a private car.",
     intro: "The longest Umrah drive we arrange inside the Gulf. It suits families who want to travel together with everything they need, and who have the days to spare.",
     hours: "19 to 20 h over 2–3 days", crossing: "Al Ghuwaifat – Al Batha", corridor: "saudi-uae",
@@ -391,7 +391,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "tabuk-to-amman", from: "tabuk", to: "amman", short: "Tabuk ⇄ Amman",
-    title: "Tabuk to Amman private car, both directions", h1: "Tabuk to Amman by private car",
+    title: "Tabuk to Amman taxi and private car", h1: "Tabuk to Amman by private taxi or car",
     description: "Private car between Tabuk and Amman through Halat Ammar and the Desert Highway. For NEOM staff, families and visitors to Petra.",
     intro: "Amman is nearer to Tabuk than any large Saudi city is. For people working in the north-west, a long weekend in Jordan is a realistic idea.",
     hours: "5 to 5½ h + border", crossing: "Halat Ammar – Al Mudawwara", corridor: "saudi-jordan",
@@ -408,7 +408,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "riyadh-to-amman", from: "riyadh", to: "amman", short: "Riyadh ⇄ Amman",
-    title: "Riyadh to Amman private car, both directions", h1: "Riyadh to Amman by private car, over two days",
+    title: "Riyadh to Amman taxi and private car", h1: "Riyadh to Amman by private taxi or car, over two days",
     description: "Private car between Riyadh and Amman through Qassim, Hail and Al Haditha. A two-day plan for families moving or going home for summer.",
     intro: "The road many Jordanian families in Riyadh know by heart: Qassim, Hail, Al Jawf and the border at Al Haditha. About 1,500 km, and best done over two days.",
     hours: "15 to 16 h over 2 days", crossing: "Al Haditha – Al Omari", corridor: "saudi-jordan",
@@ -425,7 +425,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "dubai-to-doha", from: "dubai", to: "doha", short: "Dubai ⇄ Doha",
-    title: "Dubai to Doha by private car through Saudi Arabia", h1: "Dubai to Doha by private car",
+    title: "Dubai to Doha taxi and private car through Saudi Arabia", h1: "Dubai to Doha by private taxi or car",
     description: "Private car between Dubai or Abu Dhabi and Doha across Saudi Arabia. Two borders, three countries and the entry permission you need for each.",
     intro: "There is no direct road between the UAE and Qatar. You cross a corner of Saudi Arabia, which means two borders in one day.",
     hours: "7 to 8 h + 2 borders", crossing: "Al Batha, then Salwa", corridor: "gcc-to-gcc",
@@ -442,7 +442,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "bahrain-to-doha", from: "manama", to: "doha", short: "Bahrain ⇄ Doha",
-    title: "Bahrain to Doha by private car through Saudi Arabia", h1: "Bahrain to Doha by private car",
+    title: "Bahrain to Doha taxi and private car through Saudi Arabia", h1: "Bahrain to Doha by private taxi or car",
     description: "Private car between Manama and Doha over the King Fahd Causeway and through Salwa. Two borders, about 380 km, both directions.",
     intro: "Neighbours by sea, but almost 400 km apart by road. You drive over the causeway, down through eastern Saudi Arabia and in through Salwa.",
     hours: "4½ to 5 h + 2 borders", crossing: "King Fahd Causeway, then Salwa", corridor: "gcc-to-gcc",
@@ -459,7 +459,7 @@ export const moreRoutes: RoutePage[] = [
   },
   {
     slug: "kuwait-to-bahrain", from: "kuwait", to: "manama", short: "Kuwait ⇄ Bahrain",
-    title: "Kuwait to Bahrain by private car, both directions", h1: "Kuwait to Bahrain by private car",
+    title: "Kuwait to Bahrain taxi and private car", h1: "Kuwait to Bahrain by private taxi or car",
     description: "Private car between Kuwait and Bahrain through Al Khafji, Dammam and the King Fahd Causeway. Weekend timing and entry papers.",
     intro: "A favourite long-weekend drive: down the Saudi coast from Al Khafji and over the causeway. Plan it around two borders, not around the kilometres.",
     hours: "5½ to 6½ h + 2 borders", crossing: "Al Khafji, then King Fahd Causeway", corridor: "gcc-to-gcc",

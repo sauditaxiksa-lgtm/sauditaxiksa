@@ -14,7 +14,8 @@ export const baseMeta: Metadata = {
 export function meta(locale: Locale, path: string, title: string, description: string): Metadata {
   const url = href(locale, path), en = href("en", path);
   return {
-    title, description,
+    // The site name is left off where Google would cut the title.
+    title: title.length > 46 ? { absolute: title } : title, description,
     alternates: { canonical: url, languages: { en, ar: href("ar", path), "x-default": en } },
     openGraph: { title, description, url, siteName: site.name, type: "website", locale: locale === "ar" ? "ar_SA" : "en_US", images: [{ url: "/og.png", width: 1200, height: 630 }] },
   };

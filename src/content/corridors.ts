@@ -1,6 +1,6 @@
 export type Faq = { q: string; a: string };
 export type Corridor = {
-  slug: string; name: string; title: string; description: string; intro: string;
+  slug: string; name: string; title: string; h1: string; description: string; intro: string;
   crossings: { name: string; note: string }[];
   sections: { h: string; p: string[] }[];
   faqs: Faq[];
@@ -11,7 +11,7 @@ export type Corridor = {
 export const corridors: Corridor[] = [
   {
     slug: "saudi-bahrain", name: "Saudi Arabia ⇄ Bahrain", from: "dammam", to: "manama",
-    title: "Saudi Arabia to Bahrain private transfer, both directions",
+    title: "Saudi Arabia to Bahrain taxi and private car", h1: "Private taxi from Saudi Arabia to Bahrain",
     description: "Private cars between Riyadh, Dammam, Al Khobar and Bahrain over the King Fahd Causeway. How the 2026 taxi rules work and what to have ready.",
     intro: "One bridge, one border post in the middle of it, and the shortest cross-border drive in the Gulf. Al Khobar to Manama is under an hour of driving when the causeway is clear.",
     crossings: [{ name: "King Fahd Causeway", note: "Both countries' passport and customs checks are on the island at the middle of the bridge. There is a toll." }],
@@ -33,7 +33,7 @@ export const corridors: Corridor[] = [
   },
   {
     slug: "saudi-uae", name: "Saudi Arabia ⇄ UAE", from: "riyadh", to: "dubai",
-    title: "Saudi Arabia to Dubai and Abu Dhabi by private car",
+    title: "Saudi Arabia to Dubai and UAE taxi, private car", h1: "Private taxi from Saudi Arabia to Dubai and Abu Dhabi",
     description: "Private transfers between Riyadh, Jeddah, Dammam and Dubai or Abu Dhabi through Al Batha and Al Ghuwaifat. Driving times, border steps and vehicle advice.",
     intro: "A full day on the road from Riyadh and close to two from Jeddah. People choose it for luggage, family groups, pets or because they simply do not want to fly.",
     crossings: [{ name: "Al Batha – Al Ghuwaifat", note: "The land crossing between the two countries, around four hours by road from Dubai." }],
@@ -53,7 +53,7 @@ export const corridors: Corridor[] = [
   },
   {
     slug: "saudi-qatar", name: "Saudi Arabia ⇄ Qatar", from: "riyadh", to: "doha",
-    title: "Saudi Arabia to Qatar private transfer, both directions",
+    title: "Saudi Arabia to Qatar taxi and private car", h1: "Private taxi from Saudi Arabia to Qatar",
     description: "Private cars between Riyadh, Dammam, Al Ahsa and Doha through the Salwa and Abu Samra crossing. Route, entry steps and vehicle advice.",
     intro: "Qatar has a single land border, and it is with Saudi Arabia. Every road trip to Doha passes through Salwa, whichever city you start from.",
     crossings: [{ name: "Salwa – Abu Samra", note: "Qatar's only land crossing, about an hour and a half from central Doha." }],
@@ -73,7 +73,7 @@ export const corridors: Corridor[] = [
   },
   {
     slug: "saudi-kuwait", name: "Saudi Arabia ⇄ Kuwait", from: "riyadh", to: "kuwait",
-    title: "Saudi Arabia to Kuwait private transfer, both directions",
+    title: "Saudi Arabia to Kuwait taxi and private car", h1: "Private taxi from Saudi Arabia to Kuwait",
     description: "Private cars between Riyadh, Dammam, Jubail and Kuwait City. Which of the two crossings to use, and how to plan Umrah by road from Kuwait.",
     intro: "Kuwait has two crossings into Saudi Arabia, and the right one depends on where you start. Picking the wrong one can add hours.",
     crossings: [
@@ -95,7 +95,7 @@ export const corridors: Corridor[] = [
   },
   {
     slug: "saudi-jordan", name: "Saudi Arabia ⇄ Jordan", from: "madinah", to: "amman",
-    title: "Saudi Arabia to Jordan private transfer, both directions",
+    title: "Saudi Arabia to Jordan taxi and private car", h1: "Private taxi from Saudi Arabia to Jordan",
     description: "Private cars between Madinah, Jeddah, Tabuk and Amman through Halat Ammar, Al Haditha or Durra. Different rules from the GCC, explained plainly.",
     intro: "Jordan is outside the GCC, so its vehicle permits and entry rules are separate from those between Gulf states. We treat every Jordan trip as a checked, individual booking.",
     crossings: [
@@ -118,7 +118,7 @@ export const corridors: Corridor[] = [
   },
   {
     slug: "gcc-to-gcc", name: "Between Gulf states and Jordan", from: "dubai", to: "doha",
-    title: "Private transfers between Gulf states and Jordan",
+    title: "GCC taxi: private cars between Gulf states", h1: "Private taxi between GCC countries and Jordan",
     description: "UAE to Qatar, Bahrain to Kuwait, Jordan to the UAE and other trips that cross Saudi Arabia. Available on request, with permits checked first.",
     intro: "Look at a map and nearly every one of these trips drives through Saudi Arabia. That means two borders, three countries and a permit question we have to answer before quoting.",
     crossings: [{ name: "Two crossings per trip", note: "One into Saudi Arabia and one out of it. The pair depends on your start and end." }],
