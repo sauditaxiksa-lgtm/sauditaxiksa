@@ -28,9 +28,9 @@ const serviceLd = (locale: Locale, path: string, name: string, description: stri
 );
 const PriceButton = ({ locale, to }: { locale: Locale; to: string }) => <Link href={to} className="btn btn-white mt-7">{ui[locale].getPrice}</Link>;
 const FactRow = ({ items }: { items: string[][] }) => (
-  <dl className="border-b border-line"><div className="wrap grid grid-cols-2 gap-x-6 lg:grid-cols-4">
+  <div className="border-b border-line"><dl className="wrap grid grid-cols-2 gap-x-6 lg:grid-cols-4">
     {items.map(([k, x]) => <div key={k} className="py-5"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{x}</dd></div>)}
-  </div></dl>
+  </dl></div>
 );
 
 export function RouteView({ locale, slug }: P) {

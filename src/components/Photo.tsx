@@ -7,7 +7,7 @@ export function Photo({ id, locale = "en", className = "", sizes, preload, decor
   const p = photos[id];
   return (
     <span className={`relative block overflow-hidden bg-mist ${className}`}>
-      <Image src={p.src} alt={decorative ? "" : p[locale]} fill sizes={sizes} preload={preload} placeholder="blur" className="object-cover" />
+      <Image src={p.src} alt={decorative ? "" : p[locale]} fill sizes={sizes} preload={preload} fetchPriority={preload ? "high" : undefined} placeholder="blur" className="object-cover" />
     </span>
   );
 }

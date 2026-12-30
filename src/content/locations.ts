@@ -22,7 +22,7 @@ export const locations: Location[] = [
   },
   {
     slug: "jeddah", placeId: "jeddah", name: "Jeddah", title: "Private car from Jeddah to other cities",
-    description: "Private car with driver from Jeddah and its airport to Makkah, Madinah, Taif, Yanbu, Abha, Jazan and Riyadh. One private vehicle, one fixed price.",
+    description: "Private car with driver from Jeddah and its airport to Makkah, Madinah, Taif, Yanbu, Abha, Jazan and Riyadh. One private vehicle, door to door.",
     intro: "Gateway for pilgrims and the main port of the west coast. From here the roads lead to both holy cities, up to Taif, and along the Red Sea in both directions.",
     sections: [
       { h: "Hotel or airport", p: ["Pickups from the city and pickups from the airport are priced separately, because the airport involves waiting time. Choose the right one in the form and add your flight number if you are landing."] },
