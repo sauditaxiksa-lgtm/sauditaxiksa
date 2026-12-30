@@ -56,6 +56,7 @@ https://sauditaxiksa.com runs as the Cloudflare Worker `sauditaxiksa` (`wrangler
 
 - To publish every push to `main` by itself: Cloudflare dashboard, Workers & Pages, sauditaxiksa, Settings, Builds, connect this repository. Build command `npm run cf:build`, deploy command `npm run cf:deploy`.
 - Do not run `cf:build` in a folder that has `.env.local`: its passwords and local address would be copied into the published code. Use a fresh clone.
+- After publishing changed pages, `npm run indexnow` tells Bing about them.
 - The office password and session secret are the Worker secrets `ADMIN_PASSWORD` and `SESSION_SECRET`. `OPERATIONS_EMAIL`, the inbox for new booking alerts, and `RESEND_API_KEY` go in the same place.
 - WhatsApp number, company name and the other `NEXT_PUBLIC_` details go in `.env.production`, which is public: never put a password there.
 
