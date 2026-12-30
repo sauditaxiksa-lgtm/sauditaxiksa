@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { AdminBar } from "@/components/AdminBar";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { isCrossBorder } from "@/content/places";
-import { assignAction, cancelAction, completeAction, confirmAction, noteAction, paymentAction, quoteAction } from "@/lib/admin-actions";
+import { assignAction, cancelAction, completeAction, confirmAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/auth";
 import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBooking, getEvents, listPartners, partnerProblem } from "@/lib/bookings";
 import { money, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
-import { waLink } from "@/lib/site";
+import { customerEmailReady } from "@/lib/notify";
+import { site, waLink } from "@/lib/site";
 
 const Card = ({ title, children }: { title: string; children: ReactNode }) => <section className="rounded-xl border border-line bg-white p-6"><h2 className="mb-4 text-xl">{title}</h2>{children}</section>;
 const F = ({ name, label, ...p }: { name: string; label: string } & React.ComponentProps<"input">) => <div><label className="label" htmlFor={`f-${name}`}>{label}</label><input id={`f-${name}`} name={name} className="field" {...p} /></div>;
@@ -44,6 +45,13 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
           <Card title="Message to the customer">
             <p dir="auto" className="whitespace-pre-line rounded-lg bg-mist p-4">{m.body}</p>
             <div className="mt-4 flex flex-wrap items-center gap-4"><a className="btn btn-blue" target="_blank" rel="noopener noreferrer" href={waLink(m.body, phone)}>Send on WhatsApp</a><a className="link" target="_blank" rel="noopener noreferrer" href={tripUrl(b)}>Customer page</a></div>
+          </Card>
+          <Card title="Email the customer">
+            {!customerEmailReady() ? <p className="text-soft">Email to customers is not switched on yet. Use WhatsApp.</p> : b.email ? <form action={replyAction}>{id}
+              <label className="label" htmlFor="reply">Your message</label><textarea id="reply" name="text" required rows={4} maxLength={4000} dir="auto" className="field" aria-describedby="reply-h" />
+              <p id="reply-h" className="mb-3 mt-1 text-sm text-soft">Goes to <bdi dir="ltr">{b.email}</bdi> from {site.email || "the company address"}, with a link to the trip.</p>
+              <button className="btn btn-line">Send email</button></form>
+              : <p className="text-soft">This customer gave no email address. Use WhatsApp.</p>}
           </Card>
           {(b.status === "new" || b.status === "quoted") && <>
             <Card title="Ask partners for a price">

@@ -48,7 +48,7 @@ new → quoted → confirmed → assigned → completed, or cancelled at any poi
 - The customer accepts the price on a private link. If the price was changed meanwhile, the old one cannot be accepted.
 - A partner can only be assigned if active, approved for the corridor, and holding a licence valid through the last travel day.
 - Cross-border trips also need a written permit check.
-- WhatsApp messages are prepared by the system and sent by a person. Email is automatic once SMTP is set.
+- WhatsApp messages are prepared by the system and sent by a person. Emails go out automatically from `NEXT_PUBLIC_CONTACT_EMAIL`, and the office can also write to the customer from the booking page. Replies are forwarded to the office inbox (Cloudflare dashboard, Email Routing). Alerts to the office use Cloudflare, emails to customers use Resend (free up to 3,000 a month and 100 a day).
 
 ## Live on Cloudflare
 
@@ -56,7 +56,7 @@ https://sauditaxiksa.com runs as the Cloudflare Worker `sauditaxiksa` (`wrangler
 
 - To publish every push to `main` by itself: Cloudflare dashboard, Workers & Pages, sauditaxiksa, Settings, Builds, connect this repository. Build command `npm run cf:build`, deploy command `npm run cf:deploy`.
 - Do not run `cf:build` in a folder that has `.env.local`: its passwords and local address would be copied into the published code. Use a fresh clone.
-- The office password and session secret are the Worker secrets `ADMIN_PASSWORD` and `SESSION_SECRET`. The SMTP values from `.env.example` go in the same place.
+- The office password and session secret are the Worker secrets `ADMIN_PASSWORD` and `SESSION_SECRET`. `OPERATIONS_EMAIL`, the inbox for new booking alerts, and `RESEND_API_KEY` go in the same place.
 - WhatsApp number, company name and the other `NEXT_PUBLIC_` details go in `.env.production`, which is public: never put a password there.
 
 ## Photos

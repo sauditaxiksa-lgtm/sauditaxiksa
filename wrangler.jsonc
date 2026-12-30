@@ -13,5 +13,7 @@
   "images": { "binding": "IMAGES" },
   // Bookings and partners.
   "d1_databases": [{ "binding": "DB", "database_name": "sauditaxiksa", "database_id": "37ed8fd1-b933-407f-9308-2e318dbf0b1c" }],
+  // Alerts to the office inbox. Customers are emailed through Resend (src/lib/notify.ts).
+  "send_email": [{ "name": "EMAIL" }],
   "observability": { "enabled": true }
 }

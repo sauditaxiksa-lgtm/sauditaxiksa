@@ -8,7 +8,7 @@ import { todayInRiyadh } from "./booking-schema";
 import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking, getBooking, getPartner, partnerProblem, recordPayment, savePartner, saveQuote } from "./bookings";
 import { clientKey } from "./client-key";
 import { underLimit } from "./db";
-import { notifyCustomer } from "./notify";
+import { notifyCustomer, replyToCustomer } from "./notify";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const done = (id: number, msg: string, bad = false): never => redirect(`/admin/bookings/${id}/?${bad ? "error" : "ok"}=${encodeURIComponent(msg)}`);
@@ -85,6 +85,12 @@ export async function noteAction(f: FormData) {
   const b = await load(f), text = s(f, "text").slice(0, 2000);
   if (text) await addEvent(b.id, "admin", `Note: ${text}`);
   done(b.id, "Note added.");
+}
+export async function replyAction(f: FormData) {
+  const b = await load(f), text = s(f, "text").replace(/\r\n/g, "\n").slice(0, 4000);
+  if (!text) return done(b.id, "Write the message first.", true);
+  if (!(await replyToCustomer(b, text))) return done(b.id, "The email could not be sent. Use WhatsApp instead.", true);
+  done(b.id, "Email sent to the customer.");
 }
 export async function partnerAction(f: FormData) {
   await requireAdmin();
