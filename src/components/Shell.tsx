@@ -20,7 +20,7 @@ function navFor(locale: Locale): NavGroup[] {
   return [
     { label: t.services, href: to("/services"), items: c.serviceCards.map((s) => ({ label: s.name, href: to(s.path) })) },
     { label: t.locations, href: to("/locations"), items: [...popular.map((s) => ({ label: c.location(s)!.name, href: to(`/locations/${s}`) })), { label: ui[locale].allLoc, href: to("/locations") }, { label: pages[locale].guides.crumb, href: to("/guides") }] },
-    { label: t.routes, href: to("/routes"), items: [{ label: planner[locale].link, href: to("/trip-planner") }, { label: pages[locale].tours.crumb, href: to("/tours") }, { label: planner[locale].all, href: to("/routes") }] },
+    { label: t.routes, href: to("/routes"), items: [{ label: planner[locale].link, href: to("/trip-planner") }, { label: pages[locale].multi.crumb, href: to("/multi-city-trip") }, { label: pages[locale].tours.crumb, href: to("/tours") }, { label: planner[locale].all, href: to("/routes") }] },
     { label: t.crossBorder, href: to("/cross-border"), items: c.corridors.map((x) => ({ label: x.name, href: to(`/cross-border/${x.slug}`) })) },
     { label: t.airports, href: to("/airport-transfers"), items: c.airports.map((a) => ({ label: `${a.city} (${a.code})`, href: to(`/airport-transfers/${a.slug}`) })) },
     { label: t.vehicles, href: to("/vehicles"), items: c.vehiclePages.map((v) => ({ label: getVehicle(v.id)![locale], href: to(`/vehicles/${v.slug}`) })) },
@@ -50,7 +50,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
             {content[locale].airports.map((x) => <li key={x.slug}><Link className={a} href={href(locale, `/airport-transfers/${x.slug}`)}>{ui[locale].airport(x.city)}</Link></li>)}
           </FooterCol>
           <FooterCol h={f.company} col={col}>
-            {[[planner[locale].link, "/trip-planner"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
+            {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
               <li key={h}><Link className={a} href={href(locale, h)}>{l}</Link></li>
             ))}
           </FooterCol>

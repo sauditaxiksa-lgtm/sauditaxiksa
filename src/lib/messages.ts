@@ -2,9 +2,11 @@ import type { Booking } from "./bookings";
 import { refundNote } from "./refund";
 import { site } from "./site";
 import { notice, pick } from "@/content/launch";
-import { placeName } from "@/content/places";
+import { multi } from "@/content/multi";
+import { isCrossBorder, placeName } from "@/content/places";
 import { stopLabel } from "@/content/stops";
-import { getTour, legsOf } from "@/content/tours";
+import { crossesAnywhere, legsOf } from "@/content/tour-plan";
+import { findPlan } from "./trip-plan";
 import { getVehicle } from "@/content/vehicles";
 
 export const tripUrl = (b: Booking) => `${site.url}/trip/${b.token}/`;
@@ -47,12 +49,18 @@ export function statusMessage(b: Booking): { subject: string; body: string } | n
 }
 
 export const stopNames = (b: Booking, locale: "en" | "ar" = "en") => (JSON.parse(b.stops || "[]") as string[]).map((x) => stopLabel(x, locale)).join(locale === "ar" ? "، " : ", ");
-/** The tour plan with its cities in order, from where this customer starts. */
-export function planName(b: Booking, locale: "en" | "ar" = "en") {
-  const t = getTour(b.plan);
-  return t ? `${t[locale].name}: ${legsOf(t, b.from_id).map((x) => placeName(x, locale)).join(locale === "ar" ? " ← " : " → ")}` : "";
+/** Every city of the trip in order, or null for a plain trip from one place to another. */
+export function tripCities(b: Booking) {
+  const t = findPlan(b.plan, "en");
+  return t ? legsOf(t, b.from_id) : null;
 }
-export const extraLines = (b: Booking) => [planName(b) && `Tour plan: ${planName(b)}`, stopNames(b) && `Stops: ${stopNames(b)}`].filter(Boolean);
+export const crossesBorder = (b: Booking) => { const c = tripCities(b); return c ? crossesAnywhere(c) : isCrossBorder(b.from_id, b.to_id); };
+/** The plan with its cities in order, from where this customer starts. */
+export function planName(b: Booking, locale: "en" | "ar" = "en") {
+  const t = findPlan(b.plan, locale);
+  return t ? `${t.name}: ${legsOf(t, b.from_id).map((x, i) => placeName(x, locale) + (t.nights?.[i] ? ` (${multi[locale].nights(t.nights[i])})` : "")).join(locale === "ar" ? " ← " : " → ")}` : "";
+}
+export const extraLines = (b: Booking) => [planName(b) && `Trip plan: ${planName(b)}`, stopNames(b) && `Stops: ${stopNames(b)}`].filter(Boolean);
 
 /** Partner enquiry deliberately leaves out the customer's name and number. */
 export const partnerMessage = (b: Booking) =>

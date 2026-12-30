@@ -6,7 +6,7 @@ import type { Locale } from "./places";
 export type PageText = { title: string; description: string; crumb: string; h1: string; intro: string; sections?: { h: string; p: string[] }[]; faqTitle?: string; faqs?: Faq[]; cta?: [string, string] };
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
-  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
+  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
   about: "/about/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
 export type PageKey = keyof typeof paths;
@@ -24,6 +24,16 @@ const pagesEn: Record<PageKey, PageText> = {
     cta: ["Know where you are going?","Tell us the cities and the date. You get one price for the whole car."], },
   tours: { title: "Tour plans in Saudi Arabia and Bahrain by car", description: "Ready trip plans of 3 to 7 days by private car: Umrah and Taif, Makkah and Madinah, AlUla, Bahrain and the Asir mountains. Day by day, with distances.", crumb: "Tour plans", h1: "Ready tour plans by private car", intro: "Trips of three to seven days between cities, planned day by day. Take one as it is, or change it to suit you.",
     cta: ["Have your own plan?","Send us the cities and dates, and we price the whole trip."], },
+  multi: { title: "Multi-city trip planner: Saudi Arabia and the Gulf", description: "Put up to six cities in order and see every drive, the distance, driving time and borders. Then ask for one price for the whole trip by private car.", crumb: "Multi-city trip", h1: "Multi-city trip planner for Saudi Arabia and the Gulf", intro: "Makkah, Madinah and AlUla in one trip, or four Gulf capitals in ten days. Put your cities in order and see the whole road.",
+    sections: [
+      { h: "How to order your cities", p: ["Go in a line or a circle, so that you do not drive the same road twice. If you fly, land in one city and leave from another. That often saves the longest drive."] },
+      { h: "How many nights", p: ["A drive takes most of a day when it is longer than six hours. Count at least two nights where you want one full free day."] },
+    ],
+    faqTitle: "Questions about multi-city trips", faqs: [
+      { q: "Does the same car stay with us for the whole trip?", a: "We tell you in the quote. On long or cross-border trips a second car may take over, and the price covers both. It always drives between the cities, not around town." },
+      { q: "Can I change the nights later?", a: "Tell us before you accept the price and we work it out again. After that, a change depends on the car's other trips." },
+      { q: "Is there a price for each part?", a: "You get one price for the whole vehicle and all the drives." },
+    ], },
   planner: { title: "Trip planner for Saudi Arabia, the Gulf and Jordan", description: "Choose two cities to see the road, driving time, border crossing and where to stop. Compares car, plane, train and bus, and suggests a car for your group.", crumb: "Trip planner", h1: "Trip planner: Saudi Arabia, the GCC and Jordan", intro: "Any two cities we drive between. See how far it is, how long it takes, which border you cross and what suits your group.",
     sections: [
       { h: "What the times mean", p: ["The driving time is for normal traffic and does not include breaks or the wait at a border. Above twelve hours of driving, the planner suggests a night on the way."] },

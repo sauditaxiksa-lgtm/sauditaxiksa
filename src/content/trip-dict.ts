@@ -14,7 +14,7 @@ const en = {
   } as Record<string, string>,
   expired: "This price has expired. Contact us with your reference and we will check it again.",
   price: "Fixed price for the whole vehicle", validUntil: "Valid until", includes: "Included", accept: "Accept this price", acceptNote: "By accepting you agree to the terms, including the cancellation and refund policies.",
-  driver: "Driver", phone: "Phone", vehicle: "Vehicle", plate: "Plate", date: "Pickup", plan: "Tour plan", stops: "Stops on the way", returnTrip: "Return", pickup: "Pickup address", dropoff: "Drop-off address", people: "Passengers", bags: "Large bags", childSeats: "Child seats", flight: "Flight",
+  driver: "Driver", phone: "Phone", vehicle: "Vehicle", plate: "Plate", date: "Pickup", plan: "Trip plan", stops: "Stops on the way", returnTrip: "Return", pickup: "Pickup address", dropoff: "Drop-off address", people: "Passengers", bags: "Large bags", childSeats: "Child seats", flight: "Flight",
   quoteDoc: "View or save quote", receiptDoc: "View or save receipt", quote: "Quotation", receipt: "Receipt", customer: "Customer", issued: "Issued", paid: "Paid", balance: "Balance due", print: "Print or save as PDF", back: "Back to your trip",
   partnerNote: "Private trips only: one vehicle for one group.", wa: "Ask about this trip on WhatsApp",
 };

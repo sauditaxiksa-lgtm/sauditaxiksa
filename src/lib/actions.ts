@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { serviceOpen } from "@/content/launch";
 import { isCrossBorder, tooClose } from "@/content/places";
 import { MAX_STOPS, stopsFor } from "@/content/stops";
-import { getTour, planFits } from "@/content/tours";
+import { crossesAnywhere, legsOf, planFits } from "@/content/tour-plan";
 import { bookingSchema, todayInRiyadh } from "./booking-schema";
 import { confirmBooking, createBooking, getBooking, getBookingByToken } from "./bookings";
 import { underLimit } from "./db";
@@ -14,6 +14,7 @@ import { clientKey } from "./client-key";
 import { href } from "./links";
 import { createQuestion } from "./questions";
 import { createReview } from "./reviews";
+import { findPlan } from "./trip-plan";
 import { topic } from "./topics";
 
 export type FormState = { errors?: Record<string, string>; problem?: "failed" | "limited" } | null;
@@ -29,14 +30,16 @@ export async function submitBooking(_: FormState, form: FormData): Promise<FormS
     if (tooClose(v("from"), v("to"))) errors.to ??= "local";
     return { errors };
   }
+  // A trip through several cities can cross a border even when it starts and ends in one country.
+  const asked = findPlan(String(form.get("plan") ?? ""), "en"), plan = asked && planFits(asked, parsed.data.from, parsed.data.to, parsed.data.tripType) ? asked : undefined;
+  if (plan && !parsed.data.documents && crossesAnywhere(legsOf(plan, parsed.data.from))) return { errors: { documents: "documents" } };
   let token: string;
   try {
     // Hidden field that people never see. Bots fill it in and get a neutral answer.
     if (form.get("website")) return { problem: "failed" };
     if (!(await underLimit(`book:${clientKey(await headers())}`, 8, 60))) return { problem: "limited" };
-    const d = parsed.data, tour = getTour(String(form.get("plan") ?? "")), can = stopsFor(d.from, d.to);
-    const plan = tour && d.tripType === "return" && planFits(tour, d.from, d.to) ? tour.slug : "";
-    const b = await createBooking(d, { plan, stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
+    const d = parsed.data, can = stopsFor(d.from, d.to);
+    const b = await createBooking(d, { plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
     token = b.token;
     await Promise.all([notifyCustomer(b), notifyOffice(b, "New request")]);
   } catch (e) {

@@ -2,15 +2,15 @@
 import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { dicts } from "@/content/dict";
 import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } from "@/content/places";
+import { multi } from "@/content/multi";
 import { MAX_STOPS, stopLabel, stopsFor, stopText } from "@/content/stops";
-import { legsOf, planFits } from "@/content/tour-plan";
+import { crossesAnywhere, legsOf, planFits, type PlanInfo } from "@/content/tour-plan";
 import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
 import { submitBooking } from "@/lib/actions";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
 
 export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags" | "plan", string>>;
-type PlanInfo = { slug: string; name: string; via: string[]; to: string; days: number };
 const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 type TripType = "oneway" | "return";
 
@@ -27,11 +27,12 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
   const [returnDate, setReturnDate] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const stops = stopsFor(from, to), chosen = picked.filter((x) => stops.includes(x)), st = stopText[locale];
-  const plan = tour && type === "return" && planFits(tour, from, to) ? tour : undefined;
+  const plan = tour && planFits(tour, from, to, type) ? tour : undefined, cities = plan ? legsOf(plan, from) : null;
+  const crosses = cities ? crossesAnywhere(cities) : isCrossBorder(from, to);
+  const km = cities ? cities.slice(1).reduce((a, c, i) => a + (findRoute(cities[i], c)?.km ?? 0), 0) : findRoute(from, to)?.km;
+  const path = (list: string[]) => list.map((x, i) => placeName(x, locale) + (plan?.nights?.[i] ? ` (${multi[locale].nights(plan.nights[i])})` : "")).join(locale === "ar" ? " ← " : " → ");
   const form = useRef<HTMLFormElement>(null);
   const errors = state?.errors ?? {};
-  const crosses = isCrossBorder(from, to);
-  const route = findRoute(from, to);
   const fromAirport = !!getPlace(from)?.airport;
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
           </div>
           {plan ? (
             <div className="mb-5 rounded-lg border-2 border-brand p-4"><input type="hidden" name="plan" value={plan.slug} />
-              <p className="font-medium text-brand">{plan.name}</p><p>{legsOf(plan, from).map((x) => placeName(x, locale)).join(locale === "ar" ? " ← " : " → ")}</p></div>
+              <p className="font-medium text-brand">{plan.name}</p><p>{path(cities!)}</p></div>
           ) : <p className="mb-5 max-w-[60ch] text-soft">{f.scope}</p>}
           <div className={group}>
             {row("from", f.from, <select {...attrs("from")} value={from} onChange={(e) => { setFrom(e.target.value); if (tooClose(e.target.value, to)) setTo(""); }}><PlaceOptions locale={locale} placeholder={f.choose} /></select>)}
@@ -100,7 +101,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             {type === "return" && row("returnTime", f.returnTime, <input {...attrs("returnTime")} type="time" />)}
             {fromAirport && row("flight", f.flight, <input {...attrs("flight", true)} dir="ltr" maxLength={20} />, { optional: true, hint: f.flightHint, wide: true })}
           </div>
-          {stops.length > 0 && (
+          {stops.length > 0 && !plan?.start && (
             <fieldset className="mt-6">
               <legend className="label">{st.h}<span className="font-normal text-soft"> ({f.optional})</span></legend>
               <p className="mb-3 text-sm text-soft">{st.hint}</p>
@@ -171,8 +172,8 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
         <h2 className="text-xl">{f.summary}</h2>
         {from && to ? (
           <div className="mt-3">
-            <p className="text-lg font-medium text-brand">{placeName(from, locale)} {type === "return" ? "⇄" : locale === "ar" ? "←" : "→"} {placeName(to, locale)}</p>
-            {route && <p className="mt-1 text-soft">{t.hero.about} {route.km.toLocaleString("en-US")} {t.hero.km}</p>}
+            {cities ? <p className="text-lg font-medium text-brand">{path(cities)}</p> : <p className="text-lg font-medium text-brand">{placeName(from, locale)} {type === "return" ? "⇄" : locale === "ar" ? "←" : "→"} {placeName(to, locale)}</p>}
+            {km && <p className="mt-1 text-soft">{t.hero.about} {km.toLocaleString("en-US")} {t.hero.km}</p>}
           </div>
         ) : <p className="mt-3 text-soft">{f.choose}</p>}
         <h3 className="mt-6 border-t border-line pt-5">{f.after}</h3>

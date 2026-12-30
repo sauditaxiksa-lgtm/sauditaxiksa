@@ -2,7 +2,7 @@ import type { Faq } from "./corridors";
 import type { PhotoId } from "./photos";
 import type { Locale } from "./places";
 
-export { legsOf, planFits } from "./tour-plan";
+export { legsOf } from "./tour-plan";
 
 export type TourText = { name: string; title: string; h1: string; description: string; intro: string; plan: [title: string, text: string][]; know: { h: string; p: string[] }[]; faqs: Faq[] };
 /** A round trip over several days. It starts and ends in the same city; `via` lists the cities between, and `to` is the main one. */

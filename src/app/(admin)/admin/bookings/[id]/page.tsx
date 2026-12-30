@@ -3,12 +3,11 @@ import type { ReactNode } from "react";
 import { AdminBar } from "@/components/AdminBar";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { serviceOpen } from "@/content/launch";
-import { isCrossBorder } from "@/content/places";
 import { assignAction, cancelAction, completeAction, confirmAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/auth";
 import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBooking, getEvents, listPartners, partnerProblem } from "@/lib/bookings";
-import { money, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
+import { crossesBorder, money, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
 import { customerEmailReady } from "@/lib/notify";
 import { site, waLink } from "@/lib/site";
 
@@ -21,7 +20,7 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
   if (!b) notFound();
   const q = await searchParams;
   const [events, partners] = await Promise.all([getEvents(b.id), listPartners()]);
-  const open = !["completed", "cancelled"].includes(b.status), crosses = !!b.to_id && isCrossBorder(b.from_id, b.to_id);
+  const open = !["completed", "cancelled"].includes(b.status), crosses = crossesBorder(b);
   const checked = partners.map((p) => ({ p, problem: partnerProblem(p, b) })), usable = checked.filter((x) => !x.problem);
   const m = statusMessage(b)!, today = todayInRiyadh();
   // Local numbers such as 05XXXXXXXX do not work in wa.me links

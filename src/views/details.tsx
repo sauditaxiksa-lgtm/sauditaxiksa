@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Modes } from "@/components/Modes";
 import { Photo } from "@/components/Photo";
 import { RouteMap } from "@/components/RouteMap";
 import { TopicQuestions } from "@/components/TopicQuestions";
@@ -7,15 +8,19 @@ import { TripList } from "@/components/TripList";
 import { Cta, Faqs, JsonLd, PageHead, PriceTable, Prose, RouteBoard } from "@/components/ui";
 import { content } from "@/content";
 import { guideFor, guideUi } from "@/content/guides";
+import { multi } from "@/content/multi";
 import { pages } from "@/content/pages";
 import { airportPhoto, corridorPhoto, placePhoto, routePhoto } from "@/content/photos";
 import { findRoute, getPlace, placeName, type Locale } from "@/content/places";
 import type { RoutePage } from "@/content/routes";
+import { planner } from "@/content/planner";
 import { questionText } from "@/content/questions";
 import { ui } from "@/content/ui";
 import { vehiclePath } from "@/content/vehicle-pages";
 import { getVehicle } from "@/content/vehicles";
+import { knownRoutes } from "@/lib/known";
 import { href } from "@/lib/links";
+import { planTrip } from "@/lib/plan";
 import { meta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -41,6 +46,9 @@ export function RouteView({ locale, slug }: P) {
   if (!r) notFound();
   const v = getVehicle(r.vehicle.id)!, corridor = r.corridor && c.corridor(r.corridor), book = href(locale, `/book?from=${r.from}&to=${r.to}`);
   const cities = [r.from, r.to].map((id) => c.locations.find((l) => l.placeId === getPlace(id)!.node)!);
+  const known = knownRoutes(locale), two = planTrip(r.from, r.to, 2, 2, known)!, four = planTrip(r.from, r.to, 4, 4, known)!;
+  // People search for "Bahrain", not "Manama", so cities go by the name of their own page.
+  const called = (id: string, i: number) => (getPlace(id)!.airport ? placeName(id, locale) : cities[i].name);
   const vehicle = locale === "ar" ? v.ar : v.id === "suv" ? "large SUV" : v.en.toLowerCase();
   return (
     <>
@@ -51,6 +59,12 @@ export function RouteView({ locale, slug }: P) {
         <div className="grid gap-14">
           <Photo id={routePhoto(r.slug, r.to)} locale={locale} sizes="(min-width: 62rem) 50rem, 100vw" className="aspect-[16/8] rounded-xl" />
           <Prose sections={r.sections} />
+          <section>
+            <h2 className="h-section">{multi[locale].howH(called(r.from, 0), called(r.to, 1))}</h2>
+            <dl className="my-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">{([[multi[locale].few, two], [multi[locale].group, four]] as const).map(([k, x]) => <div key={k} className="border-s-2 border-brand ps-4"><dt className="text-soft">{k}</dt><dd className="mt-1">{planner[locale].best[x.best]}</dd></div>)}</dl>
+            <Modes plan={two} locale={locale} two />
+            <p className="mt-6"><Link className="btn btn-line" href={href(locale, `/trip-planner?from=${r.from}&to=${r.to}#leave`)}>{multi[locale].leaveLink}</Link></p>
+          </section>
           <Faqs title={t.routeFaq} items={r.faqs} />
           <TopicQuestions about={`route:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         </div>

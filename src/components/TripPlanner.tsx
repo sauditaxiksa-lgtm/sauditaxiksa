@@ -1,27 +1,24 @@
 "use client";
 import Link from "next/link";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { multi } from "@/content/multi";
 import { planner } from "@/content/planner";
 import { countries, getPlace, placeName, tooClose, type Locale } from "@/content/places";
 import { getVehicle } from "@/content/vehicles";
+import { count, setAddress, useAddress } from "@/lib/address-state";
 import { href } from "@/lib/links";
 import { planTrip, type Known, type Plan } from "@/lib/plan";
+import { LeaveTime } from "./LeaveTime";
+import { Modes } from "./Modes";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
 import { RouteMap } from "./RouteMap";
 
-const EVENT = "tripplan";
-const listen = (f: () => void) => {
-  addEventListener("popstate", f); addEventListener(EVENT, f);
-  return () => { removeEventListener("popstate", f); removeEventListener(EVENT, f); };
-};
-const count = (v: string | null, min: number, max: number) => { const n = Math.round(Number(v)); return v && n >= min && n <= max ? n : 2; };
 const samples = [["riyadh", "dubai"], ["jed", "madinah"], ["dammam", "manama"], ["amman", "makkah"], ["riyadh", "abha"]];
 
-/** The plan lives in the address, so a plan can be shared and the back button keeps working. */
 export function TripPlanner({ locale, known }: { locale: Locale; known: Known }) {
   const t = planner[locale];
-  const q = new URLSearchParams(useSyncExternalStore(listen, () => location.search, () => ""));
+  const q = useAddress();
   const from = getPlace(q.get("from"))?.id ?? "", rawTo = getPlace(q.get("to"))?.id ?? "", to = tooClose(from, rawTo) ? "" : rawTo;
   const people = count(q.get("people"), 1, 60), bags = count(q.get("bags"), 0, 99);
   const plan = from && to ? planTrip(from, to, people, bags, known) : null;
@@ -29,8 +26,7 @@ export function TripPlanner({ locale, known }: { locale: Locale; known: Known })
   const set = (next: Partial<Record<"from" | "to" | "people" | "bags", string>>) => {
     const v = { from, to, people: String(people), bags: String(bags), ...next };
     if (tooClose(v.from, v.to)) v.to = "";
-    history.replaceState(history.state, "", `${location.pathname}?${new URLSearchParams(v)}`);
-    dispatchEvent(new Event(EVENT));
+    setAddress(v);
   };
   const options = (max: number, min: number) => Array.from({ length: max - min + 1 }, (_, i) => <option key={i} value={i + min}>{i + min}</option>);
 
@@ -50,7 +46,9 @@ export function TripPlanner({ locale, known }: { locale: Locale; known: Known })
             <div><label className="label" htmlFor="p-bags">{t.bags}</label><select id="p-bags" className="field" value={bags} onChange={(e) => set({ bags: e.target.value })}>{options(60, 0)}</select></div>
           </div>
 
-          <div className="mt-10 grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
+          <p className="mt-5 text-white/85">{multi[locale].linkText} <Link href={href(locale, "/multi-city-trip")} className="font-medium text-white underline underline-offset-4">{multi[locale].link}</Link></p>
+
+          <div className="mt-8 grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
             <div aria-live="polite">
               {plan ? <Summary plan={plan} locale={locale} /> : <p className="text-xl">{t.empty}</p>}
               {!plan && (
@@ -98,12 +96,6 @@ function Details({ plan, locale, people, bags }: { plan: Plan; locale: Locale; p
   if (!plan.nights && plan.hours[1] > 9) know.push(t.longDay);
   know.push(t.breaks(plan.breaks));
   const city = (n: string) => placeName(n, locale);
-  const modes: [string, string, boolean][] = [
-    [t.car, t.carText, plan.best === "car" || plan.best === "group"],
-    [t.plane, plan.flight ? t.planeText(plan.flight.hours, city(plan.flight.from), city(plan.flight.to)) : t.planeNo, plan.best === "plane"],
-    [t.train, plan.train ? t.trainText[plan.train.id] + (plan.train.khobar ? t.trainKhobar : "") + t.trainMore : t.trainNo, plan.best === "train"],
-    [t.bus, plan.borders.length ? t.busCross : t.busText, false],
-  ];
 
   return (
     <div className="wrap grid gap-16 py-14 lg:py-16">
@@ -152,19 +144,13 @@ function Details({ plan, locale, people, bags }: { plan: Plan; locale: Locale; p
         </aside>
       </div>
 
+      <LeaveTime key={plan.to} plan={plan} locale={locale} book={book} />
+
       <section>
         <h2 className="h-section">{t.modesH}</h2>
         <p className="mt-3 text-lg text-soft">{t.modesP}</p>
         <p className="mt-5 max-w-[60ch] text-xl text-brand">{t.best[plan.best]}</p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {modes.map(([name, text, best]) => (
-            <li key={name} className={`rounded-xl border p-5 ${best ? "border-2 border-brand" : "border-line"}`}>
-              <h3 className="text-xl text-brand">{name}</h3>
-              {best && <p className="mt-2 inline-block rounded bg-brand px-2 py-0.5 text-sm text-white">{t.suits}</p>}
-              <p className="mt-3 text-soft">{text}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8"><Modes plan={plan} locale={locale} mark /></div>
         <p className="mt-6 text-sm text-soft">{t.note}</p>
       </section>
     </div>
