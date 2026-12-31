@@ -28,6 +28,8 @@ import suvInterior from "@/images/suv-interior.jpg";
 import dubaiNight from "@/images/dubai-night.jpg";
 import jeddahHall from "@/images/jeddah-hall.jpg";
 import abha from "@/images/abha.jpg";
+import edge from "@/images/edge.jpg";
+import edgeWalk from "@/images/edge-walk.jpg";
 import hail from "@/images/hail.jpg";
 import yanbu from "@/images/yanbu.jpg";
 import najran from "@/images/najran.jpg";
@@ -62,6 +64,10 @@ import boulevard from "@/images/boulevard.jpg";
 /** Every photo needs its author and licence here: most licences require the credit, which /photo-credits shows. */
 export type Photo = { src: StaticImageData; en: string; ar: string; title: string; by: string; licence: string; licenceUrl: string; page: string };
 export const photos = {
+  "edge": { src: edge, en: "People on a rock tower at the Edge of the World at sunset", ar: "زوار على صخرة في حافة العالم عند الغروب",
+    title: "Edge of the World", by: "S0lL0 TRAVELER", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Edge_of_the_World.jpg" },
+  "edge-walk": { src: edgeWalk, en: "Visitors walking to the cliffs at the Edge of the World", ar: "زوار يمشون نحو منحدرات حافة العالم",
+    title: "Hikers try to reach the edge", by: "S0lL0 TRAVELER", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Hikers_try_to_reach_the_edge.jpg" },
   "abha-airport": { src: abhaAirport, en: "The front of the terminal at Abha Airport", ar: "واجهة صالة مطار أبها",
     title: "Abha International Airport", by: "Clemens Schmillen", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Abha_International_Airport.jpg" },
   "jouf-airport": { src: joufAirport, en: "The terminal and control tower of Al Jouf Airport", ar: "صالة مطار الجوف وبرج المراقبة",

@@ -9,7 +9,7 @@ import { PhotoCard } from "@/components/PhotoCard";
 import { TopicQuestions } from "@/components/TopicQuestions";
 import { Cta, Faqs, JsonLd, PageHead, Prose } from "@/components/ui";
 import { explore } from "@/content/explore";
-import { guides, guideUi } from "@/content/guides";
+import { guideLink, guides } from "@/content/guides";
 import { pages } from "@/content/pages";
 import { getPlace, isCrossBorder, placeName, type Locale } from "@/content/places";
 import { planner } from "@/content/planner";
@@ -92,7 +92,7 @@ export function TourView({ locale, slug }: { locale: Locale; slug: string }) {
         <div id="good" className="scroll-mt-36"><Prose sections={x.know} /></div>
         <div id="questions" className="scroll-mt-36"><Faqs title={t.faq} items={x.faqs} /></div>
         <TopicQuestions about={`tour:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
-        {near.length > 0 && <section><h2 className="text-2xl">{t.guides}</h2><ul className="mt-5 flex flex-wrap gap-3">{near.map((o) => <li key={o.slug}><Link className="btn btn-line" href={href(locale, `/guides/${o.slug}`)}>{guideUi[locale].link(o[locale].name)}</Link></li>)}</ul></section>}
+        {near.length > 0 && <section><h2 className="text-2xl">{t.guides}</h2><ul className="mt-5 flex flex-wrap gap-3">{near.map((o) => <li key={o.slug}><Link className="btn btn-line" href={href(locale, `/guides/${o.slug}`)}>{guideLink(o, locale)}</Link></li>)}</ul></section>}
         <Related kind="tour" slug={slug} locale={locale} title={discover[locale].cities} />
         <section><h2 className="h-section mb-6">{t.more}</h2><TourCards locale={locale} list={[...tours, ...tours].slice(tours.indexOf(g) + 1).slice(0, 3)} /></section>
       </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { content } from "@/content";
-import { guideFor, guideUi } from "@/content/guides";
+import { guideFor, guideLink } from "@/content/guides";
 import { getPlace, placeName } from "@/content/places";
 import { sights, sightTime } from "@/content/sights";
 import { sightsFor } from "@/content/stops";
@@ -21,7 +21,7 @@ export function TripRoad({ b }: { b: Booking }) {
   const t = tripExtras[b.locale], cities = tripCities(b) ?? [b.from_id, b.to_id], have = JSON.parse(b.stops || "[]") as string[];
   const list = [...new Set(cities.slice(1).flatMap((c, i) => sightsFor(cities[i], c)))].filter((x) => !have.includes(x)).slice(0, 4);
   const nodes = [...new Set(cities.slice(1).map((c) => getPlace(c)!.node))], from = getPlace(b.from_id)!.node;
-  const pages = nodes.filter((n) => n !== from).flatMap((n) => { const g = guideFor(n), l = content[b.locale].locations.find((x) => x.placeId === n); return g ? [[`/guides/${g.slug}`, guideUi[b.locale].link(g[b.locale].name)]] : l ? [[`/locations/${l.slug}`, placeName(n, b.locale)]] : []; }).slice(0, 4);
+  const pages = nodes.filter((n) => n !== from).flatMap((n) => { const g = guideFor(n), l = content[b.locale].locations.find((x) => x.placeId === n); return g ? [[`/guides/${g.slug}`, guideLink(g, b.locale)]] : l ? [[`/locations/${l.slug}`, placeName(n, b.locale)]] : []; }).slice(0, 4);
   return (
     <>
       {list.length > 0 && <div className="mt-8"><h2 className="text-2xl">{t.alongH}</h2><p className="mt-1 text-soft">{t.alongText}</p>

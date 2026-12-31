@@ -18,7 +18,7 @@ import { content } from "@/content";
 import { explore, placePhotos } from "@/content/explore";
 import { sightsFor } from "@/content/stops";
 import { googleMap } from "@/content/google-map";
-import { guideFor, guideUi } from "@/content/guides";
+import { guideFor, guideLink } from "@/content/guides";
 import { multi } from "@/content/multi";
 import { pages } from "@/content/pages";
 import { airportPhoto, corridorPhoto, placePhoto, routePhoto } from "@/content/photos";
@@ -95,7 +95,7 @@ export function RouteView({ locale, slug }: P) {
             </div>
           </div>
           <p className="px-1 text-soft">{t.moreFrom}{cities.map((l, i) => <span key={l.slug}>{i > 0 && t.and}<Link className="link" href={href(locale, `/locations/${l.slug}`)}>{l.name}</Link></span>)}</p>
-          {cities.map((l) => guideFor(l.placeId)).map((g) => g && <p key={g.slug} className="px-1"><Link className="link" href={href(locale, `/guides/${g.slug}`)}>{guideUi[locale].link(g[locale].name)}</Link></p>)}
+          {cities.map((l) => guideFor(l.placeId)).map((g) => g && <p key={g.slug} className="px-1"><Link className="link" href={href(locale, `/guides/${g.slug}`)}>{guideLink(g, locale)}</Link></p>)}
           {corridor && <p className="px-1 text-soft">{t.corridorNote}<Link className="link" href={href(locale, `/cross-border/${corridor.slug}`)}>{corridor.name}</Link></p>}
         </aside>
       </div>
@@ -125,7 +125,7 @@ export function LocationView({ locale, slug }: P) {
         <GoogleMap from={l.placeId} names={[l.name]} locale={locale} />
         {pics && <Gallery ids={pics} title={x.photosH(l.name)} locale={locale} />}
         <div id="good" className="scroll-mt-36"><Prose sections={l.sections} /></div>
-        {guide && <p className="text-lg"><Link className="link" href={href(locale, `/guides/${guide.slug}`)}>{guideUi[locale].link(guide[locale].name)}</Link></p>}
+        {guide && <p className="text-lg"><Link className="link" href={href(locale, `/guides/${guide.slug}`)}>{guideLink(guide, locale)}</Link></p>}
         {airport && <p className="max-w-[68ch] text-lg">{t.landing(airport.name)}<Link className="link" href={href(locale, `/airport-transfers/${airport.slug}`)}>{t.landingLink(airport.city)}</Link>.</p>}
         <div id="questions" className="scroll-mt-36"><Faqs title={t.locFaq(l.name)} items={[...l.faqs, t.share]} /></div>
         <TopicQuestions about={`location:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />

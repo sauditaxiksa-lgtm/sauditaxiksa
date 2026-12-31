@@ -9,7 +9,7 @@ import { TripList } from "@/components/TripList";
 import { Cta, Faqs, JsonLd, PageHead, Prose } from "@/components/ui";
 import { content } from "@/content";
 import { explore, placePhotos } from "@/content/explore";
-import { getGuide, guides, guideUi } from "@/content/guides";
+import { getGuide, guideLink, guides, guideUi } from "@/content/guides";
 import { pages } from "@/content/pages";
 import type { Locale } from "@/content/places";
 import { questionText } from "@/content/questions";
@@ -45,7 +45,7 @@ export function GuidesView({ locale }: { locale: Locale }) {
 export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
   const g = getGuide(slug);
   if (!g) notFound();
-  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!, trips = tours.filter((o) => o.via.includes(g.placeId)).slice(0, 3), e = explore[locale], pics = placePhotos[g.placeId];
+  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!, trips = tours.filter((o) => o.via.includes(g.placeId)).slice(0, 3), e = explore[locale], pics = g.outside ? undefined : placePhotos[g.placeId];
   return (
     <>
       <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].guides.crumb, "/guides/"], [x.name, `/guides/${slug}/`]]} title={x.h1} intro={x.intro} />
@@ -75,8 +75,8 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
         </section>
         <Prose sections={x.know} />
         <section id="how" className="scroll-mt-36">
-          <h2 className="h-section">{t.get(x.name)}</h2>
-          <p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.getText}</p>
+          <h2 className="h-section">{x.getH ?? t.get(x.name)}</h2>
+          <p className="mb-6 mt-2 max-w-[62ch] text-soft">{x.getText ?? t.getText}</p>
           <TripList locale={locale} from={g.placeId} to={g.from} arriving />
           <p className="mt-5"><Link className="link" href={href(locale, `/locations/${city.slug}`)}>{city.title}</Link></p>
         </section>
@@ -85,10 +85,10 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
         {trips.length > 0 && <section><h2 className="h-section mb-6">{tourUi[locale].link}</h2><TourCards locale={locale} list={trips} /></section>}
         <section>
           <h2 className="text-2xl">{t.more}</h2>
-          <ul className="mt-5 flex flex-wrap gap-3">{guides.filter((o) => o !== g).map((o) => <li key={o.slug}><Link className="btn btn-line" href={href(locale, `/guides/${o.slug}`)}>{o[locale].name}</Link></li>)}</ul>
+          <ul className="mt-5 flex flex-wrap gap-3">{guides.filter((o) => o !== g).map((o) => <li key={o.slug}><Link className="btn btn-line" href={href(locale, `/guides/${o.slug}`)}>{o.outside ? guideLink(o, locale) : o[locale].name}</Link></li>)}</ul>
         </section>
       </div>
-      <Cta title={t.cta(x.name)} text={t.ctaText} href={book} label={pages[locale].book.crumb} />
+      <Cta title={x.ctaH ?? t.cta(x.name)} text={t.ctaText} href={book} label={pages[locale].book.crumb} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "TouristDestination", name: x.name, description: x.description, url: site.url + href(locale, `/guides/${slug}`), includesAttraction: x.sights.map(([name, description]) => ({ "@type": "TouristAttraction", name, description })) }} />
     </>
   );

@@ -7,8 +7,9 @@ type Sight = [name: string, text: string, time: string];
 export type GuideText = {
   name: string; title: string; h1: string; description: string; intro: string; days: string; season: string; around: string;
   sights: Sight[]; plan: [when: string, what: string][]; know: { h: string; p: string[] }[]; faqs: Faq[];
+  /** Only for a sight outside the city, where the usual lines about a city do not fit. */ link?: string; getH?: string; getText?: string; ctaH?: string;
 };
-export type Guide = { slug: string; placeId: string; photo: PhotoId; second?: PhotoId; /** Cities people come from. */ from: string[]; en: GuideText; ar: GuideText };
+export type Guide = { slug: string; placeId: string; /** A sight near the city, not the city itself. */ outside?: boolean; photo: PhotoId; second?: PhotoId; /** Cities people come from. */ from: string[]; en: GuideText; ar: GuideText };
 
 /** Opening hours and prices are left out on purpose: they change, and a wrong one spoils somebody's day. */
 export const guides: Guide[] = [
@@ -284,9 +285,60 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "edge-of-the-world", placeId: "riyadh", outside: true, photo: "edge", second: "edge-walk", from: ["dammam", "alahsa", "qassim", "hail", "manama", "jeddah"],
+    en: {
+      name: "Edge of the World", title: "Edge of the World, Riyadh: how to get there and tips", h1: "Edge of the World near Riyadh: a visitor's guide", description: "Where the Edge of the World is, how to get there from Riyadh, why you need a 4x4, the best months and time of day, and what to bring to the cliffs.",
+      intro: "Cliffs about 300 metres high, some 100 km north-west of Riyadh, with a flat desert plain below as far as you can see. In Arabic the mountain is Jebel Fihrayn.", days: "Half a day from Riyadh", season: "November to February", around: "4x4 only on the last part",
+      link: "Guide to the Edge of the World", getH: "Getting to Riyadh by private car", getText: "We drive you from your city to your hotel in Riyadh, and onwards when you leave. We do not drive to the Edge of the World itself: the last part needs a 4x4 and a driver who knows the track, so book it with a local tour operator.", ctaH: "Coming to Riyadh by road?",
+      sights: [
+        ["The main viewpoint", "Narrow towers of rock stand out from the cliff, and the plain below was once a sea bed. It is part of the Tuwaiq escarpment, which runs for about 800 km through central Arabia.", "1 to 2 hours"],
+        ["The walk to the edge", "From the place where cars stop it is a short walk over loose, uneven rock. The paths are not fenced, so keep well back from the drop and hold children by the hand.", "15 minutes each way"],
+        ["Fossils in the rock", "Look down as well as out. Shells and corals from the ancient sea can be seen in the stone. Please leave them where they are.", "On the way"],
+        ["Diriyah on the same side of the city", "The mud-brick district of At-Turaif is a UNESCO World Heritage Site on the north-west edge of Riyadh. It fits a morning before an afternoon at the cliffs.", "2 to 3 hours"],
+      ],
+      plan: [["Early afternoon", "Leave Riyadh with a full tank, water and an offline map. The paved road goes north-west past Al Uyaynah."], ["Mid-afternoon", "The unpaved track. It is slow, and many people need 45 to 60 minutes for it."], ["Before sunset", "Walk to the viewpoint while the light is good, and choose your place away from the edge."], ["After sunset", "Go back to the car before it is fully dark. The track is much harder to follow at night, so stay with your guide or group."]],
+      know: [
+        { h: "Do you need a ticket or a permit?", p: ["Visit Saudi lists it as a place without tickets. Visitors have still reported gates and signs on some of the tracks, and these change without notice. Ask a tour operator who goes there every week, or read reviews from the last few weeks, before you set off."] },
+        { h: "Why a normal car is not enough", p: ["The last stretch is rock and sand. Sedans get stuck or damaged there, and nobody is waiting nearby to help. Phone signal often drops on the track too. Go on a tour, or with friends in more than one 4x4."] },
+        { h: "What to bring", p: ["Two to three litres of water each, food, closed shoes with grip, a torch and a warm layer for winter evenings. There are no shops or toilets at the cliffs, so take all your rubbish home. Do not go after rain, when the valleys can flood."] },
+      ],
+      faqs: [
+        { q: "How far is the Edge of the World from Riyadh?", a: "About 100 km north-west. Most people need 1.5 to 2 hours each way, because the last part is a slow track." },
+        { q: "Does SaudiTaxiKSA drive to the Edge of the World?", a: "No. Our cars run between cities on paved roads. We can bring you to Riyadh from another city, and take you on afterwards. For the cliffs, book a local 4x4 tour." },
+        { q: "Is sunrise or sunset better?", a: "Sunset is the popular choice, because the sun goes down over the plain in front of you. Sunrise is quieter, but it means driving the track in the dark." },
+        { q: "Is it suitable for children and older people?", a: "The track is bumpy, the ground is uneven and the cliffs are not fenced. It can work with care for older children. For anyone who is unsteady on their feet, Diriyah is a better outing." },
+      ],
+    },
+    ar: {
+      name: "حافة العالم", title: "حافة العالم في الرياض: كيف تصل إليها وأهم النصائح", h1: "حافة العالم قرب الرياض: دليل الزائر", description: "أين تقع حافة العالم وكيف تصل إليها من الرياض، ولماذا تحتاج إلى سيارة دفع رباعي، وأفضل الشهور وأوقات اليوم، وما تأخذه معك إلى المطل.",
+      intro: "منحدرات ارتفاعها نحو 300 متر على بعد نحو 100 كم شمال غرب الرياض، وتحتها سهل صحراوي يمتد إلى آخر البصر. واسم الجبل فهرين.", days: "نصف يوم من الرياض", season: "من نوفمبر إلى فبراير", around: "دفع رباعي فقط في الجزء الأخير",
+      link: "دليل زيارة حافة العالم", getH: "الوصول إلى الرياض بسيارة خاصة", getText: "نوصلك من مدينتك إلى فندقك في الرياض، ثم إلى وجهتك التالية عند المغادرة. ولا نذهب إلى حافة العالم نفسها، فالجزء الأخير يحتاج إلى سيارة دفع رباعي وسائق يعرف الطريق، لذلك احجزها مع منظم رحلات محلي.", ctaH: "قادم إلى الرياض برًا؟",
+      sights: [
+        ["المطل الرئيسي", "أعمدة صخرية ضيقة تبرز من الجرف، والسهل تحتها كان قاع بحر قديم. وهو جزء من جبال طويق الممتدة نحو 800 كم في وسط الجزيرة العربية.", "من ساعة إلى ساعتين"],
+        ["المشي إلى الحافة", "من مكان وقوف السيارات مشي قصير على صخور مفككة وغير مستوية. لا توجد حواجز، فابتعد عن الحافة وأمسك بأيدي الأطفال.", "15 دقيقة في كل اتجاه"],
+        ["الأحافير في الصخر", "انظر إلى الأرض أيضًا، ففي الحجر أصداف ومرجان من البحر القديم. اتركها في مكانها من فضلك.", "في الطريق"],
+        ["الدرعية في الجهة نفسها من المدينة", "حي الطريف الطيني موقع مسجل في قائمة اليونسكو للتراث العالمي على الطرف الشمالي الغربي للرياض. يناسب الصباح قبل قضاء العصر عند المطل.", "من ساعتين إلى 3 ساعات"],
+      ],
+      plan: [["بعد الظهر", "انطلق من الرياض بخزان وقود ممتلئ وماء وخريطة محفوظة دون إنترنت. يتجه الطريق المعبد شمال غرب مرورًا بالعيينة."], ["العصر", "الطريق غير المعبد. وهو بطيء ويحتاج كثيرون إلى 45 حتى 60 دقيقة لقطعه."], ["قبل الغروب", "امشِ إلى المطل والضوء جيد، واختر مكانك بعيدًا عن الحافة."], ["بعد الغروب", "عد إلى السيارة قبل حلول الظلام التام. تتبع الطريق ليلًا أصعب بكثير، فابقَ مع المرشد أو المجموعة."]],
+      know: [
+        { h: "هل تحتاج إلى تذكرة أو تصريح؟", p: ["يذكر موقع روح السعودية أن المكان لا يحتاج إلى تذاكر. ومع ذلك تحدث زوار عن بوابات ولوحات على بعض الطرق، وهي تتغير دون إعلان. اسأل منظم رحلات يذهب كل أسبوع أو اقرأ تقييمات الأسابيع الأخيرة قبل الانطلاق."] },
+        { h: "لماذا لا تكفي السيارة العادية", p: ["الجزء الأخير صخور ورمال، وتعلق فيه سيارات السيدان أو تتضرر ولا يوجد من يساعد بالقرب. وكثيرًا ما تنقطع شبكة الجوال أيضًا. اذهب مع جولة منظمة أو مع أصدقاء في أكثر من سيارة دفع رباعي."] },
+        { h: "ماذا تأخذ معك", p: ["لتران إلى ثلاثة لترات من الماء للشخص، وطعام، وحذاء مغلق متين، ومصباح، وملابس دافئة لأمسيات الشتاء. لا توجد متاجر ولا دورات مياه عند المطل، فخذ نفاياتك معك. ولا تذهب بعد المطر، فقد تجري السيول في الأودية."] },
+      ],
+      faqs: [
+        { q: "كم تبعد حافة العالم عن الرياض؟", a: "نحو 100 كم شمال غرب المدينة. يحتاج معظم الناس إلى ساعة ونصف حتى ساعتين في كل اتجاه لأن الجزء الأخير طريق بطيء." },
+        { q: "هل توصل SaudiTaxiKSA إلى حافة العالم؟", a: "لا. تسير سياراتنا بين المدن على الطرق المعبدة. نوصلك إلى الرياض من مدينة أخرى ثم إلى وجهتك التالية. أما المطل فاحجز له جولة محلية بسيارة دفع رباعي." },
+        { q: "أيهما أفضل: الشروق أم الغروب؟", a: "الغروب هو الخيار الشائع لأن الشمس تغيب فوق السهل أمامك. والشروق أهدأ لكنه يعني قطع الطريق غير المعبد في الظلام." },
+        { q: "هل تناسب الأطفال وكبار السن؟", a: "الطريق وعر والأرض غير مستوية والمنحدرات بلا حواجز. قد تناسب الأطفال الأكبر سنًا مع الحذر. أما من يصعب عليه المشي فالدرعية أنسب له." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);
+
+export const guideLink = (g: Guide, locale: Locale) => g[locale].link ?? guideUi[locale].link(g[locale].name);
 
 export const guideUi: Record<Locale, { days: string; season: string; around: string; sights: string; plan: string; get: (n: string) => string; getText: string; faq: (n: string) => string; more: string; cta: (n: string) => string; ctaText: string; link: (n: string) => string; note: string }> = {
   en: {
