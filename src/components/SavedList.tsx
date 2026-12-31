@@ -6,6 +6,7 @@ import { useAddress } from "@/lib/address-state";
 import { href } from "@/lib/links";
 import { getShelf, parsePaths, setShelf, useIndex, useShelf } from "@/lib/shelf";
 import { PageCard, Recent } from "./PageCards";
+import { Resume } from "./Resume";
 import { SearchBox } from "./SearchBox";
 import { ShareButton } from "./ShareButton";
 
@@ -23,6 +24,7 @@ export function SavedList({ locale }: { locale: Locale }) {
   if (!index) return <div className="min-h-96" />;
   return (
     <div className="wrap grid gap-14 py-12 lg:py-16">
+      <Resume locale={locale} />
       {shared && <div className="flex flex-wrap items-center justify-between gap-5 rounded-xl bg-mist p-6">
         <div><h2 className="text-2xl">{t.sharedH}</h2><p className="mt-1 text-soft">{t.sharedText}</p></div>
         <div className="flex flex-wrap gap-3"><button type="button" className="btn btn-blue" onClick={() => setShelf("saved", [...new Set([...getShelf("saved"), ...list.map((e) => e.p)])])}>{list.every((e) => own.includes(e.p)) ? `✓ ${t.saved}` : t.saveAll}</button><a href={href(locale, "/saved")} className="btn btn-line">{t.mine}</a></div>

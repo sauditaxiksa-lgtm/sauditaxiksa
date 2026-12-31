@@ -7,6 +7,7 @@ import { MAX_STOPS, stopLabel, stopsFor, stopText } from "@/content/stops";
 import { crossesAnywhere, legsOf, planFits, type PlanInfo } from "@/content/tour-plan";
 import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
 import { submitBooking } from "@/lib/actions";
+import { saveDraft } from "@/lib/draft";
 import { refundNote } from "@/lib/refund";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
@@ -44,6 +45,9 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
     el?.scrollIntoView({ block: "center" });
   }, [state]);
 
+  // A trip that arrives filled in from another page counts as started too.
+  useEffect(() => { if (form.current) saveDraft(new FormData(form.current)); }, []);
+
   const msg = (k: string) => (errors[k] ? f.errors[errors[k]] ?? f.errors.generic : "");
   const attrs = (k: string, hint?: boolean) => ({
     id: `b-${k}`, name: k, className: "field", "aria-invalid": !!errors[k],
@@ -63,6 +67,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
   return (
     <form
       ref={form} noValidate
+      onChange={(e) => saveDraft(new FormData(e.currentTarget))}
       onSubmit={(e) => {
         // Submitting by hand keeps what was typed when the server reports a problem.
         e.preventDefault();

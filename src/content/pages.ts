@@ -7,7 +7,7 @@ export type PageText = { title: string; description: string; crumb: string; h1: 
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
   home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
-  business: "/business/", myBooking: "/my-booking/",
+  compare: "/compare-vehicles/", business: "/business/", myBooking: "/my-booking/",
   about: "/about/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
 export type PageKey = keyof typeof paths;
@@ -47,6 +47,13 @@ const pagesEn: Record<PageKey, PageText> = {
     ], },
   vehicles: { title: "Vehicle classes: sedan, SUV, van, minibus and coach", description: "Compare the vehicle classes you can book by seats and luggage. The model and plate number are confirmed before pickup.", crumb: "Vehicles", h1: "Private cars, vans and minibuses with driver", intro: "You choose the size, and we confirm the model and plate number before pickup. The photos show an example of each class.",
     cta: ["Not sure what fits?","Tell us how many people and bags, and we recommend one."], },
+  compare: { title: "Compare cars: Yukon XL, Staria, Hiace, Camry, Coaster", description: "Sedan, large SUV, family van, minibus and small coach side by side. Enter your people and large bags and see which private car fits your trip.", crumb: "Compare cars", h1: "Compare private cars with driver", intro: "Five sizes side by side. Enter how many people and large bags you have, and see at once which ones fit.",
+    faqTitle: "Questions about choosing a car", faqs: [
+      { q: "What counts as a large bag?", a: "A suitcase that you would check in on a flight. Small cabin bags and handbags can usually go by your feet, but many of them together also need room." },
+      { q: "We are exactly at the limit. Should we take a bigger car?", a: "On a drive of more than about four hours, yes. The numbers show what fits, not what feels roomy." },
+      { q: "Can we change the car later?", a: "Write to us from your trip page. Before you accept the price it is simple. After that it depends on which cars are free, and the price can change." },
+    ],
+    cta: ["Still not sure?","Tell us the people and bags, and we recommend a car."], },
   crossBorder: { title: "Cross-border taxi: Saudi Arabia, GCC and Jordan", description: "How private cars cross between Saudi Arabia, Bahrain, the UAE, Qatar, Kuwait and Jordan: permits, borders, car changes and documents, in both directions.", crumb: "Cross-border", h1: "Cross-border taxi between Saudi Arabia, the GCC and Jordan", intro: "Five neighbours, both directions. The driving is simple. Whether a given car may legally carry you across is the part that needs checking, and we do that before we send a price.",
     sections: [
           { h: "The permit decides, not the distance", p: ["A vehicle that carries passengers for money between Gulf states needs an operating card from the country where it is registered. That comes from the unified GCC land-transport law, which member states are bringing into force one by one. Jordan is outside that law and has its own arrangements with each neighbour.", "Before quoting, we check the permit for your exact corridor and travel date."] },
@@ -116,7 +123,7 @@ const pagesEn: Record<PageKey, PageText> = {
     { h: "Reviews", p: ["If you write a review, we publish your text and rating with the name you chose, the route and the month of the trip. You can ask us to remove it at any time."] },
     { h: "Questions", p: ["If you ask a question on the site, we publish it with our answer and the name you gave. Your email address is optional, is never shown, and is used only to send you the answer. You can ask us to remove both at any time."] },
     { h: "WhatsApp", p: ["If you contact us on WhatsApp, that conversation is also subject to WhatsApp's own terms."] },
-    { h: "Cookies", p: ["The public website sets no advertising or tracking cookies. We count visits with Cloudflare Web Analytics, which does not use cookies or follow you to other websites.", "Pages you save with the heart, and the pages you viewed last, are kept in your own browser. They are not sent to us, and you can remove them on the saved page."] },
+    { h: "Cookies", p: ["The public website sets no advertising or tracking cookies. We count visits with Cloudflare Web Analytics, which does not use cookies or follow you to other websites.", "Pages you save with the heart, and the pages you viewed last, are kept in your own browser. They are not sent to us, and you can remove them on the saved page.", "If you do not finish a booking request, its cities, dates and numbers also stay in your own browser, so that you can go on later. Your name, phone number, addresses and notes are not kept there."] },
     { h: "How long we keep it", p: ["As long as needed to complete the trip, handle questions about it and meet accounting and transport record duties. After that it is deleted or made anonymous."] },
     { h: "Your rights", p: [`Under the Saudi Personal Data Protection Law, and similar laws elsewhere, you can ask for a copy of your data, a correction or its deletion. ${site.email ? `Write to ${site.email}` : "Use the contact page"} with your booking reference.`] },
   ], },

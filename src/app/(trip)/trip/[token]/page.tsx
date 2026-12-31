@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ManageTrip } from "@/components/ManageTrip";
+import { DraftSent } from "@/components/Resume";
+import { TripChecklist } from "@/components/TripChecklist";
 import { ReviewBox } from "@/components/ReviewBox";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { tripDict } from "@/content/trip-dict";
@@ -10,6 +12,7 @@ import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBookingByToken } from "@/lib/bookings";
 import { href } from "@/lib/links";
 import { money, routeLabel } from "@/lib/messages";
+import { checklist } from "@/lib/checklist";
 import { refundNote } from "@/lib/refund";
 import { getReviewFor } from "@/lib/reviews";
 import { site, waLink } from "@/lib/site";
@@ -46,6 +49,8 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
         )}
         {showDriver && <section className="mt-8"><Facts items={[[t.driver, b.driver_name], [t.phone, b.driver_phone, true], [t.vehicle, b.vehicle_model], [t.plate, b.plate, true]]} /></section>}
         {b.status === "completed" && <ReviewBox b={b} review={review} invalid={invalid} />}
+        {!["completed", "cancelled"].includes(b.status) && <TripChecklist id={b.ref} items={checklist(b)} locale={b.locale} />}
+        <DraftSent />
         <ManageTrip b={b} result={typeof q.manage === "string" ? q.manage : undefined} />
         {site.whatsapp && <a className="btn btn-line mt-8" href={waLink(`${b.ref}: `)}>{t.wa}</a>}
       </div>

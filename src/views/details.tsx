@@ -27,6 +27,7 @@ import { knownRoutes } from "@/lib/known";
 import { href } from "@/lib/links";
 import { planTrip } from "@/lib/plan";
 import { meta } from "@/lib/seo";
+import { CompareLink } from "./compare";
 import { site } from "@/lib/site";
 
 type P = { locale: Locale; slug: string };
@@ -197,6 +198,7 @@ export function VehicleView({ locale, slug }: P) {
       <section className="wrap pb-16"><h2 className="h-section mb-6">{t.suits}</h2><RouteBoard locale={locale} routes={p.routes.map(c.route) as RoutePage[]} /></section>
       <section className="wrap pb-20">
         <h2 className="h-section mb-6">{t.compare}</h2>
+        <div className="mb-8"><CompareLink locale={locale} /></div>
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {c.vehiclePages.filter((x) => x.id !== p.id).map((x) => { const y = getVehicle(x.id)!; return (
             <li key={x.slug}><Link href={href(locale, `/vehicles/${x.slug}`)} className="group block"><Photo id={x.id} locale={locale} decorative sizes="(min-width: 62rem) 18rem, 50vw" className="aspect-[3/2] rounded-xl" /><span className="mt-3 block text-lg font-medium text-brand group-hover:underline">{y[locale]}</span><span className="text-soft">{t.seatsBags(y.seats, y.bags)}</span></Link></li>

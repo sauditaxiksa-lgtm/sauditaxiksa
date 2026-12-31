@@ -12,6 +12,7 @@ import { planner } from "@/content/planner";
 import { ui } from "@/content/ui";
 import { vehiclePath } from "@/content/vehicle-pages";
 import { vehicles } from "@/content/vehicles";
+import { CompareLink } from "./compare";
 import { href } from "@/lib/links";
 
 type P = { locale: Locale };
@@ -84,6 +85,7 @@ export function VehiclesView({ locale }: P) {
   return (
     <>
       <Head locale={locale} page="vehicles" photo="suv-interior" />
+      <div className="wrap pt-12"><CompareLink locale={locale} /></div>
       <ul className="wrap py-10">
         {vehicles.map((v) => (
           <li key={v.id} className="grid items-center gap-x-12 gap-y-5 border-b border-line py-10 last:border-0 lg:grid-cols-[21rem_1fr_auto]">

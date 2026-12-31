@@ -30,6 +30,7 @@ export function searchIndex(locale: Locale): Entry[] {
     ...c.vehiclePages.map((v) => { const x = getVehicle(v.id)!; return add("more", `/vehicles/${v.slug}/`, x[locale], x.id, `${x.en} ${x.ar} ${x.example} ${x.exampleAr} car سيارة`); }),
     ...c.services.map((s) => add("more", `/services/${s.slug}/`, s.name, s.photo, other.service(s.slug)!.name)),
     ...c.corridors.map((x) => add("more", `/cross-border/${x.slug}/`, x.name, corridorPhoto[x.slug], `${other.corridor(x.slug)!.name} border visa حدود`)),
+    add("more", "/compare-vehicles/", pages[locale].compare.crumb, "suv", "compare vehicles cars which مقارنة سيارات"),
     add("more", "/business/", pages[locale].business.crumb, "riyadh-night", "company corporate event delegation شركة فعالية وفد"), add("more", "/my-booking/", pages[locale].myBooking.crumb, "suv-interior", "reference manage reservation حجز رقم"),
     add("more", "/trip-planner/", pages[locale].planner.crumb, "highway", "planner distance مخطط"), add("more", "/multi-city-trip/", pages[locale].multi.crumb, "causeway-road", "multi city planner متعددة"),
   ];

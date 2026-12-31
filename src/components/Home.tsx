@@ -13,6 +13,7 @@ import { TourCards } from "@/views/tours";
 import { Hero } from "./Hero";
 import { PhotoCard } from "./PhotoCard";
 import { Scope } from "./Scope";
+import { Resume } from "./Resume";
 import { Recent } from "./PageCards";
 import { Photo } from "./Photo";
 import { Cta, Faqs, JsonLd, RouteBoard } from "./ui";
@@ -38,6 +39,7 @@ export function Home({ locale }: { locale: Locale }) {
     <>
       <Hero locale={locale} />
 
+      <Resume locale={locale} className="wrap py-8" />
       <Scope locale={locale} />
 
       <Recent locale={locale} className="wrap pt-16 lg:pt-20" />
