@@ -7,8 +7,8 @@ import { serviceOpen } from "@/content/launch";
 import { isCrossBorder, tooClose } from "@/content/places";
 import { MAX_STOPS, stopsFor } from "@/content/stops";
 import { crossesAnywhere, legsOf, planFits } from "@/content/tour-plan";
-import { bookingSchema, todayInRiyadh } from "./booking-schema";
-import { confirmBooking, createBooking, findBookingToken, getBooking, getBookingByToken } from "./bookings";
+import { bookingSchema, isPhone, todayInRiyadh } from "./booking-schema";
+import { addEvent, cancelByCustomer, confirmBooking, createBooking, findBookingToken, getBooking, getBookingByToken } from "./bookings";
 import { underLimit } from "./db";
 import { createEnquiry } from "./enquiries";
 import { alertOffice, notifyCustomer, notifyOffice } from "./notify";
@@ -16,6 +16,8 @@ import { clientKey } from "./client-key";
 import { href } from "./links";
 import { createQuestion } from "./questions";
 import { createReview } from "./reviews";
+import { money } from "./messages";
+import { canCancel, refundOpen } from "./refund";
 import { findPlan } from "./trip-plan";
 import { topic } from "./topics";
 
@@ -35,13 +37,21 @@ export async function submitBooking(_: FormState, form: FormData): Promise<FormS
   // A trip through several cities can cross a border even when it starts and ends in one country.
   const asked = findPlan(String(form.get("plan") ?? ""), "en"), plan = asked && planFits(asked, parsed.data.from, parsed.data.to, parsed.data.tripType) ? asked : undefined;
   if (plan && !parsed.data.documents && crossesAnywhere(legsOf(plan, parsed.data.from))) return { errors: { documents: "documents" } };
+  // Booking for somebody else: their name and number are needed too.
+  const other = form.get("other") === "yes", traveller = { name: String(form.get("travellerName") ?? "").trim().slice(0, 100), phone: String(form.get("travellerPhone") ?? "").trim().slice(0, 25) };
+  if (other) {
+    const errors: Record<string, string> = {};
+    if (traveller.name.length < 2) errors.travellerName = "travellerName";
+    if (!isPhone(traveller.phone)) errors.travellerPhone = "phone";
+    if (Object.keys(errors).length) return { errors };
+  }
   let token: string;
   try {
     // Hidden field that people never see. Bots fill it in and get a neutral answer.
     if (form.get("website")) return { problem: "failed" };
     if (!(await underLimit(`book:${clientKey(await headers())}`, 8, 60))) return { problem: "limited" };
     const d = parsed.data, can = stopsFor(d.from, d.to);
-    const b = await createBooking(d, { plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
+    const b = await createBooking(d, { traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
     token = b.token;
     await Promise.all([notifyCustomer(b), notifyOffice(b, "New request")]);
   } catch (e) {
@@ -112,7 +122,7 @@ export async function sendEnquiry(_: unknown, form: FormData): Promise<"sent" | 
   const company = line("company"), name = line("name"), email = text("email"), phone = line("phone"), message = text("message").replace(/\r\n/g, "\n");
   const people = Number(text("people")) || null, start = text("start");
   const good = kind && company.length >= 2 && company.length <= 120 && name.length >= 2 && name.length <= 100 && email.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    && phone.length <= 25 && /^\+?[\d\s()-]+$/.test(phone) && /^\d{8,15}$/.test(phone.replace(/\D/g, "").replace(/^00/, "")) && message.length >= 10 && message.length <= 2000
+    && phone.length <= 25 && isPhone(phone) && message.length >= 10 && message.length <= 2000
     && (people === null || (Number.isInteger(people) && people > 0 && people < 1000)) && (!start || /^\d{4}-\d{2}-\d{2}$/.test(start)) && text("consent") === "yes";
   if (!good) return "invalid";
   if (form.get("website")) return "sent";
@@ -125,4 +135,30 @@ export async function sendEnquiry(_: unknown, form: FormData): Promise<"sent" | 
   }
   await alertOffice(`New company request: ${company}`, [companyText.en.kinds[kind], `${name}, ${email}, ${phone}`, people && `${people} people`, start && `From ${start}`, message].filter(Boolean).join("\n"), "/admin/business/");
   return "sent";
+}
+
+export async function askChange(form: FormData) {
+  const b = await getBookingByToken(String(form.get("token") ?? ""));
+  if (!b) redirect("/");
+  const back = (x: string): never => redirect(`/trip/${b.token}/?manage=${x}#manage`), text = String(form.get("text") ?? "").trim().replace(/\r\n/g, "\n");
+  if (text.length < 5 || text.length > 1000 || ["completed", "cancelled"].includes(b.status)) return back("invalid");
+  if (!(await underLimit(`change:${b.id}`, 5, 60))) return back("limited");
+  await addEvent(b.id, "customer", `Asks for a change: ${text}`);
+  await notifyOffice(b, `Change request: ${text}`);
+  back("changed");
+}
+
+export async function cancelTrip(form: FormData) {
+  const b = await getBookingByToken(String(form.get("token") ?? ""));
+  if (!b) redirect("/");
+  const back = (x: string): never => redirect(`/trip/${b.token}/?manage=${x}#manage`);
+  if (form.get("sure") !== "yes") return back("invalid");
+  if (!canCancel(b)) return back("late");
+  const booked = b.status === "confirmed" || b.status === "assigned", refund = refundOpen(b), reason = String(form.get("reason") ?? "").trim().slice(0, 300);
+  const due = !booked ? "Nothing was booked yet." : b.amount_paid === 0 ? "Nothing was paid." : refund ? `In time for a FULL REFUND of ${money(b.amount_paid, b.quote_currency)}.` : "Less than 7 days before the trip: no refund.";
+  // If the office changed the booking a moment ago, nothing happens and the page shows the new status.
+  if (!(await cancelByCustomer(b.id, b.status, `Cancelled online by the customer. ${due}${reason ? ` Reason: ${reason}` : ""}`))) redirect(`/trip/${b.token}/`);
+  const fresh = (await getBooking(b.id))!;
+  await Promise.all([notifyCustomer(fresh), notifyOffice(fresh, `CANCELLED by the customer. ${due}`)]);
+  back(!booked || b.amount_paid === 0 ? "cancelled" : refund ? "refund" : "norefund");
 }

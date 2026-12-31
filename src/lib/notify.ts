@@ -94,7 +94,7 @@ export async function notifyOffice(b: Booking, what: string) {
   const to = process.env.OPERATIONS_EMAIL!;
   const url = `${site.url}/admin/bookings/${b.id}/`;
   const text = [routeLabel(b), `Pickup: ${b.date} ${b.time}`, b.return_date && `Return: ${b.return_date} ${b.return_time}`, `${b.passengers} passengers, ${b.bags} bags`,
-    ...extraLines(b), `Name: ${b.name}`, `Phone: ${b.phone}`, b.email && `Email: ${b.email}`, b.notes && `Notes: ${b.notes}`].filter(Boolean).join("\n");
+    ...extraLines(b), b.traveller_name && `Traveller: ${b.traveller_name}, ${b.traveller_phone}`, `Name: ${b.name}`, `Phone: ${b.phone}`, b.email && `Email: ${b.email}`, b.notes && `Notes: ${b.notes}`].filter(Boolean).join("\n");
   try {
     await sendToOffice({ to, subject: `${what}: ${b.ref} ${routeLabel(b)}`, text: `${what}\n${text}\n\n${url}`, html: layout({ ar: false, body: `${what}\n${text}`, ref: b.ref, button: ["Open in the office", url] }) });
   } catch (e) {

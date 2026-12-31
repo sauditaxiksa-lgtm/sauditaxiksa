@@ -8,6 +8,8 @@ const isTime = /^([01]\d|2[0-3]):[0-5]\d$/;
 const text = (max: number) => z.string().trim().max(max).default("");
 const count = (min: number, max: number) => z.coerce.number().int().min(min).max(max);
 
+export const isPhone = (v: string) => /^\+?[\d\s()-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, "").replace(/^00/, ""));
+
 /** Earliest acceptable travel date. Riyadh time, so a UTC server does not lag behind. */
 export { todayInRiyadh };
 
@@ -31,7 +33,7 @@ export const bookingSchema = z
     flight: text(20),
     documents: z.enum(["", "ready", "help"]).default(""),
     name: z.string().trim().min(2, "name").max(100),
-    phone: z.string().trim().max(25).refine((v) => /^\+?[\d\s()-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, "").replace(/^00/, "")), "phone"),
+    phone: z.string().trim().max(25).refine(isPhone, "phone"),
     email: z.union([z.literal(""), z.email("email").max(200)]).default(""),
     notes: text(1500),
     consent: z.literal("yes", "consent"),

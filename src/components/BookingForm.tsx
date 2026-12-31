@@ -7,6 +7,7 @@ import { MAX_STOPS, stopLabel, stopsFor, stopText } from "@/content/stops";
 import { crossesAnywhere, legsOf, planFits, type PlanInfo } from "@/content/tour-plan";
 import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
 import { submitBooking } from "@/lib/actions";
+import { refundNote } from "@/lib/refund";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
 
@@ -24,6 +25,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
   const [to, setTo] = useState(tooClose(initial.from, initial.to) ? "" : getPlace(initial.to)?.id ?? "");
   const [date, setDate] = useState(initial.date ?? "");
   const [vehicle, setVehicle] = useState<VehicleId | "any">(getVehicle(initial.vehicle)?.id ?? "any");
+  const [time, setTime] = useState(initial.time ?? ""), [other, setOther] = useState(false);
   const [returnDate, setReturnDate] = useState("");
   const [picked, setPicked] = useState<string[]>(() => (initial.stops ?? "").split(".").filter(Boolean).slice(0, MAX_STOPS));
   const stops = stopsFor(from, to), chosen = picked.filter((x) => stops.includes(x)), st = stopText[locale];
@@ -96,7 +98,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
               if (plan && d && (!returnDate || (date && returnDate === addDays(date, plan.days - 1)))) setReturnDate(addDays(d, plan.days - 1));
               setDate(d);
             }} />)}
-            {row("time", f.time, <input {...attrs("time")} type="time" defaultValue={initial.time} />)}
+            {row("time", f.time, <input {...attrs("time")} type="time" value={time} onChange={(e) => setTime(e.target.value)} />)}
             {type === "return" && row("returnDate", f.returnDate, <input {...attrs("returnDate")} type="date" min={date || today} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />)}
             {type === "return" && row("returnTime", f.returnTime, <input {...attrs("returnTime")} type="time" />)}
             {fromAirport && row("flight", f.flight, <input {...attrs("flight", true)} dir="ltr" maxLength={20} />, { optional: true, hint: f.flightHint, wide: true })}
@@ -158,6 +160,12 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             {row("name", f.name, <input {...attrs("name")} autoComplete="name" maxLength={100} />)}
             {row("phone", f.phone, <input {...attrs("phone", true)} type="tel" dir="ltr" autoComplete="tel" maxLength={25} />, { hint: f.phoneHint })}
             {row("email", f.email, <input {...attrs("email")} type="email" dir="ltr" autoComplete="email" maxLength={200} />, { optional: true, wide: true })}
+            <div className="sm:col-span-2">
+              <label className="flex cursor-pointer items-center gap-3"><input type="checkbox" name="other" value="yes" checked={other} onChange={(e) => setOther(e.target.checked)} className="size-5 shrink-0 accent-brand" />{f.other}</label>
+              {other && <p className="mt-2 max-w-[60ch] text-sm text-soft">{f.otherHint}</p>}
+            </div>
+            {other && row("travellerName", f.travellerName, <input {...attrs("travellerName")} maxLength={100} />)}
+            {other && row("travellerPhone", f.travellerPhone, <input {...attrs("travellerPhone")} type="tel" dir="ltr" maxLength={25} />)}
             {row("notes", f.notes, <textarea {...attrs("notes", true)} rows={4} maxLength={1500} />, { optional: true, hint: f.notesHint, wide: true })}
           </div>
           <label className="mt-6 flex cursor-pointer items-start gap-3">
@@ -176,6 +184,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             {km && <p className="mt-1 text-soft">{t.hero.about} {km.toLocaleString("en-US")} {t.hero.km}</p>}
           </div>
         ) : <p className="mt-3 text-soft">{f.choose}</p>}
+        {date && /^\d\d:\d\d$/.test(time) && <p className="mt-5 border-t border-line pt-5 font-medium" aria-live="polite">{refundNote({ locale, date, time })}</p>}
         <h3 className="mt-6 border-t border-line pt-5">{f.after}</h3>
         <p className="mt-2 text-soft">{f.afterText}</p>
         {state && <p role="alert" tabIndex={-1} className="mt-5 font-medium text-alert">{state.problem ? f[state.problem] : f.fix}</p>}

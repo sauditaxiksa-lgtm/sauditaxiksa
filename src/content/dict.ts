@@ -21,6 +21,7 @@ const en = {
     documents: "Border documents", documentsHint: "This trip crosses a border. Each traveller needs their own passport or GCC ID, plus a visa or residency where required.",
     docsReady: "Everyone has valid entry permission", docsHelp: "I am not sure and need guidance",
     name: "Full name", phone: "WhatsApp number", phoneHint: "With country code, e.g. +966 5X XXX XXXX", email: "Email", notes: "Anything else we should know",
+    other: "I am booking for someone else", otherHint: "The driver calls the traveller, and messages about the booking come to you. Please tell them we have their number.", travellerName: "Traveller's full name", travellerPhone: "Traveller's phone number",
     notesHint: "Extra stops, wheelchair, miqat stop, pets",
     consent: "I agree that my details are used to price and arrange this trip.",
     submit: "Send request", sending: "Sending…", summary: "Summary", fix: "Please check the marked fields.",
@@ -29,7 +30,7 @@ const en = {
     errors: {
       from: "Choose where the trip starts", to: "Choose where the trip ends", local: "We only drive between cities or countries. Choose a destination in another city.", date: "Choose a date", datePast: "This date has passed",
       time: "Choose a time", returnDate: "The return must be after the outbound trip", vehicle: "Choose a vehicle", capacity: "Too small for this number of passengers",
-      documents: "Tell us about your border documents", name: "Enter your name", phone: "Enter a valid number with country code", email: "This email address looks incomplete", consent: "We need your agreement to continue", generic: "Check this field",
+      documents: "Tell us about your border documents", name: "Enter your name", travellerName: "Enter the traveller's name", phone: "Enter a valid number with country code", email: "This email address looks incomplete", consent: "We need your agreement to continue", generic: "Check this field",
     } as Record<string, string>,
   },
   home: {
@@ -95,6 +96,7 @@ const ar: Dict = {
     flight: "رقم الرحلة الجوية", flightHint: "للاستقبال في المطار، حتى يتابع السائق وقت الهبوط الفعلي.",
     documents: "وثائق عبور الحدود", documentsHint: "هذه الرحلة تعبر الحدود. يحتاج كل مسافر إلى جواز سفر أو هوية خليجية، مع تأشيرة أو إقامة عند اللزوم.",
     docsReady: "جميع المسافرين لديهم تصريح دخول ساري", docsHelp: "لست متأكدًا وأحتاج إلى توضيح",
+    other: "أحجز لشخص آخر", otherHint: "يتصل السائق بالمسافر، وتصلك أنت رسائل الحجز. يرجى إخبار المسافر بأن رقمه لدينا.", travellerName: "الاسم الكامل للمسافر", travellerPhone: "رقم هاتف المسافر",
     name: "الاسم الكامل", phone: "رقم الواتساب", phoneHint: "مع رمز الدولة، مثل ‎+966 5X XXX XXXX", email: "البريد الإلكتروني", notes: "ملاحظات أخرى",
     notesHint: "توقف إضافي، كرسي متحرك، التوقف في الميقات",
     consent: "أوافق على استخدام بياناتي لتسعير الرحلة وترتيبها.",
@@ -104,7 +106,7 @@ const ar: Dict = {
     errors: {
       from: "اختر نقطة الانطلاق", to: "اختر الوجهة", local: "رحلاتنا بين المدن أو الدول فقط. اختر وجهة في مدينة أخرى.", date: "اختر التاريخ", datePast: "هذا التاريخ مضى",
       time: "اختر الوقت", returnDate: "يجب أن تكون العودة بعد الذهاب", vehicle: "اختر السيارة", capacity: "السيارة أصغر من عدد الركاب",
-      documents: "أخبرنا عن وثائق العبور", name: "اكتب اسمك", phone: "اكتب رقمًا صحيحًا مع رمز الدولة", email: "البريد الإلكتروني غير مكتمل", consent: "نحتاج إلى موافقتك للمتابعة", generic: "راجع هذا الحقل",
+      documents: "أخبرنا عن وثائق العبور", name: "اكتب اسمك", travellerName: "اكتب اسم المسافر", phone: "اكتب رقمًا صحيحًا مع رمز الدولة", email: "البريد الإلكتروني غير مكتمل", consent: "نحتاج إلى موافقتك للمتابعة", generic: "راجع هذا الحقل",
     },
   },
   home: {

@@ -98,6 +98,12 @@ const schema = [
     stops TEXT NOT NULL DEFAULT '[]',
     plan TEXT NOT NULL DEFAULT ''
   )`,
+  // Set when one person books for another.
+  `CREATE TABLE IF NOT EXISTS booking_travellers (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    traveller_name TEXT NOT NULL,
+    traveller_phone TEXT NOT NULL
+  )`,
   `CREATE TABLE IF NOT EXISTS questions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     about TEXT NOT NULL DEFAULT '',

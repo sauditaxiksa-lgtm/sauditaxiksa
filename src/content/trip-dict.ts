@@ -16,6 +16,13 @@ const en = {
   price: "Fixed price for the whole vehicle", validUntil: "Valid until", includes: "Included", accept: "Accept this price", acceptNote: "By accepting you agree to the terms, including the cancellation and refund policies.",
   driver: "Driver", phone: "Phone", vehicle: "Vehicle", plate: "Plate", date: "Pickup", plan: "Trip plan", stops: "Stops on the way", returnTrip: "Return", pickup: "Pickup address", dropoff: "Drop-off address", people: "Passengers", bags: "Large bags", childSeats: "Child seats", flight: "Flight",
   quoteDoc: "View or save quote", receiptDoc: "View or save receipt", quote: "Quotation", receipt: "Receipt", customer: "Customer", issued: "Issued", paid: "Paid", balance: "Balance due", print: "Print or save as PDF", back: "Back to your trip",
+  traveller: "Traveller", travellerPhone: "Traveller's phone",
+  manage: {
+    h: "Manage your booking", calendar: "Add the trip to your calendar", change: "Ask for a change", changeLabel: "What should change?", changeHint: "Date, time, address, people or bags. Nothing changes until we confirm it, and the price can change with it.", changeSend: "Send the change", changed: "We have your message. We answer you before anything changes.",
+    cancel: "Cancel this trip", free: "Nothing is booked yet, so cancelling costs nothing.", reason: "Reason", optional: "optional", sure: "Yes, cancel the whole trip.", cancelSend: "Cancel my trip",
+    cancelled: "Your trip is cancelled. There is nothing to pay.", cancelledRefund: "Your trip is cancelled. You get back everything you paid, and we write to you about it.", cancelledNone: "Your trip is cancelled. It was less than 7 days before the trip, so there is no refund.",
+    invalid: "Please fill in the field and tick the box, then try again.", limited: "You sent several messages already. Please wait an hour, or write to us.", late: "The pickup time has passed, so this trip can no longer be cancelled here. Please contact us.",
+  },
   partnerNote: "Private trips only: one vehicle for one group.", wa: "Ask about this trip on WhatsApp",
 };
 const ar: typeof en = {
@@ -31,6 +38,13 @@ const ar: typeof en = {
   price: "السعر الثابت للسيارة كاملة", validUntil: "صالح حتى", includes: "يشمل", accept: "أوافق على السعر", acceptNote: "بالموافقة فإنك تقبل الشروط وسياستي الإلغاء والاسترداد.",
   driver: "السائق", phone: "الهاتف", vehicle: "السيارة", plate: "اللوحة", date: "الانطلاق", plan: "البرنامج", stops: "التوقفات", returnTrip: "العودة", pickup: "عنوان الانطلاق", dropoff: "عنوان الوصول", people: "الركاب", bags: "الحقائب الكبيرة", childSeats: "مقاعد الأطفال", flight: "الرحلة الجوية",
   quoteDoc: "عرض السعر أو حفظه", receiptDoc: "عرض الإيصال أو حفظه", quote: "عرض سعر", receipt: "إيصال", customer: "العميل", issued: "تاريخ الإصدار", paid: "المدفوع", balance: "المتبقي", print: "طباعة أو حفظ PDF", back: "العودة إلى رحلتك",
+  traveller: "المسافر", travellerPhone: "هاتف المسافر",
+  manage: {
+    h: "إدارة حجزك", calendar: "أضف الرحلة إلى تقويمك", change: "اطلب تعديلًا", changeLabel: "ما الذي تريد تعديله؟", changeHint: "التاريخ أو الوقت أو العنوان أو عدد الركاب أو الحقائب. لا يتغير شيء قبل تأكيدنا، وقد يتغير السعر.", changeSend: "إرسال التعديل", changed: "وصلتنا رسالتك. نرد عليك قبل أن يتغير أي شيء.",
+    cancel: "إلغاء الرحلة", free: "لم يتأكد الحجز بعد، فالإلغاء لا يكلف شيئًا.", reason: "السبب", optional: "اختياري", sure: "نعم، ألغِ الرحلة كاملة.", cancelSend: "إلغاء رحلتي",
+    cancelled: "أُلغيت رحلتك، ولا يوجد ما تدفعه.", cancelledRefund: "أُلغيت رحلتك. تسترد كل ما دفعته، وسنراسلك بشأن ذلك.", cancelledNone: "أُلغيت رحلتك. بقي على موعدها أقل من 7 أيام، ولذلك لا يوجد استرداد.",
+    invalid: "يرجى تعبئة الحقل ووضع العلامة ثم المحاولة مرة أخرى.", limited: "أرسلت عدة رسائل. يرجى الانتظار ساعة أو مراسلتنا.", late: "مضى موعد الانطلاق، فلا يمكن إلغاء الرحلة من هنا. يرجى التواصل معنا.",
+  },
   partnerNote: "رحلات خاصة فقط: سيارة واحدة لمجموعة واحدة.", wa: "اسأل عن هذه الرحلة عبر واتساب",
 };
 export const tripDict = { en, ar };

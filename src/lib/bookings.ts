@@ -18,6 +18,8 @@ export type Booking = {
   driver_name: string; driver_phone: string; vehicle_model: string; plate: string; permit_note: string;
   /** JSON list of stop ids, and the tour plan it started from. Null when nothing was chosen. */
   stops: string | null; plan: string | null;
+  /** The person who travels, when somebody else made the booking. */
+  traveller_name: string | null; traveller_phone: string | null;
   amount_paid: number; paid_at: string; created_at: string; updated_at: string;
 };
 export type Partner = {
@@ -37,7 +39,7 @@ const toPartner = (row: unknown): Partner => {
 const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const newRef = () => "STK-" + Array.from({ length: 6 }, () => alphabet[randomInt(alphabet.length)]).join("");
 
-export async function createBooking(v: BookingInput, extras: { stops: string[]; plan: string } = { stops: [], plan: "" }) {
+export async function createBooking(v: BookingInput, extras: { stops: string[]; plan: string; traveller?: { name: string; phone: string } } = { stops: [], plan: "" }) {
   const c = await db();
   const ref = newRef(), token = randomBytes(18).toString("base64url"), at = now();
   const ret = v.tripType === "return";
@@ -51,6 +53,7 @@ export async function createBooking(v: BookingInput, extras: { stops: string[]; 
   });
   const id = Number(r.lastInsertRowid);
   if (extras.stops.length || extras.plan) await c.execute({ sql: "INSERT INTO booking_extras (booking_id, stops, plan) VALUES (?,?,?)", args: [id, JSON.stringify(extras.stops), extras.plan] });
+  if (extras.traveller) await c.execute({ sql: "INSERT INTO booking_travellers (booking_id, traveller_name, traveller_phone) VALUES (?,?,?)", args: [id, extras.traveller.name, extras.traveller.phone] });
   await addEvent(id, "customer", "Request received from the website");
   return (await getBooking(id))!;
 }
@@ -64,7 +67,7 @@ export async function getEvents(bookingId: number) {
   const r = await (await db()).execute({ sql: "SELECT * FROM events WHERE booking_id = ? ORDER BY id DESC", args: [bookingId] });
   return r.rows.map((x) => plain<BookingEvent>(x));
 }
-const withExtras = "SELECT * FROM bookings LEFT JOIN booking_extras ON booking_extras.booking_id = bookings.id";
+const withExtras = "SELECT * FROM bookings LEFT JOIN booking_extras ON booking_extras.booking_id = bookings.id LEFT JOIN booking_travellers ON booking_travellers.booking_id = bookings.id";
 export async function getBooking(id: number) {
   const r = await (await db()).execute({ sql: `${withExtras} WHERE id = ?`, args: [id] });
   return r.rows[0] ? plain<Booking>(r.rows[0]) : null;
@@ -145,6 +148,12 @@ export async function completeBooking(id: number) {
 export async function cancelBooking(id: number, reason: string) {
   const ok = await change(id, ["new", "quoted", "confirmed", "assigned"], { status: "cancelled" });
   if (ok) await addEvent(id, "admin", `Cancelled: ${reason}`);
+  return ok;
+}
+/** Only from the status the refund answer was worked out for. */
+export async function cancelByCustomer(id: number, from: Status, note: string) {
+  const ok = await change(id, [from], { status: "cancelled" });
+  if (ok) await addEvent(id, "customer", note);
   return ok;
 }
 export async function recordPayment(id: number, amount: number, method: string) {
