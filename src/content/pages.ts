@@ -115,7 +115,7 @@ const pagesEn: Record<PageKey, PageText> = {
     { h: "Reviews", p: ["If you write a review, we publish your text and rating with the name you chose, the route and the month of the trip. You can ask us to remove it at any time."] },
     { h: "Questions", p: ["If you ask a question on the site, we publish it with our answer and the name you gave. Your email address is optional, is never shown, and is used only to send you the answer. You can ask us to remove both at any time."] },
     { h: "WhatsApp", p: ["If you contact us on WhatsApp, that conversation is also subject to WhatsApp's own terms."] },
-    { h: "Cookies", p: ["The public website sets no advertising or tracking cookies. We count visits with Cloudflare Web Analytics, which does not use cookies or follow you to other websites."] },
+    { h: "Cookies", p: ["The public website sets no advertising or tracking cookies. We count visits with Cloudflare Web Analytics, which does not use cookies or follow you to other websites.", "Pages you save with the heart, and the pages you viewed last, are kept in your own browser. They are not sent to us, and you can remove them on the saved page."] },
     { h: "How long we keep it", p: ["As long as needed to complete the trip, handle questions about it and meet accounting and transport record duties. After that it is deleted or made anonymous."] },
     { h: "Your rights", p: [`Under the Saudi Personal Data Protection Law, and similar laws elsewhere, you can ask for a copy of your data, a correction or its deletion. ${site.email ? `Write to ${site.email}` : "Use the contact page"} with your booking reference.`] },
   ], },

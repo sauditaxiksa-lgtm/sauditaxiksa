@@ -6,6 +6,7 @@ import { pages } from "@/content/pages";
 import { planner } from "@/content/planner";
 import { questionText } from "@/content/questions";
 import { reviewText } from "@/content/reviews";
+import { explore } from "@/content/explore";
 import { ui } from "@/content/ui";
 import { getVehicle } from "@/content/vehicles";
 import { dicts } from "@/content/dict";
@@ -50,7 +51,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
             {content[locale].airports.map((x) => <li key={x.slug}><Link className={a} href={href(locale, `/airport-transfers/${x.slug}`)}>{ui[locale].airport(x.city)}</Link></li>)}
           </FooterCol>
           <FooterCol h={f.company} col={col}>
-            {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
+            {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [explore[locale].saved, "/saved"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
               <li key={h}><Link className={a} href={href(locale, h)}>{l}</Link></li>
             ))}
           </FooterCol>

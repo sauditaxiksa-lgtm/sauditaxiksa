@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SectionTabs } from "@/components/SectionTabs";
+import { Gallery } from "@/components/Gallery";
 import { Photo } from "@/components/Photo";
 import { PhotoCard } from "@/components/PhotoCard";
 import { TopicQuestions } from "@/components/TopicQuestions";
 import { TripList } from "@/components/TripList";
 import { Cta, Faqs, JsonLd, PageHead, Prose } from "@/components/ui";
 import { content } from "@/content";
+import { explore, placePhotos } from "@/content/explore";
 import { getGuide, guides, guideUi } from "@/content/guides";
 import { pages } from "@/content/pages";
 import type { Locale } from "@/content/places";
@@ -42,15 +45,16 @@ export function GuidesView({ locale }: { locale: Locale }) {
 export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
   const g = getGuide(slug);
   if (!g) notFound();
-  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!, trips = tours.filter((o) => o.via.includes(g.placeId)).slice(0, 3);
+  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!, trips = tours.filter((o) => o.via.includes(g.placeId)).slice(0, 3), e = explore[locale], pics = placePhotos[g.placeId];
   return (
     <>
       <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].guides.crumb, "/guides/"], [x.name, `/guides/${slug}/`]]} title={x.h1} intro={x.intro} />
+      <SectionTabs label={e.tabs} cta={{ href: book, label: pages[locale].book.crumb }} items={[["sights", e.sights], ...(pics ? [["photos", e.photos] as [string, string]] : []), ["plan", e.dayplan], ["how", e.how], ["questions", e.faq]]} />
       <div className="border-b border-line"><dl className="wrap grid gap-x-6 sm:grid-cols-3">
         {[[t.days, x.days], [t.season, x.season], [t.around, x.around]].map(([k, v]) => <div key={k} className="border-line py-4 not-last:border-b sm:py-5 sm:not-last:border-b-0"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{v}</dd></div>)}
       </dl></div>
       <div className="wrap grid gap-16 py-16">
-        <section>
+        <section id="sights" className="scroll-mt-36">
           <h2 className="h-section">{t.sights}</h2>
           <ul className="mt-6 border-t-2 border-brand">
             {x.sights.map(([name, text, time]) => (
@@ -61,7 +65,8 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
           </ul>
           <p className="mt-4 text-soft">{t.note}</p>
         </section>
-        <section className="grid items-center gap-10 lg:grid-cols-2">
+        {pics && <Gallery ids={pics} title={e.photosH(x.name)} locale={locale} />}
+        <section id="plan" className="grid scroll-mt-36 items-center gap-10 lg:grid-cols-2">
           <div>
             <h2 className="h-section">{t.plan}</h2>
             <dl className="mt-6">{x.plan.map(([when, what]) => <div key={when} className="border-t border-line py-5"><dt className="text-lg font-medium text-brand">{when}</dt><dd className="mt-1">{what}</dd></div>)}</dl>
@@ -69,13 +74,13 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
           <Photo id={g.second ?? g.photo} locale={locale} sizes="(min-width: 62rem) 36rem, 100vw" className="aspect-[4/3] rounded-xl" />
         </section>
         <Prose sections={x.know} />
-        <section>
+        <section id="how" className="scroll-mt-36">
           <h2 className="h-section">{t.get(x.name)}</h2>
           <p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.getText}</p>
           <TripList locale={locale} from={g.placeId} to={g.from} arriving />
           <p className="mt-5"><Link className="link" href={href(locale, `/locations/${city.slug}`)}>{city.title}</Link></p>
         </section>
-        <Faqs title={t.faq(x.name)} items={x.faqs} />
+        <div id="questions" className="scroll-mt-36"><Faqs title={t.faq(x.name)} items={x.faqs} /></div>
         <TopicQuestions about={`guide:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         {trips.length > 0 && <section><h2 className="h-section mb-6">{tourUi[locale].link}</h2><TourCards locale={locale} list={trips} /></section>}
         <section>

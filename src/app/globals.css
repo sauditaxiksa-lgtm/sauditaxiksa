@@ -46,6 +46,26 @@
 }
 @utility label { display: block; font-size: .875rem; font-weight: 500; margin-bottom: .3rem; }
 
+/* A row that can be swiped, without a scroll bar. */
+.no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Routes page: hide the rows that do not match, and a heading whose rows are all hidden. */
+.route-filter {
+  &[data-far="near"] li[data-far]:not([data-far="near"]), &[data-far="mid"] li[data-far]:not([data-far="mid"]), &[data-far="far"] li[data-far]:not([data-far="far"]),
+  &[data-side="home"] li[data-side="cross"], &[data-side="cross"] li[data-side="home"] { display: none; }
+  &[data-far="near"][data-side="home"] section:has(li[data-far]):not(:has(li[data-far="near"][data-side="home"])),
+  &[data-far="near"][data-side="cross"] section:has(li[data-far]):not(:has(li[data-far="near"][data-side="cross"])),
+  &[data-far="near"] section:has(li[data-far]):not(:has(li[data-far="near"])),
+  &[data-far="mid"][data-side="home"] section:has(li[data-far]):not(:has(li[data-far="mid"][data-side="home"])),
+  &[data-far="mid"][data-side="cross"] section:has(li[data-far]):not(:has(li[data-far="mid"][data-side="cross"])),
+  &[data-far="mid"] section:has(li[data-far]):not(:has(li[data-far="mid"])),
+  &[data-far="far"][data-side="home"] section:has(li[data-far]):not(:has(li[data-far="far"][data-side="home"])),
+  &[data-far="far"][data-side="cross"] section:has(li[data-far]):not(:has(li[data-far="far"][data-side="cross"])),
+  &[data-far="far"] section:has(li[data-far]):not(:has(li[data-far="far"])),
+  &[data-side="home"] section:has(li[data-far]):not(:has(li[data-side="home"])),
+  &[data-side="cross"] section:has(li[data-far]):not(:has(li[data-side="cross"])) { display: none; }
+}
+
 .route-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: draw 1.1s ease-out; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 

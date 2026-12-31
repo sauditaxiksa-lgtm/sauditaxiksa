@@ -12,7 +12,7 @@ export function StopPicker({ from, to, names, locale, query = "" }: { from: stri
   const [picked, setPicked] = useState<string[]>([]), list = sightsFor(from, to), t = sightText[locale];
   if (!list.length) return null;
   return (
-    <section id="stops" className="scroll-mt-24">
+    <section id="stops" className="scroll-mt-36">
       <h2 className="h-section">{t.h(...names)}</h2>
       <p className="mt-3 max-w-[62ch] text-lg text-soft">{t.p}</p>
       <ul className="mt-6 grid gap-5 sm:grid-cols-2">

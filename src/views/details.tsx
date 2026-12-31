@@ -4,10 +4,14 @@ import { Modes } from "@/components/Modes";
 import { Photo } from "@/components/Photo";
 import { RouteMap } from "@/components/RouteMap";
 import { TopicQuestions } from "@/components/TopicQuestions";
+import { SectionTabs } from "@/components/SectionTabs";
+import { Gallery } from "@/components/Gallery";
 import { StopPicker } from "@/components/StopPicker";
 import { TripList } from "@/components/TripList";
 import { Cta, Faqs, JsonLd, PageHead, PriceTable, Prose, RouteBoard } from "@/components/ui";
 import { content } from "@/content";
+import { explore, placePhotos } from "@/content/explore";
+import { sightsFor } from "@/content/stops";
 import { guideFor, guideUi } from "@/content/guides";
 import { multi } from "@/content/multi";
 import { pages } from "@/content/pages";
@@ -47,7 +51,7 @@ export function RouteView({ locale, slug }: P) {
   if (!r) notFound();
   const v = getVehicle(r.vehicle.id)!, corridor = r.corridor && c.corridor(r.corridor), book = href(locale, `/book?from=${r.from}&to=${r.to}`);
   const cities = [r.from, r.to].map((id) => c.locations.find((l) => l.placeId === getPlace(id)!.node)!);
-  const known = knownRoutes(locale), two = planTrip(r.from, r.to, 2, 2, known)!, four = planTrip(r.from, r.to, 4, 4, known)!;
+  const x = explore[locale], known = knownRoutes(locale), two = planTrip(r.from, r.to, 2, 2, known)!, four = planTrip(r.from, r.to, 4, 4, known)!;
   // People search for "Bahrain", not "Manama", so cities go by the name of their own page.
   const called = (id: string, i: number) => (getPlace(id)!.airport ? placeName(id, locale) : cities[i].name);
   const vehicle = locale === "ar" ? v.ar : v.id === "suv" ? "large SUV" : v.en.toLowerCase();
@@ -55,22 +59,23 @@ export function RouteView({ locale, slug }: P) {
     <>
       <PageHead locale={locale} aside={<RouteMap from={r.from} to={r.to} locale={locale} label={t.routeMap(placeName(r.from, locale), placeName(r.to, locale))} className="h-auto w-full" />}
         crumbs={[[pages[locale].routes.crumb, "/routes/"], [r.short, `/routes/${slug}/`]]} title={r.h1} intro={r.intro}><PriceButton locale={locale} to={book} /></PageHead>
+      <SectionTabs label={x.tabs} cta={{ href: book, label: t.getPrice }} items={[["overview", x.overview], ...(sightsFor(r.from, r.to).length ? [["stops", x.stops] as [string, string]] : []), ["how", x.how], ["questions", x.faq]]} />
       <FactRow items={[[t.distance, t.km(findRoute(r.from, r.to)!.km.toLocaleString("en-US"))], [t.driving, r.hours], [t.border, r.crossing ?? t.none], [t.direction, t.bothWays]]} />
       <div className="wrap grid items-start gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="grid gap-14">
           <Photo id={routePhoto(r.slug, r.to)} locale={locale} sizes="(min-width: 62rem) 50rem, 100vw" className="aspect-[16/8] rounded-xl" />
-          <Prose sections={r.sections} />
+          <div id="overview" className="scroll-mt-36"><Prose sections={r.sections} /></div>
           <StopPicker from={r.from} to={r.to} names={[called(r.from, 0), called(r.to, 1)]} locale={locale} />
-          <section>
+          <section id="how" className="scroll-mt-36">
             <h2 className="h-section">{multi[locale].howH(called(r.from, 0), called(r.to, 1))}</h2>
             <dl className="my-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">{([[multi[locale].few, two], [multi[locale].group, four]] as const).map(([k, x]) => <div key={k} className="border-s-2 border-brand ps-4"><dt className="text-soft">{k}</dt><dd className="mt-1">{planner[locale].best[x.best]}</dd></div>)}</dl>
             <Modes plan={two} locale={locale} two />
             <p className="mt-6"><Link className="btn btn-line" href={href(locale, `/trip-planner?from=${r.from}&to=${r.to}#leave`)}>{multi[locale].leaveLink}</Link></p>
           </section>
-          <Faqs title={t.routeFaq} items={r.faqs} />
+          <div id="questions" className="scroll-mt-36"><Faqs title={t.routeFaq} items={r.faqs} /></div>
           <TopicQuestions about={`route:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         </div>
-        <aside className="grid gap-6 lg:sticky lg:top-24">
+        <aside className="grid gap-6 lg:sticky lg:top-36">
           <PriceTable slug={r.slug} book={book} locale={locale} />
           <div className="overflow-hidden rounded-xl border border-line">
             <Photo id={v.id} locale={locale} sizes="(min-width: 62rem) 22rem, 100vw" className="aspect-[3/2]" />
@@ -96,20 +101,22 @@ export function LocationView({ locale, slug }: P) {
   const c = content[locale], t = ui[locale], l = c.location(slug);
   if (!l) notFound();
   const airport = c.airports.find((a) => getPlace(a.placeId)!.node === l.placeId);
-  const near = c.locations.filter((x) => x !== l && l.to.includes(x.placeId)).slice(0, 8), book = href(locale, `/book?from=${l.placeId}`), guide = guideFor(l.placeId);
+  const near = c.locations.filter((x) => x !== l && l.to.includes(x.placeId)).slice(0, 8), book = href(locale, `/book?from=${l.placeId}`), guide = guideFor(l.placeId), x = explore[locale], pics = placePhotos[l.placeId];
   return (
     <>
       <PageHead locale={locale} photo={placePhoto[l.placeId]} crumbs={[[pages[locale].locations.crumb, "/locations/"], [l.name, `/locations/${slug}/`]]} title={l.title} intro={l.intro}><PriceButton locale={locale} to={book} /></PageHead>
+      <SectionTabs label={x.tabs} cta={{ href: book, label: t.getPrice }} items={[["trips", x.trips], ...(pics ? [["photos", x.photos] as [string, string]] : []), ["good", x.good], ["questions", x.faq]]} />
       <div className="wrap grid gap-16 py-16">
-        <section>
+        <section id="trips" className="scroll-mt-36">
           <h2 className="h-section">{t.locGo(l.name)}</h2>
           <p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.locGoText}</p>
           <TripList locale={locale} from={l.placeId} to={l.to} />
         </section>
-        <Prose sections={l.sections} />
+        {pics && <Gallery ids={pics} title={x.photosH(l.name)} locale={locale} />}
+        <div id="good" className="scroll-mt-36"><Prose sections={l.sections} /></div>
         {guide && <p className="text-lg"><Link className="link" href={href(locale, `/guides/${guide.slug}`)}>{guideUi[locale].link(guide[locale].name)}</Link></p>}
         {airport && <p className="max-w-[68ch] text-lg">{t.landing(airport.name)}<Link className="link" href={href(locale, `/airport-transfers/${airport.slug}`)}>{t.landingLink(airport.city)}</Link>.</p>}
-        <Faqs title={t.locFaq(l.name)} items={[...l.faqs, t.share]} />
+        <div id="questions" className="scroll-mt-36"><Faqs title={t.locFaq(l.name)} items={[...l.faqs, t.share]} /></div>
         <TopicQuestions about={`location:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         <section>
           <h2 className="text-2xl">{t.otherLoc}</h2>

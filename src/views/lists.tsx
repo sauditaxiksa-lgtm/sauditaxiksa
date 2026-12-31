@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Photo } from "@/components/Photo";
 import { PhotoCard } from "@/components/PhotoCard";
 import { Scope } from "@/components/Scope";
-import { Cta, Faqs, PageHead, Prose, RouteBoard } from "@/components/ui";
+import { RouteFilter } from "@/components/RouteFilter";
+import { Cta, Faqs, PageHead, Prose, reach, RouteBoard, sideOf } from "@/components/ui";
 import { content } from "@/content";
 import { pages, paths, type PageKey } from "@/content/pages";
 import { airportPhoto, corridorPhoto, placePhoto, type PhotoId } from "@/content/photos";
@@ -30,8 +31,10 @@ export function RoutesView({ locale }: P) {
       <Head locale={locale} page="routes" photo="riyadh" />
       <div className="wrap grid gap-16 py-16">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{planner[locale].linkText}</p><Link href={href(locale, "/trip-planner")} className="btn btn-blue">{planner[locale].link}</Link></div>
+        <RouteFilter locale={locale} rows={c.routes.map((r) => `${reach(r)} ${sideOf(r)}`)}>
         <section><h2 className="h-section mb-6">{ui[locale].inside}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor)} /></section>
         {c.corridors.map((x) => <section key={x.slug}><h2 className="h-section mb-6">{x.name}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => r.corridor === x.slug)} /></section>)}
+        </RouteFilter>
       </div>
       <End locale={locale} page="routes" />
     </>

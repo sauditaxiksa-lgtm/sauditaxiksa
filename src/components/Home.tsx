@@ -13,6 +13,7 @@ import { TourCards } from "@/views/tours";
 import { Hero } from "./Hero";
 import { PhotoCard } from "./PhotoCard";
 import { Scope } from "./Scope";
+import { Recent } from "./PageCards";
 import { Photo } from "./Photo";
 import { Cta, Faqs, JsonLd, RouteBoard } from "./ui";
 
@@ -38,6 +39,8 @@ export function Home({ locale }: { locale: Locale }) {
       <Hero locale={locale} />
 
       <Scope locale={locale} />
+
+      <Recent locale={locale} className="wrap pt-16 lg:pt-20" />
 
       <section className="wrap pt-16 lg:pt-20">
         <h2 className="h-section">{h.destH}</h2>

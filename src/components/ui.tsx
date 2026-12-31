@@ -11,6 +11,7 @@ import { pages } from "@/content/pages";
 import { ui } from "@/content/ui";
 import { href } from "@/lib/links";
 import { site } from "@/lib/site";
+import { PageActions } from "./PageActions";
 import { Photo } from "./Photo";
 
 export const JsonLd = ({ data }: { data: object }) => (
@@ -35,11 +36,13 @@ export function Crumbs({ items, locale }: { items: [string, string][]; locale: L
 }
 
 export function PageHead({ crumbs, title, intro, children, aside, photo, locale }: { locale: Locale; crumbs: [string, string][]; title: string; intro: string; children?: ReactNode; aside?: ReactNode; photo?: PhotoId }) {
+  // A page inside a list (/routes/…/, /guides/…/) can be saved.
+  const self = crumbs[crumbs.length - 1];
   return (
     <div className="relative bg-brand text-white">
       <div className={`wrap py-10 ${aside ? "grid items-center gap-x-12 gap-y-8 lg:grid-cols-[1fr_1.05fr] lg:py-8" : photo ? "lg:flex lg:min-h-[26rem] lg:items-center lg:py-14" : "lg:py-14"}`}>
        <div className={photo ? "lg:w-1/2 lg:pe-12" : ""}>
-        <Crumbs items={crumbs} locale={locale} />
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3"><Crumbs items={crumbs} locale={locale} />{/^\/[a-z-]+\/[a-z0-9-]+\/$/.test(self[1]) && <PageActions path={self[1]} name={self[0]} locale={locale} />}</div>
         <h1 className="mt-5 max-w-[22ch] text-[clamp(2rem,1.4rem+2.3vw,3.1rem)]">{title.split(/(\d+-day)/).map((x, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{x}</span> : x))}</h1>
         <p className="mt-5 max-w-[62ch] text-lg text-white/85">{intro}</p>
         {children}
@@ -92,6 +95,10 @@ export function Faqs({ items, title, schema = true }: { items: { q: string; a: s
   );
 }
 
+/** What the filter on the routes page goes by. */
+export const reach = (r: RoutePage) => { const km = findRoute(r.from, r.to)!.km; return km <= 500 ? "near" : km <= 1000 ? "mid" : "far"; };
+export const sideOf = (r: RoutePage) => (r.crossing ? "cross" : "home");
+
 /** Routes set like a departure board: one line each, comparable at a glance. */
 export function RouteBoard({ routes, locale }: { routes: RoutePage[]; locale: Locale }) {
   const t = dicts[locale].home, h = dicts[locale].hero;
@@ -105,7 +112,7 @@ export function RouteBoard({ routes, locale }: { routes: RoutePage[]; locale: Lo
         {routes.map((r) => {
           const p = fromPrice(r.slug);
           return (
-            <li key={r.slug} className="border-b border-line">
+            <li key={r.slug} data-far={reach(r)} data-side={sideOf(r)} className="border-b border-line">
               <Link href={href(locale, `/routes/${r.slug}`)} className={`group grid gap-x-4 py-4 hover:bg-mist lg:items-center ${cols}`}>
                 <span className="text-xl font-medium text-brand group-hover:underline">{r.short}</span>
                 <span>{h.about} {findRoute(r.from, r.to)!.km.toLocaleString("en-US")} {locale === "ar" ? "كم" : "km"}</span>

@@ -7,6 +7,7 @@ import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } 
 import { href } from "@/lib/links";
 import { todayInRiyadh } from "@/lib/today";
 import { Photo } from "./Photo";
+import { SearchBox } from "./SearchBox";
 import { RouteMap } from "./RouteMap";
 import { PlaceOptions } from "./PlaceSelect";
 
@@ -32,9 +33,10 @@ export function Hero({ locale }: { locale: Locale }) {
       {/* Darkest behind the headline, clear enough elsewhere to show the city. */}
       <div aria-hidden="true" className="absolute inset-0 bg-brand/75 lg:bg-transparent lg:bg-linear-to-r lg:from-brand/95 lg:via-brand/70 lg:to-brand/20 lg:rtl:bg-linear-to-l" />
       <div className="wrap relative grid items-center gap-x-12 gap-y-8 py-10 lg:min-h-[36rem] lg:grid-cols-[minmax(0,1fr)_25rem] lg:py-14">
-        <div>
+        <div className="min-w-0">
           <h1 className="max-w-[17ch] text-[clamp(2.1rem,1.3rem+2.9vw,3.5rem)]">{t.hero.title}</h1>
           <p className="mt-5 max-w-[54ch] text-lg text-white/85">{t.hero.sub}</p>
+          <div className="relative z-10 mt-8 max-w-[38rem]"><SearchBox locale={locale} id="s-home" /></div>
         </div>
 
         <form action={href(locale, "/book")} className="self-start rounded-xl bg-white p-5 text-ink sm:p-6">
