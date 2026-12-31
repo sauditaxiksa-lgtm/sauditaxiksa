@@ -66,6 +66,10 @@ export function Hero({ locale }: { locale: Locale }) {
               <label className="label" htmlFor="h-time">{f.time}</label>
               <input id="h-time" name="time" type="time" required className="field" />
             </div>
+            <div className="col-span-2">
+              <label className="label" htmlFor="h-people">{f.passengers}</label>
+              <input id="h-people" name="passengers" type="number" min={1} max={60} defaultValue={2} required className="field" />
+            </div>
           </div>
           <button className="btn btn-blue mt-5 w-full text-lg">{f.next}</button>
           <p className="mt-3 text-center text-sm text-soft">{f.nextNote}</p>

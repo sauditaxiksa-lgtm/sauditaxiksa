@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MobileBook } from "@/components/MobileBook";
+import { QuickBook } from "@/components/QuickBook";
 import { Modes } from "@/components/Modes";
 import { Photo } from "@/components/Photo";
 import { RouteMap } from "@/components/RouteMap";
@@ -79,7 +81,7 @@ export function RouteView({ locale, slug }: P) {
           <TopicQuestions about={`route:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         </div>
         <aside className="grid gap-6 lg:sticky lg:top-36">
-          <PriceTable slug={r.slug} book={book} locale={locale} />
+          <PriceTable slug={r.slug} book={book} locale={locale} form={<QuickBook locale={locale} from={r.from} to={r.to} names={[called(r.from, 0), called(r.to, 1)]} label={t.getPrice} />} />
           <div className="overflow-hidden rounded-xl border border-line">
             <Photo id={v.id} locale={locale} sizes="(min-width: 62rem) 22rem, 100vw" className="aspect-[3/2]" />
             <div className="p-6">
@@ -95,6 +97,7 @@ export function RouteView({ locale, slug }: P) {
       </div>
       <section className="wrap pb-20"><h2 className="h-section mb-6">{t.together}</h2><RouteBoard locale={locale} routes={r.related.map(c.route) as RoutePage[]} /></section>
       <Cta title={r.short} text={t.routeCta} href={book} label={t.getPrice} />
+      <MobileBook href={book} label={t.getPrice} title={r.short} room={!!site.whatsapp} />
       {serviceLd(locale, `/routes/${slug}`, r.h1, r.description, [placeName(r.from, locale), placeName(r.to, locale)])}
     </>
   );
@@ -127,6 +130,7 @@ export function LocationView({ locale, slug }: P) {
         </section>
       </div>
       <Cta title={t.locCta(l.name)} text={t.locCtaText} href={book} label={t.getPrice} />
+      <MobileBook href={book} label={t.getPrice} title={l.title} room={!!site.whatsapp} />
       {serviceLd(locale, `/locations/${slug}`, l.title, l.description, l.name)}
     </>
   );
@@ -147,6 +151,7 @@ export function AirportView({ locale, slug }: P) {
         <Prose sections={a.sections} /><PriceCovers locale={locale} airport /><Faqs title={t.airFaq(a.city)} items={a.faqs} />
       </div>
       <Cta title={t.airport(a.city)} text={t.airCta} href={book} label={t.getPrice} />
+      <MobileBook href={book} label={t.getPrice} title={t.airport(a.city)} room={!!site.whatsapp} />
       {serviceLd(locale, `/airport-transfers/${slug}`, t.airH1(a.city), a.description, a.city)}
     </>
   );
@@ -174,6 +179,7 @@ export function CorridorView({ locale, slug }: P) {
       </div>
       {routes.length > 0 && <section className="wrap pb-20"><h2 className="h-section mb-6">{t.onCorridor}</h2><RouteBoard locale={locale} routes={routes} /></section>}
       <Cta title={c.name} text={t.corridorCta} href={out} label={t.getPrice} />
+      <MobileBook href={out} label={t.getPrice} title={c.name} room={!!site.whatsapp} />
       {serviceLd(locale, `/cross-border/${slug}`, c.h1, c.description, ends.map((l) => l.name))}
     </>
   );
@@ -208,6 +214,7 @@ export function VehicleView({ locale, slug }: P) {
         </ul>
       </section>
       <Cta title={t.sizeCta[0]} text={t.sizeCta[1]} href={book} label={t.getPrice} />
+      <MobileBook href={book} label={t.getPrice} title={v[locale]} room={!!site.whatsapp} />
     </>
   );
 }
@@ -225,6 +232,7 @@ export function ServiceView({ locale, slug }: P) {
         <Faqs title={t.questions} items={s.faqs} />
       </div>
       <Cta title={s.cta} text={t.decide} href={book} label={t.getPrice} />
+      <MobileBook href={book} label={t.getPrice} title={s.name} room={!!site.whatsapp} />
     </>
   );
 }

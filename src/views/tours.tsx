@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionTabs } from "@/components/SectionTabs";
+import { MobileBook } from "@/components/MobileBook";
 import { Photo } from "@/components/Photo";
 import { PhotoCard } from "@/components/PhotoCard";
 import { TopicQuestions } from "@/components/TopicQuestions";
@@ -16,6 +17,7 @@ import { knownRoutes } from "@/lib/known";
 import { href } from "@/lib/links";
 import { planTrip } from "@/lib/plan";
 import { meta } from "@/lib/seo";
+import { ui } from "@/content/ui";
 import { site } from "@/lib/site";
 import { End, Head } from "./lists";
 
@@ -86,6 +88,7 @@ export function TourView({ locale, slug }: { locale: Locale; slug: string }) {
         <section><h2 className="h-section mb-6">{t.more}</h2><TourCards locale={locale} list={[...tours, ...tours].slice(tours.indexOf(g) + 1).slice(0, 3)} /></section>
       </div>
       <Cta title={t.cta} text={t.ctaText} href={book} label={t.book} />
+      <MobileBook href={book} label={ui[locale].getPrice} title={x.name} room={!!site.whatsapp} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "TouristTrip", name: x.h1, description: x.description, url: site.url + href(locale, `/tours/${slug}`), provider: { "@type": "Organization", name: site.name, url: `${site.url}/` }, itinerary: { "@type": "ItemList", itemListElement: cities.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "City", name: placeName(getPlace(c)!.node, locale) } })) } }} />
     </>
   );

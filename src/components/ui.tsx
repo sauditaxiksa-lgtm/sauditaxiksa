@@ -129,7 +129,8 @@ export function RouteBoard({ routes, locale }: { routes: RoutePage[]; locale: Lo
   );
 }
 
-export function PriceTable({ slug, book, locale }: { slug: string; book: string; locale: Locale }) {
+/** `form` takes the place of the button when the page can ask for the date itself. */
+export function PriceTable({ slug, book, locale, form }: { slug: string; book: string; locale: Locale; form?: ReactNode }) {
   const t = ui[locale];
   const row = prices[slug];
   const have = vehicles.filter((v) => row?.[v.id]);
@@ -138,7 +139,7 @@ export function PriceTable({ slug, book, locale }: { slug: string; book: string;
       <div className="rounded-xl bg-mist p-6">
         <h2 className="text-xl">{t.onRequest}</h2>
         <p className="mt-2 text-soft">{t.onRequestText}</p>
-        <Link href={book} className="btn btn-blue mt-5 w-full">{t.getPrice}</Link>
+        {form ?? <Link href={book} className="btn btn-blue mt-5 w-full">{t.getPrice}</Link>}
       </div>
     );
   }
@@ -150,7 +151,7 @@ export function PriceTable({ slug, book, locale }: { slug: string; book: string;
         <tbody>{have.map((v) => <tr key={v.id} className="border-t border-line"><th scope="row" className="py-3 text-start font-normal">{v[locale]}<span className="block text-sm text-soft">{t.upTo(v.seats)}</span></th><td className="text-end font-medium">{row![v.id]} SAR</td></tr>)}</tbody>
       </table>
       <p className="mt-3 text-sm text-soft">{t.priceNote}</p>
-      <Link href={book} className="btn btn-blue mt-5 w-full">{t.bookTrip}</Link>
+      {form ?? <Link href={book} className="btn btn-blue mt-5 w-full">{t.bookTrip}</Link>}
     </div>
   );
 }
