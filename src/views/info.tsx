@@ -38,6 +38,7 @@ export function ContactView({ locale }: P) {
         <section><h2 className="text-2xl">{t.newTrip}</h2><p className="my-3 text-soft">{t.newTripText}</p><Link href={href(locale, "/book")} className="btn btn-blue">{t.openForm}</Link></section>
         <section><h2 className="text-2xl">{t.oldTrip}</h2><p className="my-3 text-soft">{t.oldTripText}</p>
           <div className="flex flex-wrap gap-3">
+            <Link href={href(locale, "/my-booking")} className="btn btn-blue">{pages[locale].myBooking.crumb}</Link>
             {site.whatsapp && <a className="btn btn-line" href={waLink(t.refText)}>WhatsApp</a>}
             {site.email && <a className="btn btn-line" href={`mailto:${site.email}`}>{site.email}</a>}
           </div></section>

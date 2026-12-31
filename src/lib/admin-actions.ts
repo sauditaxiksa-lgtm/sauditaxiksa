@@ -9,6 +9,7 @@ import { todayInRiyadh } from "./booking-schema";
 import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking, getBooking, getPartner, partnerProblem, recordPayment, savePartner, saveQuote } from "./bookings";
 import { clientKey } from "./client-key";
 import { underLimit } from "./db";
+import { deleteEnquiry, setEnquiryStatus } from "./enquiries";
 import { crossesBorder } from "./messages";
 import { notifyCustomer, replyToCustomer, sendAnswer } from "./notify";
 import { answerQuestion, getQuestion, hideQuestion } from "./questions";
@@ -148,4 +149,16 @@ export async function hideQuestionAction(f: FormData) {
   await requireAdmin();
   await hideQuestion(Number(f.get("id")));
   questionDone("Hidden.");
+}
+
+export async function enquiryStatusAction(f: FormData) {
+  await requireAdmin();
+  const done = s(f, "status") === "done";
+  await setEnquiryStatus(Number(f.get("id")), done ? "done" : "new");
+  redirect(`/admin/business/?ok=${encodeURIComponent(done ? "Marked as done." : "Opened again.")}`);
+}
+export async function deleteEnquiryAction(f: FormData) {
+  await requireAdmin();
+  await deleteEnquiry(Number(f.get("id")));
+  redirect("/admin/business/?ok=Deleted.");
 }

@@ -2,13 +2,15 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { companyText, enquiryKinds } from "@/content/company";
 import { serviceOpen } from "@/content/launch";
 import { isCrossBorder, tooClose } from "@/content/places";
 import { MAX_STOPS, stopsFor } from "@/content/stops";
 import { crossesAnywhere, legsOf, planFits } from "@/content/tour-plan";
 import { bookingSchema, todayInRiyadh } from "./booking-schema";
-import { confirmBooking, createBooking, getBooking, getBookingByToken } from "./bookings";
+import { confirmBooking, createBooking, findBookingToken, getBooking, getBookingByToken } from "./bookings";
 import { underLimit } from "./db";
+import { createEnquiry } from "./enquiries";
 import { alertOffice, notifyCustomer, notifyOffice } from "./notify";
 import { clientKey } from "./client-key";
 import { href } from "./links";
@@ -85,4 +87,42 @@ export async function askQuestion(form: FormData) {
   await createQuestion({ about, locale, author, email, body });
   await alertOffice(`New question${asked ? `: ${asked.label}` : ""}`, body, "/admin/questions/");
   back("sent=1");
+}
+
+export async function findTrip(_: unknown, form: FormData): Promise<"notFound" | "limited" | "failed" | null> {
+  const ref = "STK-" + String(form.get("ref") ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^STK/, "");
+  let token: string | null = null;
+  try {
+    // Both limits, so that neither one visitor nor many together can try numbers for one booking.
+    if (!(await underLimit(`find:${clientKey(await headers())}`, 8, 15))) return "limited";
+    if (!/^STK-[A-Z0-9]{6}$/.test(ref)) return "notFound";
+    if (!(await underLimit(`find:${ref}`, 12, 15))) return "limited";
+    token = await findBookingToken(ref, String(form.get("phone") ?? ""));
+  } catch (e) {
+    console.error("find trip failed", e);
+    return "failed";
+  }
+  if (!token) return "notFound";
+  redirect(`/trip/${token}/`);
+}
+
+export async function sendEnquiry(_: unknown, form: FormData): Promise<"sent" | "invalid" | "limited" | "failed" | null> {
+  const text = (k: string) => String(form.get(k) ?? "").trim(), line = (k: string) => text(k).replace(/\s+/g, " ");
+  const locale = text("locale") === "ar" ? "ar" : "en", kind = enquiryKinds.find((k) => k === text("kind"));
+  const company = line("company"), name = line("name"), email = text("email"), phone = line("phone"), message = text("message").replace(/\r\n/g, "\n");
+  const people = Number(text("people")) || null, start = text("start");
+  const good = kind && company.length >= 2 && company.length <= 120 && name.length >= 2 && name.length <= 100 && email.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    && phone.length <= 25 && /^\+?[\d\s()-]+$/.test(phone) && /^\d{8,15}$/.test(phone.replace(/\D/g, "").replace(/^00/, "")) && message.length >= 10 && message.length <= 2000
+    && (people === null || (Number.isInteger(people) && people > 0 && people < 1000)) && (!start || /^\d{4}-\d{2}-\d{2}$/.test(start)) && text("consent") === "yes";
+  if (!good) return "invalid";
+  if (form.get("website")) return "sent";
+  try {
+    if (!(await underLimit(`enquiry:${clientKey(await headers())}`, 5, 60))) return "limited";
+    await createEnquiry({ locale, kind, company, name, email, phone, people, start_date: start, message });
+  } catch (e) {
+    console.error("enquiry failed", e);
+    return "failed";
+  }
+  await alertOffice(`New company request: ${company}`, [companyText.en.kinds[kind], `${name}, ${email}, ${phone}`, people && `${people} people`, start && `From ${start}`, message].filter(Boolean).join("\n"), "/admin/business/");
+  return "sent";
 }

@@ -7,6 +7,7 @@ export type PageText = { title: string; description: string; crumb: string; h1: 
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
   home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
+  business: "/business/", myBooking: "/my-booking/",
   about: "/about/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
 export type PageKey = keyof typeof paths;
@@ -110,7 +111,7 @@ const pagesEn: Record<PageKey, PageText> = {
   ], },
   privacy: { title: "Privacy policy", description: "What personal data SaudiTaxiKSA collects for a booking, who receives it, and how to ask for its correction or deletion.", crumb: "Privacy policy", h1: "Privacy policy", intro: "We collect what is needed to price and arrange your trip, and nothing for advertising.",
     sections: [
-    { h: "What we collect", p: ["Your name, phone number and, if you give it, email address. Trip details: places, addresses, dates, passenger and bag counts, flight number and your notes.", "For cross-border trips we may need passenger names and travel document numbers. We ask for these only after you accept a quote.", "To stop automated abuse, we store a scrambled form of your internet address for up to a day or so. It cannot be read back."] },
+    { h: "What we collect", p: ["Your name, phone number and, if you give it, email address. Trip details: places, addresses, dates, passenger and bag counts, flight number and your notes. If you write for a company, also its name and what you tell us about the trips.", "For cross-border trips we may need passenger names and travel document numbers. We ask for these only after you accept a quote.", "To stop automated abuse, we store a scrambled form of your internet address for up to a day or so. It cannot be read back."] },
     { h: "Who receives it", p: ["Our own team, and the driver assigned to your trip.", "Providers that run our hosting, database and email. Authorities, where the law requires a passenger record or a lawful request is made.", "These providers store and process data outside Saudi Arabia. For a cross-border trip, passenger details may also go to the authorities of the countries you cross."] },
     { h: "Reviews", p: ["If you write a review, we publish your text and rating with the name you chose, the route and the month of the trip. You can ask us to remove it at any time."] },
     { h: "Questions", p: ["If you ask a question on the site, we publish it with our answer and the name you gave. Your email address is optional, is never shown, and is used only to send you the answer. You can ask us to remove both at any time."] },
@@ -119,6 +120,18 @@ const pagesEn: Record<PageKey, PageText> = {
     { h: "How long we keep it", p: ["As long as needed to complete the trip, handle questions about it and meet accounting and transport record duties. After that it is deleted or made anonymous."] },
     { h: "Your rights", p: [`Under the Saudi Personal Data Protection Law, and similar laws elsewhere, you can ask for a copy of your data, a correction or its deletion. ${site.email ? `Write to ${site.email}` : "Use the contact page"} with your booking reference.`] },
   ], },
+  business: { title: "Corporate and event transport between cities", description: "Private cars with driver for companies, events and delegations travelling between Saudi cities, the Gulf and Jordan. Send all your trips in one request.", crumb: "For companies and events", h1: "Corporate and event transport between cities", intro: "Staff who travel every week, a delegation for one conference, or a team moving to another city. Send the whole plan once, and we price it as a whole.",
+    sections: [
+      { h: "Regular trips", p: ["Tell us the cities and the days that repeat. You get the prices for all of them together, in writing."] },
+      { h: "Events and delegations", p: ["We bring guests from their city or airport to the event city, and home again. Send the arrival times and the names for the signs. We do not run shuttles inside one city."] },
+      { h: "Paper for your office", p: ["Each accepted trip has a printable quotation and, once paid, a receipt with its reference, route and amount. If you need a tax invoice, tell us first, so we can confirm who issues it."] },
+    ],
+    faqTitle: "Questions from companies", faqs: [
+      { q: "How early should we write?", a: "For one or two cars, a few days. For several cars on the same day or trips across a border, earlier is better, because vehicles and papers have to be checked." },
+      { q: "Can several cars travel together?", a: "Ask for it in the message with the number of people. We tell you which vehicles we can provide and give one price for all of them." },
+      { q: "Can each traveller have their own pickup address?", a: "Yes, within the start city. Write the addresses in the message, because they change the time and the price." },
+    ], },
+  myBooking: { title: "Find my booking", description: "Open your SaudiTaxiKSA trip with your booking reference and phone number. See the status, the price, the driver and your receipt.", crumb: "Find my booking", h1: "Find my booking", intro: "Lost the link we sent you? Your reference and phone number open the same page. You do not need an account.", },
   cancellation: { title: "Cancellation policy", description: "How to cancel or change a private transfer, what it costs and when you are refunded.", crumb: "Cancellation policy", h1: "Cancellation policy", intro: "Cancelling a request or an unaccepted quote is always free. After you accept a price, you can cancel for a full refund until 7 days before the trip.",
     sections: [
     { h: "Before you accept", p: ["Nothing is booked, so there is nothing to cancel. You can ignore the quote or tell us you no longer need it."] },

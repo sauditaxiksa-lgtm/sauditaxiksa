@@ -12,11 +12,11 @@ import { SearchDialog } from "./SearchDialog";
 
 export type NavGroup = { label: string; href: string; items?: { label: string; href: string }[] };
 
-export function Header({ locale, groups }: { locale: Locale; groups: NavGroup[] }) {
+export function Header({ locale, groups, mine }: { locale: Locale; groups: NavGroup[]; mine: string }) {
   const t = dicts[locale].nav;
   const path = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
-  const saved = useShelf("saved").length, x = explore[locale], savedHref = href(locale, "/saved");
+  const saved = useShelf("saved").length, x = explore[locale], savedHref = href(locale, "/saved"), mineHref = href(locale, "/my-booking");
   const home = href(locale, "/"), book = href(locale, "/book");
   // The same page in the other language. Private trip pages have one language, so they lead to the home page.
   const other = href(locale === "ar" ? "en" : "ar", path.startsWith("/trip") ? "/" : path.replace(/^\/ar(?=\/|$)/, "") || "/");
@@ -48,6 +48,7 @@ export function Header({ locale, groups }: { locale: Locale; groups: NavGroup[] 
           <Link href={savedHref} aria-label={saved ? `${x.savedH} (${saved})` : x.savedH} title={x.saved} className="relative hidden size-11 items-center justify-center rounded-full text-brand hover:bg-mist sm:flex"><Heart on={saved > 0} />
             {saved > 0 && <span className="absolute end-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand px-1 text-xs font-medium text-white">{saved}</span>}</Link>
         </div>
+        <Link href={mineHref} aria-label={mine} title={mine} className="hidden size-11 items-center justify-center rounded-full text-brand hover:bg-mist xl:-ms-6 xl:flex"><Ticket /></Link>
         <Link href={other} hrefLang={locale === "ar" ? "en" : "ar"} lang={locale === "ar" ? "en" : "ar"} className="flex min-h-11 items-center px-1 text-[.95rem] text-brand hover:underline">{t.other}</Link>
         <Link href={book} className="btn btn-blue hidden whitespace-nowrap sm:inline-flex">{t.book}</Link>
         <details ref={menu} className="lg:hidden">
@@ -61,6 +62,7 @@ export function Header({ locale, groups }: { locale: Locale; groups: NavGroup[] 
                 {g.items?.map((i) => <Link key={i.href} href={i.href} className="block py-2 ps-3">{i.label}</Link>)}
               </div>
             ))}
+            <Link href={mineHref} className="flex min-h-12 items-center gap-3 border-t border-line pt-2 text-lg font-medium text-brand"><Ticket />{mine}</Link>
             <Link href={savedHref} className="flex min-h-12 items-center gap-3 border-t border-line pt-2 text-lg font-medium text-brand"><Heart on={saved > 0} />{x.savedH}{saved > 0 && ` (${saved})`}</Link>
             <Link href={book} className="btn btn-blue mt-4 w-full">{t.book}</Link>
           </nav>
@@ -69,3 +71,4 @@ export function Header({ locale, groups }: { locale: Locale; groups: NavGroup[] 
     </header>
   );
 }
+const Ticket = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M3.5 6.5h17V10a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4ZM14.5 7v1.5m0 2.700v1.600m0 2.700V17" /></svg>;

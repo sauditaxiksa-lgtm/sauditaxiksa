@@ -73,6 +73,13 @@ export async function getBookingByToken(token: string) {
   const r = await (await db()).execute({ sql: `${withExtras} WHERE token = ?`, args: [token] });
   return r.rows[0] ? plain<Booking>(r.rows[0]) : null;
 }
+/** For a customer who lost the link. The phone is compared by its last digits, because people write it with and without the country code. */
+export async function findBookingToken(ref: string, phone: string) {
+  const tail = (s: string) => s.replace(/\D/g, "").slice(-8), wanted = tail(phone);
+  if (wanted.length < 8) return null;
+  const r = await (await db()).execute({ sql: "SELECT token, phone FROM bookings WHERE ref = ?", args: [ref] });
+  return r.rows[0] && tail(String(r.rows[0].phone)) === wanted ? String(r.rows[0].token) : null;
+}
 export async function listBookings(status?: Status, q = "") {
   const where: string[] = [], args: string[] = [];
   if (status) { where.push("status = ?"); args.push(status); }

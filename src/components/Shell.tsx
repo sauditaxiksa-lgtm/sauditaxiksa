@@ -19,7 +19,7 @@ function navFor(locale: Locale): NavGroup[] {
   const t = dicts[locale].nav, c = content[locale], to = (p: string) => href(locale, p);
   const popular = ["riyadh", "jeddah", "makkah", "madinah", "dammam", "bahrain", "dubai", "doha", "kuwait"];
   return [
-    { label: t.services, href: to("/services"), items: c.serviceCards.map((s) => ({ label: s.name, href: to(s.path) })) },
+    { label: t.services, href: to("/services"), items: [...c.serviceCards.map((s) => ({ label: s.name, href: to(s.path) })), { label: pages[locale].business.crumb, href: to("/business") }] },
     { label: t.locations, href: to("/locations"), items: [...popular.map((s) => ({ label: c.location(s)!.name, href: to(`/locations/${s}`) })), { label: ui[locale].allLoc, href: to("/locations") }, { label: pages[locale].guides.crumb, href: to("/guides") }] },
     { label: t.routes, href: to("/routes"), items: [{ label: planner[locale].link, href: to("/trip-planner") }, { label: pages[locale].multi.crumb, href: to("/multi-city-trip") }, { label: pages[locale].tours.crumb, href: to("/tours") }, { label: planner[locale].all, href: to("/routes") }] },
     { label: t.crossBorder, href: to("/cross-border"), items: c.corridors.map((x) => ({ label: x.name, href: to(`/cross-border/${x.slug}`) })) },
@@ -34,7 +34,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
   return (
     <>
       {!serviceOpen && <p className="no-print bg-brand px-5 py-2.5 text-center text-[.95rem] text-white">{notice[locale].bar}</p>}
-      <Header locale={locale} groups={navFor(locale)} />
+      <Header locale={locale} groups={navFor(locale)} mine={pages[locale].myBooking.crumb} />
       <main className="flex-1">{children}</main>
       <footer className="no-print bg-brand text-[.95rem] text-white/80">
         <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -51,7 +51,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
             {content[locale].airports.map((x) => <li key={x.slug}><Link className={a} href={href(locale, `/airport-transfers/${x.slug}`)}>{ui[locale].airport(x.city)}</Link></li>)}
           </FooterCol>
           <FooterCol h={f.company} col={col}>
-            {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [explore[locale].saved, "/saved"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
+            {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [pages[locale].myBooking.crumb, "/my-booking"], [pages[locale].business.crumb, "/business"], [explore[locale].saved, "/saved"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
               <li key={h}><Link className={a} href={href(locale, h)}>{l}</Link></li>
             ))}
           </FooterCol>

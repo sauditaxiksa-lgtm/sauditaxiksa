@@ -22,7 +22,7 @@ const en = {
   saAirports: "Saudi airports", otherAirports: "Airports in neighbouring countries", otherAirportsText: "Start or finish a cross-border trip at any of these. Rides inside those cities are not available.",
   airH1: (c: string) => `Private taxi from ${c} Airport to other cities`, airFrom: (code: string) => `From ${code} to other cities`, airText: (c: string) => `We drive on to another city or country. Rides within ${c} are not available. Distances are approximate and one way.`, airFaq: (c: string) => `${c} Airport questions`, airport: (c: string) => `${c} Airport`, airCta: "Add your flight number and we plan around it.",
   updated: "Last updated", updatedOn: "30 December 2026",
-  newTrip: "New trip", newTripText: "Route, date, passengers and bags. It takes about two minutes.", openForm: "Open the booking form", oldTrip: "Existing trip", oldTripText: "Open the link we sent you, or write to us with your reference, which starts with STK.", refText: "Hello, my reference is STK-",
+  newTrip: "New trip", newTripText: "Route, date, passengers and bags. It takes about two minutes.", openForm: "Open the booking form", oldTrip: "Existing trip", oldTripText: "Open it with your reference, which starts with STK, and your phone number. Or write to us with the reference.", refText: "Hello, my reference is STK-",
 };
 export type Ui = Omit<typeof en, "km"> & { km: (n: string) => string };
 
@@ -46,6 +46,6 @@ const ar: Ui = {
   saAirports: "المطارات السعودية", otherAirports: "مطارات الدول المجاورة", otherAirportsText: "ابدأ رحلتك بين الدول من أي منها أو أنهها فيه. لا تتوفر رحلات داخل تلك المدن.",
   airH1: (c) => `سيارة خاصة من مطار ${c} إلى المدن الأخرى`, airFrom: (code) => `من مطار ${code} إلى المدن الأخرى`, airText: (c) => `ننقلك إلى مدينة أو دولة أخرى. لا تتوفر رحلات داخل ${c}. المسافات تقريبية وفي اتجاه واحد.`, airFaq: (c) => `أسئلة عن مطار ${c}`, airport: (c) => `مطار ${c}`, airCta: "أضف رقم رحلتك ونخطط على أساسه.",
   updated: "آخر تحديث", updatedOn: "30 ديسمبر 2026",
-  newTrip: "رحلة جديدة", newTripText: "المسار والتاريخ والركاب والحقائب. يستغرق ذلك نحو دقيقتين.", openForm: "افتح نموذج الحجز", oldTrip: "رحلة قائمة", oldTripText: "افتح الرابط الذي أرسلناه لك، أو راسلنا مع رقم طلبك الذي يبدأ بـ STK.", refText: "مرحبًا، رقم طلبي هو STK-",
+  newTrip: "رحلة جديدة", newTripText: "المسار والتاريخ والركاب والحقائب. يستغرق ذلك نحو دقيقتين.", openForm: "افتح نموذج الحجز", oldTrip: "رحلة قائمة", oldTripText: "افتحها برقم طلبك الذي يبدأ بـ STK ورقم هاتفك، أو راسلنا مع رقم الطلب.", refText: "مرحبًا، رقم طلبي هو STK-",
 };
 export const ui: Record<Locale, Ui> = { en, ar };
