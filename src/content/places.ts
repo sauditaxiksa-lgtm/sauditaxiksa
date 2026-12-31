@@ -49,6 +49,44 @@ export const places: Place[] = [
   city("qassim", "SA", "Qassim (Buraydah)", "القصيم (بريدة)"),
   city("alkharj", "SA", "Al Kharj", "الخرج"),
   city("kaec", "SA", "KAEC (King Abdullah Economic City)", "مدينة الملك عبدالله الاقتصادية"),
+  city("aljouf", "SA", "Al Jouf (Sakaka)", "الجوف (سكاكا)"),
+  city("arar", "SA", "Arar", "عرعر"),
+  city("rafha", "SA", "Rafha", "رفحاء"),
+  city("turaif", "SA", "Turaif", "طريف"),
+  city("qurayyat", "SA", "Qurayyat", "القريات"),
+  city("hafar", "SA", "Hafar Al Batin", "حفر الباطن"),
+  city("wajh", "SA", "Al Wajh", "الوجه"),
+  city("redsea", "SA", "Red Sea Destination", "وجهة البحر الأحمر"),
+  city("neom", "SA", "NEOM", "نيوم"),
+  city("bisha", "SA", "Bisha", "بيشة"),
+  city("albaha", "SA", "Al Baha", "الباحة"),
+  city("dawadmi", "SA", "Dawadmi", "الدوادمي"),
+  city("wadi", "SA", "Wadi Ad Dawasir", "وادي الدواسر"),
+  city("sharurah", "SA", "Sharurah", "شرورة"),
+  airport("tif", "SA", "Taif Airport (TIF)", "مطار الطائف (TIF)", "taif", "TIF"),
+  airport("ahb", "SA", "Abha Airport (AHB)", "مطار أبها (AHB)", "abha", "AHB"),
+  airport("tuu", "SA", "Tabuk Airport (TUU)", "مطار تبوك (TUU)", "tabuk", "TUU"),
+  airport("elq", "SA", "Qassim Airport (ELQ)", "مطار القصيم (ELQ)", "qassim", "ELQ"),
+  airport("has", "SA", "Hail Airport (HAS)", "مطار حائل (HAS)", "hail", "HAS"),
+  airport("ulh", "SA", "AlUla Airport (ULH)", "مطار العلا (ULH)", "alula", "ULH"),
+  airport("ynb", "SA", "Yanbu Airport (YNB)", "مطار ينبع (YNB)", "yanbu", "YNB"),
+  airport("hof", "SA", "Al Ahsa Airport (HOF)", "مطار الأحساء (HOF)", "alahsa", "HOF"),
+  airport("giz", "SA", "Jazan Airport (GIZ)", "مطار جازان (GIZ)", "jazan", "GIZ"),
+  airport("eam", "SA", "Najran Airport (EAM)", "مطار نجران (EAM)", "najran", "EAM"),
+  airport("ajf", "SA", "Al Jouf Airport (AJF)", "مطار الجوف (AJF)", "aljouf", "AJF"),
+  airport("rae", "SA", "Arar Airport (RAE)", "مطار عرعر (RAE)", "arar", "RAE"),
+  airport("rah", "SA", "Rafha Airport (RAH)", "مطار رفحاء (RAH)", "rafha", "RAH"),
+  airport("tui", "SA", "Turaif Airport (TUI)", "مطار طريف (TUI)", "turaif", "TUI"),
+  airport("ury", "SA", "Qurayyat Airport (URY)", "مطار القريات (URY)", "qurayyat", "URY"),
+  airport("aqi", "SA", "Hafar Al Batin Airport (AQI)", "مطار حفر الباطن (AQI)", "hafar", "AQI"),
+  airport("ejh", "SA", "Al Wajh Airport (EJH)", "مطار الوجه (EJH)", "wajh", "EJH"),
+  airport("rsi", "SA", "Red Sea Airport (RSI)", "مطار البحر الأحمر (RSI)", "redsea", "RSI"),
+  airport("num", "SA", "NEOM Bay Airport (NUM)", "مطار خليج نيوم (NUM)", "neom", "NUM"),
+  airport("bhh", "SA", "Bisha Airport (BHH)", "مطار بيشة (BHH)", "bisha", "BHH"),
+  airport("abt", "SA", "Al Baha Airport (ABT)", "مطار الباحة (ABT)", "albaha", "ABT"),
+  airport("dwd", "SA", "Dawadmi Airport (DWD)", "مطار الدوادمي (DWD)", "dawadmi", "DWD"),
+  airport("wae", "SA", "Wadi Ad Dawasir Airport (WAE)", "مطار وادي الدواسر (WAE)", "wadi", "WAE"),
+  airport("shw", "SA", "Sharurah Airport (SHW)", "مطار شرورة (SHW)", "sharurah", "SHW"),
   city("manama", "BH", "Manama", "المنامة"),
   airport("bah", "BH", "Bahrain Airport (BAH)", "مطار البحرين (BAH)", "manama", "BAH"),
   city("dubai", "AE", "Dubai", "دبي"),
@@ -83,14 +121,31 @@ const edges: [string, string, number][] = [
   ["jeddah", "jazan", 710], ["abha", "najran", 260], ["riyadh", "najran", 950], ["riyadh", "abha", 950],
   ["madinah", "alula", 330], ["alula", "tabuk", 450], ["alula", "hail", 430], ["alula", "yanbu", 370], ["kuwait", "qassim", 620], ["jeddah", "abha", 680],
   ["riyadh", "alkharj", 100], ["jeddah", "kaec", 120], ["kaec", "yanbu", 220], ["kaec", "madinah", 330],
+  // Roads to the towns in `outlying`, measured with OpenStreetMap.
+  ["aljouf", "arar", 165], ["aljouf", "hail", 390], ["aljouf", "tabuk", 475], ["aljouf", "qurayyat", 375], ["arar", "turaif", 245],
+  ["arar", "rafha", 290], ["rafha", "hafar", 285], ["rafha", "hail", 420], ["rafha", "qassim", 510], ["turaif", "qurayyat", 155],
+  ["qurayyat", "tabuk", 520], ["qurayyat", "amman", 190], ["hafar", "kuwait", 250], ["hafar", "qassim", 405], ["hafar", "riyadh", 500],
+  ["hafar", "jubail", 415], ["hafar", "dammam", 485], ["wajh", "redsea", 115], ["wajh", "neom", 240], ["wajh", "tabuk", 345],
+  ["wajh", "alula", 240], ["wajh", "yanbu", 315], ["redsea", "yanbu", 225], ["redsea", "alula", 255], ["redsea", "madinah", 465],
+  ["neom", "tabuk", 175], ["bisha", "albaha", 210], ["bisha", "abha", 255], ["bisha", "wadi", 315], ["bisha", "taif", 425],
+  ["bisha", "riyadh", 705], ["bisha", "najran", 460], ["albaha", "taif", 220], ["albaha", "abha", 330], ["dawadmi", "riyadh", 315],
+  ["dawadmi", "qassim", 260], ["dawadmi", "taif", 570], ["dawadmi", "madinah", 645], ["wadi", "abha", 405], ["wadi", "najran", 420],
+  ["wadi", "riyadh", 615], ["wadi", "taif", 600], ["sharurah", "najran", 340], ["sharurah", "wadi", 535], ["sharurah", "riyadh", 1055],
+  ["neom", "alula", 400], ["dawadmi", "hafar", 510], ["hafar", "alahsa", 570], ["neom", "qurayyat", 635],
+  ["qurayyat", "hail", 655], ["sharurah", "jazan", 660], ["aljouf", "alula", 690], ["dawadmi", "wadi", 700], ["bisha", "dawadmi", 710],
+  ["bisha", "madinah", 750], ["wadi", "madinah", 820], ["qurayyat", "alula", 845],
 ];
 export const roadEdges = edges;
+
+/** Smaller towns, mostly served through their airport. A trip between two larger cities never runs through one of them. */
+export const outlying = new Set(["aljouf", "arar", "rafha", "turaif", "qurayyat", "hafar", "wajh", "redsea", "neom", "bisha", "albaha", "dawadmi", "wadi", "sharurah"]);
 
 /** Shortest path on the road graph. */
 export function findRoute(fromId?: string | null, toId?: string | null) {
   const a = getPlace(fromId)?.node;
   const b = getPlace(toId)?.node;
   if (!a || !b || a === b) return null;
+  const far = outlying.has(a) || outlying.has(b);
   const dist = new Map<string, number>([[a, 0]]);
   const prev = new Map<string, string>();
   const done = new Set<string>();
@@ -102,7 +157,7 @@ export function findRoute(fromId?: string | null, toId?: string | null) {
     done.add(cur);
     for (const [x, y, km] of edges) {
       const next = x === cur ? y : y === cur ? x : null;
-      if (!next || done.has(next)) continue;
+      if (!next || done.has(next) || (!far && outlying.has(next))) continue;
       const d = dist.get(cur)! + km;
       if (d < (dist.get(next) ?? Infinity)) { dist.set(next, d); prev.set(next, cur); }
     }

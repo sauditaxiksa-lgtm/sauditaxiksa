@@ -1,5 +1,7 @@
+import { moreAirports } from "./airports-more";
 import type { Faq } from "./corridors";
 export type Airport = {
+  /** Only the regional airports have one. The main four stand on their own. */ region?: "west" | "north" | "centre" | "south";
   slug: string; code: string; placeId: string; city: string; name: string; title: string; description: string; intro: string;
   sections: { h: string; p: string[] }[]; to: string[]; faqs: Faq[];
 };
@@ -70,4 +72,5 @@ export const airports: Airport[] = [
       { q: "Do you cover shift changes for crews?", a: "Yes, minibuses and small coaches can be arranged privately for one company. Send the crew size and rotation dates in your request." },
     ],
   },
+  ...moreAirports,
 ];

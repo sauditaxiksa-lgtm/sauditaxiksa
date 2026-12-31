@@ -23,7 +23,7 @@ export const sights: Record<string, Sight> = {
   tayma: { photo: "tayma", road: [["madinah", "tabuk"], ["hail", "tabuk"]], minutes: 60,
     en: { name: "Tayma old town", text: "Lanes between palm gardens and the great Haddaj well, in an oasis known since Babylonian times." },
     ar: { name: "تيماء القديمة", text: "أزقة بين بساتين النخيل وبئر هداج الكبيرة، في واحة معروفة منذ زمن البابليين." } },
-  jubbah: { photo: "jubbah", road: [["hail", "sakaka"]], minutes: 90,
+  jubbah: { photo: "jubbah", road: [["hail", "sakaka"], ["hail", "aljouf"]], minutes: 90,
     en: { name: "Jubbah rock art", text: "Carved people, camels and ibex thousands of years old, on a rock ridge in the Nefud sands. A UNESCO site." },
     ar: { name: "نقوش جبة", text: "نقوش لأشخاص وإبل ووعول عمرها آلاف السنين على جبل وسط رمال النفود، ضمن قائمة اليونسكو." } },
   petra: { photo: "petra", road: [["tabuk", "amman"]], minutes: 240, detour: true,

@@ -143,12 +143,12 @@ export function LocationView({ locale, slug }: P) {
 }
 
 export function AirportView({ locale, slug }: P) {
-  const t = ui[locale], a = content[locale].airport(slug);
+  const t = ui[locale], a = content[locale].airport(slug), photo = airportPhoto[slug];
   if (!a) notFound();
   const book = href(locale, `/book?from=${a.placeId}`);
   return (
     <>
-      <PageHead locale={locale} photo={airportPhoto[a.slug]} crumbs={[[pages[locale].airports.crumb, "/airport-transfers/"], [a.city, `/airport-transfers/${slug}/`]]} title={t.airH1(a.city)} intro={a.intro}>
+      <PageHead locale={locale} photo={photo} aside={photo ? undefined : <RouteMap from={a.placeId} to={a.to[0]} locale={locale} label={t.mapOf(`${a.city} - ${placeName(a.to[0], locale)}`)} className="h-auto w-full" />} crumbs={[[pages[locale].airports.crumb, "/airport-transfers/"], [a.city, `/airport-transfers/${slug}/`]]} title={t.airH1(a.city)} intro={a.intro}>
         <p className="mt-4 text-white/85">{a.name} ({a.code})</p>
         <PriceButton locale={locale} to={book} />
       </PageHead>

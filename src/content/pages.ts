@@ -67,7 +67,7 @@ const pagesEn: Record<PageKey, PageText> = {
           { q: "Do you cover Oman?", a: "No. Our coverage is Saudi Arabia, Bahrain, the UAE, Qatar, Kuwait and Jordan." },
         ],
     cta: ["Check your corridor","We confirm the permit first, then the price."], },
-  airports: { title: "Saudi airport taxi and city-to-city transfers", description: "Private car from Jeddah, Riyadh, Madinah or Dammam Airport to another city, the Gulf or Jordan. No rides within the airport's own city.", crumb: "Airport transfers", h1: "Airport taxi to other cities in Saudi Arabia", intro: "You land in one city and your trip ends in another. Give us the flight number and the address, and the pickup is planned around when you actually land.",
+  airports: { title: "Saudi airport taxi and city-to-city transfers", description: "Private car from all 28 Saudi passenger airports, Jeddah and Riyadh included, to another city, the Gulf or Jordan. No rides within the airport's city.", crumb: "Airport transfers", h1: "Airport taxi to other cities in Saudi Arabia", intro: "You land in one city and your trip ends in another. Give us the flight number and the address, and the pickup is planned around when you actually land.",
     sections: [
           { h: "Arrivals", p: ["Add the flight number. After you accept the quote, we send the driver's details and the meeting point. Passport control can take well over an hour at busy times, so your quote states how much waiting is included."] },
           { h: "Departures", p: ["We suggest a pickup time from your flight, the distance and the hour of day. If a border lies between you and the airport, that time grows a lot, and we will say so."] },

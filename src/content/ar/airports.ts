@@ -1,3 +1,4 @@
+import { moreAirportsAr } from "./airports-more";
 import type { AirportAr } from "./types";
 
 export const airportsAr: Record<string, AirportAr> = {
@@ -50,4 +51,5 @@ export const airportsAr: Record<string, AirportAr> = {
       ["هل توصلون إلى مدينة الدمام أو الخبر؟", "لا، نعدها رحلات داخلية. استخدم سيارة أجرة المطار أو تطبيقًا. ويمكن لسكان الخبر حجزنا إلى البحرين والرياض ومدن أخرى."],
       ["هل تغطون تبديل ورديات الأطقم؟", "نعم، يمكن ترتيب ميني باصات وحافلات صغيرة خاصة بشركة واحدة. أرسل عدد الأفراد وتواريخ التناوب في طلبك."],
     ] },
+  ...moreAirportsAr,
 };

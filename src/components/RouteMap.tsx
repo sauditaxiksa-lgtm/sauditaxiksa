@@ -1,18 +1,20 @@
 import { bends, landSaudi, landServed, mapSize, nodes } from "@/content/map-data";
-import { findRoute, getPlace, placeName, places, roadEdges, type Locale } from "@/content/places";
+import { findRoute, getPlace, outlying, placeName, places, roadEdges, type Locale } from "@/content/places";
 
 const segment = (a: string, b: string) => {
   const fwd = bends[`${a}-${b}`], back = bends[`${b}-${a}`];
   return [nodes[a], ...(fwd ?? (back ? [...back].reverse() : [])), nodes[b]];
 };
 const line = (pts: [number, number][]) => "M" + pts.map((p) => p.join(" ")).join("L");
-const network = roadEdges.map(([a, b]) => line(segment(a, b))).join("");
+const network = roadEdges.filter((e) => !outlying.has(e[0]) && !outlying.has(e[1])).map(([a, b]) => line(segment(a, b))).join("");
 
 type Side = "l" | "r" | "t" | "b";
 /** Always-visible labels. The selected start and end are labelled as well. */
 const labels: [string, Side][] = [
   ["amman", "r"], ["tabuk", "l"], ["madinah", "l"], ["jeddah", "l"], ["riyadh", "b"], ["kuwait", "r"], ["manama", "r"], ["doha", "r"], ["dubai", "r"], ["abha", "l"], ["hail", "t"],
 ];
+/** Where the name of a smaller town goes, away from its neighbours. */
+const outlyingSide: Record<string, Side> = { aljouf: "b", turaif: "r", qurayyat: "b", hafar: "l", wajh: "l", redsea: "r", neom: "b", bisha: "b", albaha: "l", dawadmi: "l", wadi: "r", sharurah: "b" };
 const spot: Record<Side, [number, number, "start" | "middle" | "end"]> = { l: [-11, 5, "end"], r: [11, 5, "start"], t: [0, -12, "middle"], b: [0, 24, "middle"] };
 
 export function RouteMap({ from, to, cities, locale, label, className }: { from?: string; to?: string; /** A trip through several cities, instead of from and to. */ cities?: string[]; locale: Locale; label: string; className?: string }) {
@@ -21,12 +23,15 @@ export function RouteMap({ from, to, cities, locale, label, className }: { from?
   const a = getPlace(from)?.node, b = getPlace(to)?.node;
   const path = route ? routes.map((r) => line(r!.path.slice(1).flatMap((n, i) => segment(r!.path[i], n).slice(i ? 1 : 0)))).join("") : "";
   const shown = new Map(labels);
-  if (route) for (const n of ends) if (!shown.has(n)) shown.set(n, n === "abudhabi" ? "b" : n === "makkah" || n === "taif" ? "r" : n === "alkharj" ? "b" : "t");
+  if (route) for (const n of ends) if (!shown.has(n)) shown.set(n, n === "abudhabi" ? "b" : n === "makkah" || n === "taif" ? "r" : n === "alkharj" ? "b" : outlyingSide[n] ?? "t");
   if (ends.includes("alkharj") && route) shown.set("riyadh", "t");
+  if (route && (ends.includes("turaif") || ends.includes("qurayyat"))) shown.set("amman", ends.includes("turaif") ? "b" : "r");
+  if (route && ends.includes("redsea") && ends.includes("yanbu")) shown.set("yanbu", "r");
+  if (route && ends.includes("neom")) shown.set("tabuk", "r");
   // Neighbours whose names would sit on top of each other
   if (a === "dammam" || b === "dammam" || a === "khobar" || b === "khobar") if (a !== "manama" && b !== "manama") shown.delete("manama");
   if (cities && (ends.includes("khobar") || ends.includes("dammam")) && !ends.includes("manama")) shown.delete("manama");
-  const cityNodes = places.filter((p) => !p.airport).map((p) => p.id);
+  const cityNodes = places.filter((p) => !p.airport && !outlying.has(p.id)).map((p) => p.id);
 
   return (
     <svg viewBox={`0 0 ${mapSize.w} ${mapSize.h}`} role="img" aria-label={label} className={className} direction="ltr">

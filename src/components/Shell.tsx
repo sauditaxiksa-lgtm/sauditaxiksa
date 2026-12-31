@@ -15,6 +15,9 @@ import { href } from "@/lib/links";
 import { site, waLink } from "@/lib/site";
 import { Header, type NavGroup } from "./Header";
 
+/** The airports named in the menus. The others are one tap away on the airports page. */
+const busy = (a: { slug: string }) => ["jeddah", "riyadh", "madinah", "dammam", "taif", "abha", "tabuk", "alula"].includes(a.slug);
+
 function navFor(locale: Locale): NavGroup[] {
   const t = dicts[locale].nav, c = content[locale], to = (p: string) => href(locale, p);
   const popular = ["riyadh", "jeddah", "makkah", "madinah", "dammam", "bahrain", "dubai", "doha", "kuwait"];
@@ -23,7 +26,7 @@ function navFor(locale: Locale): NavGroup[] {
     { label: t.locations, href: to("/locations"), items: [...popular.map((s) => ({ label: c.location(s)!.name, href: to(`/locations/${s}`) })), { label: ui[locale].allLoc, href: to("/locations") }, { label: pages[locale].guides.crumb, href: to("/guides") }] },
     { label: t.routes, href: to("/routes"), items: [{ label: planner[locale].link, href: to("/trip-planner") }, { label: pages[locale].multi.crumb, href: to("/multi-city-trip") }, { label: pages[locale].tours.crumb, href: to("/tours") }, { label: planner[locale].all, href: to("/routes") }] },
     { label: t.crossBorder, href: to("/cross-border"), items: c.corridors.map((x) => ({ label: x.name, href: to(`/cross-border/${x.slug}`) })) },
-    { label: t.airports, href: to("/airport-transfers"), items: c.airports.map((a) => ({ label: `${a.city} (${a.code})`, href: to(`/airport-transfers/${a.slug}`) })) },
+    { label: t.airports, href: to("/airport-transfers"), items: [...c.airports.filter(busy).map((a) => ({ label: `${a.city} (${a.code})`, href: to(`/airport-transfers/${a.slug}`) })), { label: ui[locale].allAirports, href: to("/airport-transfers") }] },
     { label: t.vehicles, href: to("/vehicles"), items: [...c.vehiclePages.map((v) => ({ label: getVehicle(v.id)![locale], href: to(`/vehicles/${v.slug}`) })), { label: pages[locale].compare.crumb, href: to("/compare-vehicles") }] },
   ];
 }
@@ -49,7 +52,8 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
             {content[locale].corridors.map((c) => <li key={c.slug}><Link className={a} href={href(locale, `/cross-border/${c.slug}`)}>{c.name}</Link></li>)}
           </FooterCol>
           <FooterCol h={t.nav.airports} col={col}>
-            {content[locale].airports.map((x) => <li key={x.slug}><Link className={a} href={href(locale, `/airport-transfers/${x.slug}`)}>{ui[locale].airport(x.city)}</Link></li>)}
+            {content[locale].airports.filter(busy).map((x) => <li key={x.slug}><Link className={a} href={href(locale, `/airport-transfers/${x.slug}`)}>{ui[locale].airport(x.city)}</Link></li>)}
+            <li><Link className={a} href={href(locale, "/airport-transfers")}>{ui[locale].allAirports}</Link></li>
           </FooterCol>
           <FooterCol h={f.company} col={col}>
             {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [pages[locale].myBooking.crumb, "/my-booking"], [pages[locale].business.crumb, "/business"], [explore[locale].saved, "/saved"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [pages[locale].safety.crumb, "/safety"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [pages[locale].accessibility.crumb, "/accessibility"], [f.photos, "/photo-credits"]].map(([l, h]) => (

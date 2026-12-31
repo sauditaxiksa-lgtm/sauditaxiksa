@@ -146,9 +146,9 @@ export function AirportsView({ locale }: P) {
         <section>
           <h2 className="h-section mb-6">{t.saAirports}</h2>
           <ul className="grid gap-4 sm:grid-cols-2">
-            {content[locale].airports.map((a) => (
+            {content[locale].airports.filter((a) => !a.region).map((a) => (
               <li key={a.slug}><Link href={href(locale, `/airport-transfers/${a.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line hover:border-brand">
-                <Photo id={airportPhoto[a.slug]} locale={locale} decorative sizes="(min-width: 40rem) 36rem, 100vw" className="h-48" />
+                <Photo id={airportPhoto[a.slug]!} locale={locale} decorative sizes="(min-width: 40rem) 36rem, 100vw" className="h-48" />
                 <span className="flex gap-6 p-6">
                   <span className="text-4xl font-medium text-brand">{a.code}</span>
                   <span><span className="block text-xl font-medium group-hover:underline">{a.city}</span><span className="text-soft">{a.intro}</span></span>
@@ -156,6 +156,25 @@ export function AirportsView({ locale }: P) {
               </Link></li>
             ))}
           </ul>
+        </section>
+        <section>
+          <h2 className="h-section">{t.regionH}</h2>
+          <p className="mt-2 max-w-[62ch] text-soft">{t.regionText}</p>
+          <div className="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            {(["west", "north", "south", "centre"] as const).map((r) => (
+              <div key={r}>
+                <h3 className="border-b-2 border-brand pb-3 text-xl">{t.regions[r]}</h3>
+                <ul>
+                  {content[locale].airports.filter((a) => a.region === r).map((a) => (
+                    <li key={a.slug} className="border-b border-line"><Link href={href(locale, `/airport-transfers/${a.slug}`)} className="group flex items-baseline gap-5 py-3">
+                      <span className="w-14 shrink-0 text-xl font-medium text-brand">{a.code}</span>
+                      <span><span className="block text-lg font-medium group-hover:underline">{t.airport(a.city)}</span>{a.name !== t.airport(a.city) && <span className="block text-soft">{a.name}</span>}</span>
+                    </Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
         <section>
           <h2 className="h-section">{t.otherAirports}</h2>

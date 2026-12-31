@@ -1,4 +1,7 @@
 import type { StaticImageData } from "next/image";
+import abhaAirport from "@/images/abha-airport.jpg";
+import joufAirport from "@/images/jouf-airport.jpg";
+import wajh from "@/images/wajh.jpg";
 import riyadh from "@/images/riyadh.jpg";
 import jeddah from "@/images/jeddah.jpg";
 import makkah from "@/images/makkah.jpg";
@@ -59,6 +62,12 @@ import boulevard from "@/images/boulevard.jpg";
 /** Every photo needs its author and licence here: most licences require the credit, which /photo-credits shows. */
 export type Photo = { src: StaticImageData; en: string; ar: string; title: string; by: string; licence: string; licenceUrl: string; page: string };
 export const photos = {
+  "abha-airport": { src: abhaAirport, en: "The front of the terminal at Abha Airport", ar: "واجهة صالة مطار أبها",
+    title: "Abha International Airport", by: "Clemens Schmillen", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Abha_International_Airport.jpg" },
+  "jouf-airport": { src: joufAirport, en: "The terminal and control tower of Al Jouf Airport", ar: "صالة مطار الجوف وبرج المراقبة",
+    title: "Al Jouf Airport Terminal (Dec 2017)", by: "Hamza Izourane", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Al_Jouf_Airport_Terminal_(Dec_2017).jpg" },
+  "wajh": { src: wajh, en: "The seafront road and palms in Al Wajh", ar: "الطريق البحري والنخيل في الوجه",
+    title: "Al Wajh Beach", by: "Yasser.Bakhsh", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Al_Wajh_Beach.jpg" },
   "kharj": { src: kharj, en: "Al Kharj water tower above the road", ar: "برج مياه الخرج فوق الطريق",
     title: "Al Kharj Water Tower", by: "Slayym", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Al_Kharj_Water_Tower.jpg" },
   "kaec": { src: kaec, en: "The waterfront of King Abdullah Economic City", ar: "الواجهة البحرية في مدينة الملك عبدالله الاقتصادية",
@@ -184,4 +193,8 @@ export const routePhoto = (slug: string, to: string): PhotoId => routeSpecial[sl
 export const corridorPhoto: Record<string, PhotoId> = {
   "saudi-bahrain": "causeway", "saudi-uae": "dubai", "saudi-qatar": "doha", "saudi-kuwait": "kuwait", "saudi-jordan": "amman", "gcc-to-gcc": "bahrain",
 };
-export const airportPhoto: Record<string, PhotoId> = { jeddah: "jeddah-airport", riyadh: "riyadh-airport", madinah: "madinah", dammam: "dammam-airport" };
+/** Airports without a true picture of the place are missing here, and their page shows our road map instead. */
+export const airportPhoto: Partial<Record<string, PhotoId>> = {
+  jeddah: "jeddah-airport", riyadh: "riyadh-airport", madinah: "madinah", dammam: "dammam-airport", taif: "taif", abha: "abha-airport", qassim: "qassim", hail: "hail", alula: "alula",
+  yanbu: "yanbu", "al-ahsa": "alahsa", jazan: "jazan", najran: "najran", "al-jouf": "jouf-airport", "al-wajh": "wajh", "al-baha": "theeain",
+};

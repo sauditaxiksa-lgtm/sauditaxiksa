@@ -35,7 +35,9 @@ export function relatedTo(kind: "airport" | "city" | "service" | "tour", slug: s
   const guide = (id: string) => { const g = guideFor(node(id)); if (g) want.push(`/guides/${g.slug}/`); };
   const border = (id: string) => c.corridors.filter((x) => x.from === node(id) || x.to === node(id)).slice(0, 2).forEach((x) => want.push(`/cross-border/${x.slug}/`));
   if (kind === "service") want.push(...(forService[slug] ?? []));
-  if (kind === "airport") { const id = c.airport(slug)!.placeId; city(id); guide(id); trips(id); border(id); }
+  if (kind === "airport") { const id = c.airport(slug)!.placeId; city(id); guide(id); trips(id); border(id);
+    // Small airports have none of these, so the cities people drive on to fill the row.
+    if (want.length < 4) c.airport(slug)!.to.forEach(city); }
   if (kind === "city") { const id = c.location(slug)!.placeId; guide(id); trips(id); c.airports.filter((a) => node(a.placeId) === id).forEach((a) => want.push(`/airport-transfers/${a.slug}/`)); border(id); want.push(...(nextDoor[id] ?? []));
     // Smaller cities have no guide or tour, so their own route pages fill the row.
     if (want.length < 4) want.push(...c.routes.filter((r) => node(r.from) === id || node(r.to) === id).map((r) => `/routes/${r.slug}/`)); }

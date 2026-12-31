@@ -12,11 +12,11 @@ export type Known = Record<string, { hours: [number, number]; slug: string; cros
 const borderRoads: Record<string, CrossingId[]> = {
   "khobar-manama": ["causeway"], "jubail-kuwait": ["khafji"], "riyadh-kuwait": ["ruqi"], "qassim-kuwait": ["ruqi"],
   "riyadh-doha": ["salwa"], "alahsa-doha": ["salwa"], "khobar-doha": ["salwa"], "doha-abudhabi": ["salwa", "batha"],
-  "riyadh-abudhabi": ["batha"], "alahsa-abudhabi": ["batha"], "khobar-abudhabi": ["batha"], "tabuk-amman": ["ammar"], "sakaka-amman": ["haditha"],
+  "riyadh-abudhabi": ["batha"], "alahsa-abudhabi": ["batha"], "khobar-abudhabi": ["batha"], "tabuk-amman": ["ammar"], "sakaka-amman": ["haditha"], "qurayyat-amman": ["haditha"], "hafar-kuwait": ["ruqi"],
 };
 const crossingsOn = (a: string, b: string) => borderRoads[`${a}-${b}`] ?? [...(borderRoads[`${b}-${a}`] ?? [])].reverse();
 
-const mountain = new Set(["taif-abha", "abha-jazan", "abha-najran"]);
+const mountain = new Set(["taif-abha", "abha-jazan", "abha-najran", "albaha-abha", "wajh-alula", "redsea-alula"]);
 const kmOf = (a: string, b: string) => roadEdges.find(([x, y]) => (x === a && y === b) || (x === b && y === a))![2];
 const half = (n: number) => Math.max(0.5, Math.round(n * 2) / 2);
 
