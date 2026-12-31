@@ -17,6 +17,12 @@ const forService: Record<string, string[]> = {
   "return-and-multi-stop": ["/multi-city-trip/", "/tours/riyadh-to-alula/", "/tours/bahrain-weekend/", "/services/intercity/"],
 };
 
+/** Cities without an airport page, guide or tour of their own, and the pages next door that serve them. */
+const nextDoor: Record<string, string[]> = {
+  khobar: ["/airport-transfers/dammam/", "/cross-border/saudi-bahrain/", "/guides/bahrain/"], jubail: ["/airport-transfers/dammam/", "/locations/dammam/", "/cross-border/saudi-kuwait/"],
+  alahsa: ["/airport-transfers/dammam/", "/cross-border/saudi-qatar/"], najran: ["/guides/abha/", "/locations/abha/", "/locations/jazan/"],
+};
+
 /** Up to four pages of our own that a reader of this one is likely to need next. */
 export function relatedTo(kind: "airport" | "city" | "service" | "tour", slug: string, locale: Locale): Entry[] {
   const c = content[locale], node = (id: string) => getPlace(id)!.node, want: string[] = [];
@@ -26,7 +32,9 @@ export function relatedTo(kind: "airport" | "city" | "service" | "tour", slug: s
   const border = (id: string) => c.corridors.filter((x) => x.from === node(id) || x.to === node(id)).slice(0, 2).forEach((x) => want.push(`/cross-border/${x.slug}/`));
   if (kind === "service") want.push(...(forService[slug] ?? []));
   if (kind === "airport") { const id = c.airport(slug)!.placeId; city(id); guide(id); trips(id); border(id); }
-  if (kind === "city") { const id = c.location(slug)!.placeId; guide(id); trips(id); c.airports.filter((a) => node(a.placeId) === id).forEach((a) => want.push(`/airport-transfers/${a.slug}/`)); border(id); }
+  if (kind === "city") { const id = c.location(slug)!.placeId; guide(id); trips(id); c.airports.filter((a) => node(a.placeId) === id).forEach((a) => want.push(`/airport-transfers/${a.slug}/`)); border(id); want.push(...(nextDoor[id] ?? []));
+    // Smaller cities have no guide or tour, so their own route pages fill the row.
+    if (want.length < 4) want.push(...c.routes.filter((r) => node(r.from) === id || node(r.to) === id).map((r) => `/routes/${r.slug}/`)); }
   if (kind === "tour") { const t = tours.find((x) => x.slug === slug)!; [...new Set([...t.via, t.start].map(node))].forEach(city); }
   const index = searchIndex(locale);
   // The words used for matching stay on the server.

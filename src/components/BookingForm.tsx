@@ -26,7 +26,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
   const [to, setTo] = useState(tooClose(initial.from, initial.to) ? "" : getPlace(initial.to)?.id ?? "");
   const [date, setDate] = useState(initial.date ?? "");
   const [vehicle, setVehicle] = useState<VehicleId | "any">(getVehicle(initial.vehicle)?.id ?? "any");
-  const [time, setTime] = useState(initial.time ?? ""), [other, setOther] = useState(false);
+  const [time, setTime] = useState(initial.time ?? ""), [other, setOther] = useState(false), [second, setSecond] = useState(false);
   const [returnDate, setReturnDate] = useState("");
   const [picked, setPicked] = useState<string[]>(() => (initial.stops ?? "").split(".").filter(Boolean).slice(0, MAX_STOPS));
   const stops = stopsFor(from, to), chosen = picked.filter((x) => stops.includes(x)), st = stopText[locale];
@@ -97,6 +97,8 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             {row("to", f.to, <select {...attrs("to")} value={to} onChange={(e) => setTo(e.target.value)}><PlaceOptions locale={locale} placeholder={f.choose} from={from} /></select>)}
             {row("fromDetail", f.fromDetail, <input {...attrs("fromDetail")} maxLength={200} />, { optional: true })}
             {row("toDetail", f.toDetail, <input {...attrs("toDetail")} maxLength={200} />, { optional: true })}
+            {second ? row("secondPickup", f.pickup2, <input {...attrs("secondPickup", true)} maxLength={200} autoFocus />, { optional: true, hint: f.pickup2Hint, wide: true })
+              : <p className="sm:col-span-2"><button type="button" onClick={() => setSecond(true)} className="link min-h-11 cursor-pointer">{f.addPickup}</button></p>}
             {row("date", f.date, <input {...attrs("date")} type="date" min={today} value={date} onChange={(e) => {
               const d = e.target.value;
               // A plan has a set length, so its last day follows the first until the customer picks another.

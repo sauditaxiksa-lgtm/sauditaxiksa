@@ -112,6 +112,11 @@ const schema = [
     text TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS trip_messages_booking ON trip_messages(booking_id)`,
+  // A second address in the starting city, when a group is collected from two places.
+  `CREATE TABLE IF NOT EXISTS booking_pickups (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    second_pickup TEXT NOT NULL
+  )`,
   // The exact place where the driver waits, set by the office.
   `CREATE TABLE IF NOT EXISTS trip_meeting (
     booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),

@@ -53,7 +53,7 @@ export async function submitBooking(_: FormState, form: FormData): Promise<FormS
     if (form.get("website")) return { problem: "failed" };
     if (!(await underLimit(`book:${clientKey(await headers())}`, 8, 60))) return { problem: "limited" };
     const d = parsed.data, can = stopsFor(d.from, d.to);
-    const b = await createBooking(d, { traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
+    const b = await createBooking(d, { secondPickup: String(form.get("secondPickup") ?? "").trim().slice(0, 200), traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
     token = b.token;
     await Promise.all([notifyCustomer(b), notifyOffice(b, "New request")]);
   } catch (e) {
