@@ -28,6 +28,6 @@ export function calendarFile(b: Booking) {
       `SUMMARY:${esc(`SaudiTaxiKSA ${routeLabel(b, b.locale)}${id === "back" ? ` (${t.returnTrip})` : ""}`)}`, place && `LOCATION:${esc(place)}`, `DESCRIPTION:${esc(`${t.ref} ${b.ref}\n${tripUrl(b)}`)}`,
       "BEGIN:VALARM", "TRIGGER:-PT3H", "ACTION:DISPLAY", `DESCRIPTION:${esc(b.ref)}`, "END:VALARM", "END:VEVENT"];
   };
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SaudiTaxiKSA//Trip//EN", "METHOD:PUBLISH", ...event("out", b.date, b.time, b.from_id, b.from_detail),
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SaudiTaxiKSA//Trip//EN", "METHOD:PUBLISH", ...event("out", b.date, b.time, b.from_id, b.meeting_place || b.from_detail),
     ...(b.trip_type === "return" ? event("back", b.return_date, b.return_time, b.to_id, b.to_detail) : []), "END:VCALENDAR"].filter(Boolean).map((l) => fold(l as string)).join("\r\n") + "\r\n";
 }

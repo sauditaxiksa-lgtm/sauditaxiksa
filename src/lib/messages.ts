@@ -16,9 +16,11 @@ export const vehicleLabel = (id: string, locale: "en" | "ar" = "en") =>
   getVehicle(id)?.[locale] ?? (locale === "ar" ? "حسب اقتراحكم" : "Recommend one for me");
 export const money = (n: number, cur: string) => `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${cur}`;
 
+export const meetingLine = (b: Booking) => (b.meeting_place ? `${b.locale === "ar" ? "مكان اللقاء" : "Meeting point"}: ${b.meeting_place}${b.meeting_map ? `\n${b.meeting_map}` : ""}` : "");
+
 /** Text for the message that matches the booking's current status, in the customer's language. */
 export function statusMessage(b: Booking): { subject: string; body: string } | null {
-  const ar = b.locale === "ar", url = tripUrl(b), route = routeLabel(b, b.locale), when = `${b.date} ${b.time}`;
+  const ar = b.locale === "ar", url = tripUrl(b), route = routeLabel(b, b.locale), when = `${b.date} ${b.time}`, meeting = b.meeting_place ? `${meetingLine(b)}\n` : "";
   const price = b.quote_amount != null ? money(b.quote_amount, b.quote_currency) : "";
   switch (b.status) {
     case "new":
@@ -35,8 +37,8 @@ export function statusMessage(b: Booking): { subject: string; body: string } | n
         : { subject: `Your trip ${b.ref} is confirmed`, body: `Thank you ${b.name}. Trip ${b.ref} (${route}, ${when}) is confirmed at ${price}.\nWe will send the driver's name and plate number before pickup.\n${url}` };
     case "assigned":
       return ar
-        ? { subject: `بيانات السائق لرحلتك ${b.ref}`, body: `مرحبًا ${b.name}، بيانات رحلتك ${b.ref} بتاريخ ${when}:\nالسائق: ${b.driver_name}، ${b.driver_phone}\nالسيارة: ${b.vehicle_model}، اللوحة ${b.plate}\n${url}` }
-        : { subject: `Driver details for ${b.ref}`, body: `Hello ${b.name}, here are the details for ${b.ref} on ${when}:\nDriver: ${b.driver_name}, ${b.driver_phone}\nVehicle: ${b.vehicle_model}, plate ${b.plate}\n${url}` };
+        ? { subject: `بيانات السائق لرحلتك ${b.ref}`, body: `مرحبًا ${b.name}، بيانات رحلتك ${b.ref} بتاريخ ${when}:\nالسائق: ${b.driver_name}، ${b.driver_phone}\nالسيارة: ${b.vehicle_model}، اللوحة ${b.plate}\n${meeting}${url}` }
+        : { subject: `Driver details for ${b.ref}`, body: `Hello ${b.name}, here are the details for ${b.ref} on ${when}:\nDriver: ${b.driver_name}, ${b.driver_phone}\nVehicle: ${b.vehicle_model}, plate ${b.plate}\n${meeting}${url}` };
     case "completed":
       return ar
         ? { subject: `شكرًا لسفرك معنا ${b.ref}`, body: `شكرًا ${b.name}. نأمل أن تكون رحلتك ${route} مريحة.\nأخبرنا وأخبر المسافرين الآخرين برأيك. تجد نموذج التقييم والإيصال هنا: ${url}` }

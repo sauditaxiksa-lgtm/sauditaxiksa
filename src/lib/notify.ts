@@ -1,7 +1,7 @@
 import "server-only";
 import { addEvent, type Booking } from "./bookings";
 import { href } from "./links";
-import { extraLines, routeLabel, statusMessage, tripUrl } from "./messages";
+import { extraLines, meetingLine, routeLabel, statusMessage, tripUrl } from "./messages";
 import { site } from "./site";
 
 /** Every email leaves from, and is answered to, the company address. Cloudflare forwards what arrives there to the office inbox. */
@@ -69,6 +69,9 @@ export async function notifyCustomer(b: Booking) {
 /** An answer written by the office. */
 export const replyToCustomer = (b: Booking, text: string) =>
   toCustomer(b, b.locale === "ar" ? `بخصوص طلبك ${b.ref}` : `About your request ${b.ref}`, text, `Email sent to the customer: ${text}`);
+
+export const sendMeeting = (b: Booking) =>
+  toCustomer(b, b.locale === "ar" ? `مكان لقاء السائق لرحلتك ${b.ref}` : `Where to meet the driver, ${b.ref}`, meetingLine(b), `Email sent: meeting point`);
 
 /** An alert that belongs to no booking. */
 export async function alertOffice(what: string, text: string, path: string) {

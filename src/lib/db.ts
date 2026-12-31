@@ -104,6 +104,20 @@ const schema = [
     traveller_name TEXT NOT NULL,
     traveller_phone TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS trip_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    booking_id INTEGER NOT NULL REFERENCES bookings(id),
+    at TEXT NOT NULL,
+    sender TEXT NOT NULL,
+    text TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS trip_messages_booking ON trip_messages(booking_id)`,
+  // The exact place where the driver waits, set by the office.
+  `CREATE TABLE IF NOT EXISTS trip_meeting (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    meeting_place TEXT NOT NULL,
+    meeting_map TEXT NOT NULL DEFAULT ''
+  )`,
   `CREATE TABLE IF NOT EXISTS questions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     about TEXT NOT NULL DEFAULT '',

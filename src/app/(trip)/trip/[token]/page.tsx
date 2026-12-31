@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Messages } from "@/components/Messages";
 import { ManageTrip } from "@/components/ManageTrip";
 import { DraftSent } from "@/components/Resume";
 import { TripChecklist } from "@/components/TripChecklist";
 import { ReviewBox } from "@/components/ReviewBox";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { tripDict } from "@/content/trip-dict";
-import { acceptQuote } from "@/lib/actions";
+import { acceptQuote, sendMessage } from "@/lib/actions";
 import { serviceOpen } from "@/content/launch";
 import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBookingByToken } from "@/lib/bookings";
@@ -15,6 +16,8 @@ import { money, routeLabel } from "@/lib/messages";
 import { checklist } from "@/lib/checklist";
 import { refundNote } from "@/lib/refund";
 import { getReviewFor } from "@/lib/reviews";
+import { customerEmailReady } from "@/lib/notify";
+import { getMessages } from "@/lib/trip-messages";
 import { site, waLink } from "@/lib/site";
 
 export default async function Page({ params, searchParams }: PageProps<"/trip/[token]">) {
@@ -23,6 +26,7 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
   const t = tripDict[b.locale], review = b.status === "completed" ? await getReviewFor(b.id) : null, q = await searchParams, invalid = q.review === "invalid";
   const expired = b.status === "quoted" && b.quote_valid_until < todayInRiyadh();
   const showDriver = b.status === "assigned" || b.status === "completed";
+  const chat = await getMessages(b.id), said = q.message === "sent" || q.message === "invalid" || q.message === "limited" ? q.message : null;
   return (
     <div className="wrap grid items-start gap-12 py-12 lg:grid-cols-[1.2fr_1fr]">
       <div>
@@ -48,10 +52,21 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
           </section>
         )}
         {showDriver && <section className="mt-8"><Facts items={[[t.driver, b.driver_name], [t.phone, b.driver_phone, true], [t.vehicle, b.vehicle_model], [t.plate, b.plate, true]]} /></section>}
+        {b.meeting_place && ["confirmed", "assigned"].includes(b.status) && <section className="mt-8 rounded-xl border-2 border-brand p-6"><h2 className="text-xl">{t.meet.h}</h2><p dir="auto" className="mt-2 text-lg">{b.meeting_place}</p>{b.meeting_map && <a className="btn btn-line mt-4" href={b.meeting_map} target="_blank" rel="noopener noreferrer">{t.meet.map}</a>}</section>}
         {b.status === "completed" && <ReviewBox b={b} review={review} invalid={invalid} />}
         {!["completed", "cancelled"].includes(b.status) && <TripChecklist id={b.ref} items={checklist(b)} locale={b.locale} />}
         <DraftSent />
         <ManageTrip b={b} result={typeof q.manage === "string" ? q.manage : undefined} />
+        <section id="messages" className="mt-10 scroll-mt-24">
+          <h2 className="text-2xl">{t.chat.h}</h2>
+          <div className="mt-4">{chat.length ? <Messages list={chat} mine="customer" names={{ customer: t.chat.you, office: t.chat.us }} locale={b.locale} /> : <p className="text-soft">{b.email && customerEmailReady() ? t.chat.emptyMail : t.chat.empty}</p>}</div>
+          {said && <p role="status" className={`mt-4 font-medium ${said === "sent" ? "text-brand" : "text-alert"}`}>{t.chat[said]}</p>}
+          <form action={sendMessage} className="mt-5 grid gap-3">
+            <input type="hidden" name="token" value={b.token} />
+            <div><label className="label" htmlFor="c-text">{t.chat.label}</label><textarea id="c-text" name="text" required minLength={2} maxLength={1000} rows={3} dir="auto" className="field" /></div>
+            <button className="btn btn-blue justify-self-start">{t.chat.send}</button>
+          </form>
+        </section>
         {site.whatsapp && <a className="btn btn-line mt-8" href={waLink(`${b.ref}: `)}>{t.wa}</a>}
       </div>
       <section>

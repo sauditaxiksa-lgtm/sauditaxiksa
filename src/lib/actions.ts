@@ -2,6 +2,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { tripDict } from "@/content/trip-dict";
 import { companyText, enquiryKinds } from "@/content/company";
 import { serviceOpen } from "@/content/launch";
 import { isCrossBorder, tooClose } from "@/content/places";
@@ -20,6 +21,7 @@ import { money } from "./messages";
 import { canCancel, refundOpen } from "./refund";
 import { findPlan } from "./trip-plan";
 import { topic } from "./topics";
+import { addMessage } from "./trip-messages";
 
 export type FormState = { errors?: Record<string, string>; problem?: "failed" | "limited" } | null;
 
@@ -144,8 +146,20 @@ export async function askChange(form: FormData) {
   if (text.length < 5 || text.length > 1000 || ["completed", "cancelled"].includes(b.status)) return back("invalid");
   if (!(await underLimit(`change:${b.id}`, 5, 60))) return back("limited");
   await addEvent(b.id, "customer", `Asks for a change: ${text}`);
+  await addMessage(b.id, "customer", `${tripDict[b.locale].chat.change}:\n${text}`);
   await notifyOffice(b, `Change request: ${text}`);
   back("changed");
+}
+
+export async function sendMessage(form: FormData) {
+  const b = await getBookingByToken(String(form.get("token") ?? ""));
+  if (!b) redirect("/");
+  const back = (x: string): never => redirect(`/trip/${b.token}/?message=${x}#messages`), text = String(form.get("text") ?? "").trim().replace(/\r\n/g, "\n");
+  if (text.length < 2 || text.length > 1000) return back("invalid");
+  if (!(await underLimit(`message:${b.id}`, 10, 60))) return back("limited");
+  await addMessage(b.id, "customer", text);
+  await notifyOffice(b, `New message from the customer: ${text}`);
+  back("sent");
 }
 
 export async function cancelTrip(form: FormData) {

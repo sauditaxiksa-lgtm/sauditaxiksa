@@ -1,15 +1,17 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AdminBar } from "@/components/AdminBar";
+import { Messages } from "@/components/Messages";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { serviceOpen } from "@/content/launch";
-import { assignAction, cancelAction, completeAction, confirmAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
+import { assignAction, cancelAction, completeAction, confirmAction, meetingAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/auth";
 import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBooking, getEvents, listPartners, partnerProblem } from "@/lib/bookings";
 import { crossesBorder, money, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
 import { customerEmailReady } from "@/lib/notify";
-import { site, waLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
+import { getMessages } from "@/lib/trip-messages";
 
 const Card = ({ title, children }: { title: string; children: ReactNode }) => <section className="rounded-xl border border-line bg-white p-6"><h2 className="mb-4 text-xl">{title}</h2>{children}</section>;
 const F = ({ name, label, ...p }: { name: string; label: string } & React.ComponentProps<"input">) => <div><label className="label" htmlFor={`f-${name}`}>{label}</label><input id={`f-${name}`} name={name} className="field" {...p} /></div>;
@@ -19,7 +21,7 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
   const b = await getBooking(Number((await params).id));
   if (!b) notFound();
   const q = await searchParams;
-  const [events, partners] = await Promise.all([getEvents(b.id), listPartners()]);
+  const [events, partners, chat] = await Promise.all([getEvents(b.id), listPartners(), getMessages(b.id)]);
   const open = !["completed", "cancelled"].includes(b.status), crosses = crossesBorder(b);
   const checked = partners.map((p) => ({ p, problem: partnerProblem(p, b) })), usable = checked.filter((x) => !x.problem);
   const m = statusMessage(b)!, today = todayInRiyadh();
@@ -46,13 +48,20 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
             <p dir="auto" className="whitespace-pre-line rounded-lg bg-mist p-4">{m.body}</p>
             <div className="mt-4 flex flex-wrap items-center gap-4"><a className="btn btn-blue" target="_blank" rel="noopener noreferrer" href={waLink(m.body, phone)}>Send on WhatsApp</a><a className="link" target="_blank" rel="noopener noreferrer" href={tripUrl(b)}>Customer page</a></div>
           </Card>
-          <Card title="Email the customer">
-            {!customerEmailReady() ? <p className="text-soft">Email to customers is not switched on yet. Use WhatsApp.</p> : b.email ? <form action={replyAction}>{id}
+          <Card title="Messages with the customer">
+            {chat.length > 0 && <div className="mb-5"><Messages list={chat} mine="office" names={{ customer: b.name, office: "Office" }} locale="en" /></div>}
+            <form action={replyAction}>{id}
               <label className="label" htmlFor="reply">Your message</label><textarea id="reply" name="text" required rows={4} maxLength={4000} dir="auto" className="field" aria-describedby="reply-h" />
-              <p id="reply-h" className="mb-3 mt-1 text-sm text-soft">Goes to <bdi dir="ltr">{b.email}</bdi> from {site.email || "the company address"}, with a link to the trip.</p>
-              <button className="btn btn-line">Send email</button></form>
-              : <p className="text-soft">This customer gave no email address. Use WhatsApp.</p>}
+              <p id="reply-h" className="mb-3 mt-1 text-sm text-soft">Appears on the customer&apos;s trip page{b.email && customerEmailReady() ? <>, and goes by email to <bdi dir="ltr">{b.email}</bdi></> : ". No email goes out, so tell the customer on WhatsApp"}.</p>
+              <button className="btn btn-line">Send message</button></form>
           </Card>
+          {(b.status === "confirmed" || b.status === "assigned") && <Card title="Meeting point">
+            <form action={meetingAction} className="grid gap-4">{id}
+              <F name="place" label="Where the driver waits, in the customer's language" maxLength={300} defaultValue={b.meeting_place ?? ""} placeholder="Gate, door or landmark" />
+              <F name="map" label="Map link, optional" type="url" maxLength={500} defaultValue={b.meeting_map ?? ""} placeholder="https://maps.app.goo.gl/" />
+              <button className="btn btn-line justify-self-start">Save meeting point</button>
+            </form>
+          </Card>}
           {!serviceOpen && (b.status === "new" || b.status === "quoted") && <Card title="Requests only for now"><p className="text-soft">The site tells customers that trips have not started. Prices and bookings can be sent once the service is opened.</p></Card>}
           {serviceOpen && (b.status === "new" || b.status === "quoted") && <>
             {partners.length > 0 && <Card title="Ask partners for a price">

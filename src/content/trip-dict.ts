@@ -23,6 +23,8 @@ const en = {
     cancelled: "Your trip is cancelled. There is nothing to pay.", cancelledRefund: "Your trip is cancelled. You get back everything you paid, and we write to you about it.", cancelledNone: "Your trip is cancelled. It was less than 7 days before the trip, so there is no refund.",
     invalid: "Please fill in the field and tick the box, then try again.", limited: "You sent several messages already. Please wait an hour, or write to us.", late: "The pickup time has passed, so this trip can no longer be cancelled here. Please contact us.",
   },
+  meet: { h: "Where to meet the driver", map: "Open in maps" },
+  chat: { h: "Messages", change: "Change request", empty: "Ask us anything about this trip. The answer appears here.", emptyMail: "Ask us anything about this trip. The answer appears here, and we email you.", label: "Your message", send: "Send message", you: "You", us: "SaudiTaxiKSA", sent: "Your message is sent. The answer appears here.", invalid: "Write between 2 and 1,000 characters, then send it again.", limited: "You sent several messages already. Please wait an hour." },
   partnerNote: "Private trips only: one vehicle for one group.", wa: "Ask about this trip on WhatsApp",
 };
 const ar: typeof en = {
@@ -45,6 +47,8 @@ const ar: typeof en = {
     cancelled: "أُلغيت رحلتك، ولا يوجد ما تدفعه.", cancelledRefund: "أُلغيت رحلتك. تسترد كل ما دفعته، وسنراسلك بشأن ذلك.", cancelledNone: "أُلغيت رحلتك. بقي على موعدها أقل من 7 أيام، ولذلك لا يوجد استرداد.",
     invalid: "يرجى تعبئة الحقل ووضع العلامة ثم المحاولة مرة أخرى.", limited: "أرسلت عدة رسائل. يرجى الانتظار ساعة أو مراسلتنا.", late: "مضى موعد الانطلاق، فلا يمكن إلغاء الرحلة من هنا. يرجى التواصل معنا.",
   },
+  meet: { h: "مكان لقاء السائق", map: "افتح في الخرائط" },
+  chat: { h: "الرسائل", change: "طلب تعديل", empty: "اسألنا عن أي شيء يخص هذه الرحلة، وتظهر الإجابة هنا.", emptyMail: "اسألنا عن أي شيء يخص هذه الرحلة. تظهر الإجابة هنا ونرسلها إلى بريدك.", label: "رسالتك", send: "إرسال الرسالة", you: "أنت", us: "SaudiTaxiKSA", sent: "أُرسلت رسالتك. تظهر الإجابة هنا.", invalid: "اكتب من حرفين إلى 1,000 حرف ثم أرسلها مرة أخرى.", limited: "أرسلت عدة رسائل. يرجى الانتظار ساعة." },
   partnerNote: "رحلات خاصة فقط: سيارة واحدة لمجموعة واحدة.", wa: "اسأل عن هذه الرحلة عبر واتساب",
 };
 export const tripDict = { en, ar };

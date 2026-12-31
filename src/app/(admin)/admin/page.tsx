@@ -3,11 +3,12 @@ import { AdminBar } from "@/components/AdminBar";
 import { requireAdmin } from "@/lib/auth";
 import { countByStatus, listBookings, statuses, type Status } from "@/lib/bookings";
 import { money, routeLabel } from "@/lib/messages";
+import { waitingForAnswer } from "@/lib/trip-messages";
 export default async function Page({ searchParams }: PageProps<"/admin">) {
   await requireAdmin();
   const q = await searchParams;
   const status = statuses.find((s) => s === q.status) as Status | undefined, term = typeof q.q === "string" ? q.q.trim() : "";
-  const [rows, counts] = await Promise.all([listBookings(status, term), countByStatus()]);
+  const [rows, counts, waiting] = await Promise.all([listBookings(status, term), countByStatus(), waitingForAnswer()]);
   const tab = "flex min-h-11 items-center rounded-md px-4 capitalize";
   return (
     <><AdminBar />
@@ -25,7 +26,7 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
               <tr key={b.id} className="border-t border-line hover:bg-mist">
                 <td className="px-4 py-3"><Link className="link font-medium" href={`/admin/bookings/${b.id}`}>{b.ref}</Link></td>
                 <td className="whitespace-nowrap px-4 py-3">{b.date} {b.time}</td><td className="px-4 py-3">{routeLabel(b)}<span className="block text-sm text-soft">{b.passengers} people, {b.bags} bags</span></td>
-                <td className="px-4 py-3"><bdi>{b.name}</bdi></td><td className="whitespace-nowrap px-4 py-3">{b.quote_amount == null ? "" : money(b.quote_amount, b.quote_currency)}</td>
+                <td className="px-4 py-3"><bdi>{b.name}</bdi>{waiting.has(b.id) && <span className="mt-1 block text-sm font-medium text-brand">Message to answer</span>}</td><td className="whitespace-nowrap px-4 py-3">{b.quote_amount == null ? "" : money(b.quote_amount, b.quote_currency)}</td>
                 <td className="px-4 py-3 capitalize"><span className={b.status === "new" || b.status === "confirmed" ? "rounded bg-brand px-2 py-1 text-white" : ""}>{b.status}</span></td>
               </tr>))}</tbody>
           </table></div>)}

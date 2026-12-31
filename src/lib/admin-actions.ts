@@ -11,8 +11,9 @@ import { clientKey } from "./client-key";
 import { underLimit } from "./db";
 import { deleteEnquiry, setEnquiryStatus } from "./enquiries";
 import { crossesBorder } from "./messages";
-import { notifyCustomer, replyToCustomer, sendAnswer } from "./notify";
+import { notifyCustomer, replyToCustomer, sendAnswer, sendMeeting } from "./notify";
 import { answerQuestion, getQuestion, hideQuestion } from "./questions";
+import { addMessage, isMapLink, saveMeeting } from "./trip-messages";
 import { hideReasons, hideReview, publishReview, replyToReview } from "./reviews";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -99,8 +100,19 @@ export async function noteAction(f: FormData) {
 export async function replyAction(f: FormData) {
   const b = await load(f), text = s(f, "text").replace(/\r\n/g, "\n").slice(0, 4000);
   if (!text) return done(b.id, "Write the message first.", true);
-  if (!(await replyToCustomer(b, text))) return done(b.id, "The email could not be sent. Use WhatsApp instead.", true);
-  done(b.id, "Email sent to the customer.");
+  await addMessage(b.id, "office", text);
+  done(b.id, (await replyToCustomer(b, text)) ? "Sent. The customer sees it on the trip page and by email." : "Saved on the customer's trip page. No email was sent, so tell the customer on WhatsApp.");
+}
+export async function meetingAction(f: FormData) {
+  const b = await load(f), place = s(f, "place").replace(/\s+/g, " ").slice(0, 300), map = s(f, "map").slice(0, 500);
+  if (!["confirmed", "assigned"].includes(b.status)) return done(b.id, stale, true);
+  if (map && !isMapLink(map)) return done(b.id, "The map link must come from Google Maps or Apple Maps.", true);
+  if (!place && map) return done(b.id, "Describe the place in words too.", true);
+  if (place === (b.meeting_place ?? "") && map === (b.meeting_map ?? "")) return done(b.id, "Nothing changed.");
+  await saveMeeting(b.id, place, map);
+  await addEvent(b.id, "admin", place ? `Meeting point: ${place}${map ? ` ${map}` : ""}` : "Meeting point removed");
+  if (!place) return done(b.id, "Meeting point removed.");
+  done(b.id, (await sendMeeting((await getBooking(b.id))!)) ? "Meeting point saved and emailed to the customer." : "Meeting point saved on the trip page. No email was sent, so tell the customer on WhatsApp.");
 }
 export async function partnerAction(f: FormData) {
   await requireAdmin();
