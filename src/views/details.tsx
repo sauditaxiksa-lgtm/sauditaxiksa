@@ -7,6 +7,7 @@ import { Photo } from "@/components/Photo";
 import { RouteMap } from "@/components/RouteMap";
 import { TopicQuestions } from "@/components/TopicQuestions";
 import { SectionTabs } from "@/components/SectionTabs";
+import { GoogleMap } from "@/components/GoogleMap";
 import { Gallery } from "@/components/Gallery";
 import { Related } from "@/components/Related";
 import { PriceCovers } from "@/components/PriceCovers";
@@ -16,6 +17,7 @@ import { Cta, Faqs, JsonLd, PageHead, PriceTable, Prose, RouteBoard } from "@/co
 import { content } from "@/content";
 import { explore, placePhotos } from "@/content/explore";
 import { sightsFor } from "@/content/stops";
+import { googleMap } from "@/content/google-map";
 import { guideFor, guideUi } from "@/content/guides";
 import { multi } from "@/content/multi";
 import { pages } from "@/content/pages";
@@ -64,12 +66,13 @@ export function RouteView({ locale, slug }: P) {
     <>
       <PageHead locale={locale} aside={<RouteMap from={r.from} to={r.to} locale={locale} label={t.routeMap(placeName(r.from, locale), placeName(r.to, locale))} className="h-auto w-full" />}
         crumbs={[[pages[locale].routes.crumb, "/routes/"], [r.short, `/routes/${slug}/`]]} title={r.h1} intro={r.intro}><PriceButton locale={locale} to={book} /></PageHead>
-      <SectionTabs label={x.tabs} cta={{ href: book, label: t.getPrice }} items={[["overview", x.overview], ...(sightsFor(r.from, r.to).length ? [["stops", x.stops] as [string, string]] : []), ["how", x.how], ["price", x.included], ["questions", x.faq]]} />
+      <SectionTabs label={x.tabs} cta={{ href: book, label: t.getPrice }} items={[["overview", x.overview], ["map", googleMap[locale].tab], ...(sightsFor(r.from, r.to).length ? [["stops", x.stops] as [string, string]] : []), ["how", x.how], ["price", x.included], ["questions", x.faq]]} />
       <FactRow items={[[t.distance, t.km(findRoute(r.from, r.to)!.km.toLocaleString("en-US"))], [t.driving, r.hours], [t.border, r.crossing ?? t.none], [t.direction, t.bothWays]]} />
       <div className="wrap grid items-start gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="grid gap-14">
           <Photo id={routePhoto(r.slug, r.to)} locale={locale} sizes="(min-width: 62rem) 50rem, 100vw" className="aspect-[16/8] rounded-xl" />
           <div id="overview" className="scroll-mt-36"><Prose sections={r.sections} /></div>
+          <GoogleMap from={r.from} to={r.to} names={[called(r.from, 0), called(r.to, 1)]} locale={locale} />
           <StopPicker from={r.from} to={r.to} names={[called(r.from, 0), called(r.to, 1)]} locale={locale} />
           <section id="how" className="scroll-mt-36">
             <h2 className="h-section">{multi[locale].howH(called(r.from, 0), called(r.to, 1))}</h2>
@@ -112,13 +115,14 @@ export function LocationView({ locale, slug }: P) {
   return (
     <>
       <PageHead locale={locale} photo={placePhoto[l.placeId]} crumbs={[[pages[locale].locations.crumb, "/locations/"], [l.name, `/locations/${slug}/`]]} title={l.title} intro={l.intro}><PriceButton locale={locale} to={book} /></PageHead>
-      <SectionTabs label={x.tabs} cta={{ href: book, label: t.getPrice }} items={[["trips", x.trips], ...(pics ? [["photos", x.photos] as [string, string]] : []), ["good", x.good], ["questions", x.faq]]} />
+      <SectionTabs label={x.tabs} cta={{ href: book, label: t.getPrice }} items={[["trips", x.trips], ["map", googleMap[locale].tab], ...(pics ? [["photos", x.photos] as [string, string]] : []), ["good", x.good], ["questions", x.faq]]} />
       <div className="wrap grid gap-16 py-16">
         <section id="trips" className="scroll-mt-36">
           <h2 className="h-section">{t.locGo(l.name)}</h2>
           <p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.locGoText}</p>
           <TripList locale={locale} from={l.placeId} to={l.to} />
         </section>
+        <GoogleMap from={l.placeId} names={[l.name]} locale={locale} />
         {pics && <Gallery ids={pics} title={x.photosH(l.name)} locale={locale} />}
         <div id="good" className="scroll-mt-36"><Prose sections={l.sections} /></div>
         {guide && <p className="text-lg"><Link className="link" href={href(locale, `/guides/${guide.slug}`)}>{guideUi[locale].link(guide[locale].name)}</Link></p>}
