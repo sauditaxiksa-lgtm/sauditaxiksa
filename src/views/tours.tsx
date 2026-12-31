@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionTabs } from "@/components/SectionTabs";
 import { MobileBook } from "@/components/MobileBook";
+import { Related } from "@/components/Related";
+import { TourFilter } from "@/components/TourFilter";
 import { Photo } from "@/components/Photo";
 import { PhotoCard } from "@/components/PhotoCard";
 import { TopicQuestions } from "@/components/TopicQuestions";
@@ -9,7 +11,7 @@ import { Cta, Faqs, JsonLd, PageHead, Prose } from "@/components/ui";
 import { explore } from "@/content/explore";
 import { guides, guideUi } from "@/content/guides";
 import { pages } from "@/content/pages";
-import { getPlace, placeName, type Locale } from "@/content/places";
+import { getPlace, isCrossBorder, placeName, type Locale } from "@/content/places";
 import { planner } from "@/content/planner";
 import { questionText } from "@/content/questions";
 import { getTour, legsOf, tours, tourUi, type Tour } from "@/content/tours";
@@ -17,6 +19,7 @@ import { knownRoutes } from "@/lib/known";
 import { href } from "@/lib/links";
 import { planTrip } from "@/lib/plan";
 import { meta } from "@/lib/seo";
+import { discover } from "@/content/discover";
 import { ui } from "@/content/ui";
 import { site } from "@/lib/site";
 import { End, Head } from "./lists";
@@ -27,22 +30,27 @@ export function tourMeta(locale: Locale, slug: string) {
 }
 
 export function TourCards({ locale, list }: { locale: Locale; list: Tour[] }) {
-  const t = tourUi[locale];
   return (
     <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {list.map((g) => (
-        <li key={g.slug}>
-          <div className="h-56"><PhotoCard locale={locale} href={href(locale, `/tours/${g.slug}`)} photo={g.photo} label={g[locale].name} /></div>
-          <p className="mt-3 font-medium text-brand">{t.n(g.days)}{locale === "ar" ? "، " : ", "}{placeName(g.start, locale)}</p>
-          <p className="mt-1 text-soft">{g[locale].intro}</p>
-        </li>
+        <li key={g.slug}><TourCard g={g} locale={locale} /></li>
       ))}
     </ul>
   );
 }
+function TourCard({ g, locale }: { g: Tour; locale: Locale }) {
+  const t = tourUi[locale];
+  return (
+    <>
+          <div className="h-56"><PhotoCard locale={locale} href={href(locale, `/tours/${g.slug}`)} photo={g.photo} label={g[locale].name} /></div>
+          <p className="mt-3 font-medium text-brand">{t.n(g.days)}{locale === "ar" ? "، " : ", "}{placeName(g.start, locale)}</p>
+          <p className="mt-1 text-soft">{g[locale].intro}</p>
+    </>
+  );
+}
 
 export function ToursView({ locale }: { locale: Locale }) {
-  return <><Head locale={locale} page="tours" photo="hejaz-station" /><div className="wrap py-16"><TourCards locale={locale} list={tours} /></div><End locale={locale} page="tours" /></>;
+  return <><Head locale={locale} page="tours" photo="hejaz-station" /><div className="wrap py-16"><TourFilter locale={locale} starts={[...new Set(tours.map((g) => getPlace(g.start)!.node))].map((id) => [id, placeName(id, locale)])} items={tours.map((g) => ({ id: g.slug, days: g.days, start: getPlace(g.start)!.node, cross: g.via.some((x) => isCrossBorder(g.start, x)), card: <TourCard g={g} locale={locale} /> }))} /></div><End locale={locale} page="tours" /></>;
 }
 
 export function TourView({ locale, slug }: { locale: Locale; slug: string }) {
@@ -85,6 +93,7 @@ export function TourView({ locale, slug }: { locale: Locale; slug: string }) {
         <div id="questions" className="scroll-mt-36"><Faqs title={t.faq} items={x.faqs} /></div>
         <TopicQuestions about={`tour:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         {near.length > 0 && <section><h2 className="text-2xl">{t.guides}</h2><ul className="mt-5 flex flex-wrap gap-3">{near.map((o) => <li key={o.slug}><Link className="btn btn-line" href={href(locale, `/guides/${o.slug}`)}>{guideUi[locale].link(o[locale].name)}</Link></li>)}</ul></section>}
+        <Related kind="tour" slug={slug} locale={locale} title={discover[locale].cities} />
         <section><h2 className="h-section mb-6">{t.more}</h2><TourCards locale={locale} list={[...tours, ...tours].slice(tours.indexOf(g) + 1).slice(0, 3)} /></section>
       </div>
       <Cta title={t.cta} text={t.ctaText} href={book} label={t.book} />

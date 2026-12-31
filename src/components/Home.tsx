@@ -8,6 +8,8 @@ import { tours, tourUi } from "@/content/tours";
 import { vehiclePath } from "@/content/vehicle-pages";
 import { vehicles } from "@/content/vehicles";
 import { href } from "@/lib/links";
+import { discover } from "@/content/discover";
+import { ui } from "@/content/ui";
 import { site } from "@/lib/site";
 import { TourCards } from "@/views/tours";
 import { Hero } from "./Hero";
@@ -27,6 +29,7 @@ const destinations: { photo: PhotoId; place: string; href: string }[] = [
   { photo: "bahrain", place: "manama", href: "/locations/bahrain" }, { photo: "dubai", place: "dubai", href: "/locations/dubai" },
   { photo: "doha", place: "doha", href: "/locations/doha" }, { photo: "kuwait", place: "kuwait", href: "/locations/kuwait" }, { photo: "amman", place: "amman", href: "/locations/amman" },
 ];
+const more: [PhotoId, string, string][] = [["alula", "alula", "alula"], ["taif", "taif", "taif"], ["dammam", "dammam", "dammam"], ["khobar", "khobar", "khobar"], ["abudhabi", "abudhabi", "abu-dhabi"]];
 const servicePhotos: PhotoId[] = ["jeddah-airport", "madinah", "highway", "suv"];
 
 export function Home({ locale }: { locale: Locale }) {
@@ -54,6 +57,11 @@ export function Home({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <h3 className="mt-10 text-xl">{discover[locale].moreCities}</h3>
+        <ul className="no-bar -mx-5 mt-4 flex snap-x gap-3 overflow-x-auto scroll-px-5 px-5 sm:gap-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+          {more.map(([photo, place, slug]) => <li key={slug} className="w-44 shrink-0 snap-start lg:w-auto"><PhotoCard href={href(locale, `/locations/${slug}`)} photo={photo} label={placeName(place, locale)} locale={locale} /></li>)}
+        </ul>
+        <Link href={href(locale, "/locations")} className="btn btn-line mt-8">{ui[locale].allLoc}</Link>
       </section>
 
       <section id="routes" className="wrap scroll-mt-20 py-16 lg:py-20">

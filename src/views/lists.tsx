@@ -11,7 +11,9 @@ import { getPlace, places, type Locale } from "@/content/places";
 import { planner } from "@/content/planner";
 import { ui } from "@/content/ui";
 import { vehiclePath } from "@/content/vehicle-pages";
-import { vehicles } from "@/content/vehicles";
+import { discover } from "@/content/discover";
+import { serviceFacts } from "@/content/service-facts";
+import { getVehicle, vehicles } from "@/content/vehicles";
 import { CompareLink } from "./compare";
 import { href } from "@/lib/links";
 
@@ -67,12 +69,16 @@ export function ServicesView({ locale }: P) {
     <>
       <Head locale={locale} page="services" photo="highway" />
       <ul className="wrap grid gap-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
-        {content[locale].serviceCards.map((s) => (
-          <li key={s.path}><Link href={href(locale, s.path)} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line hover:border-brand">
+        {content[locale].serviceCards.map((s) => { const x = serviceFacts[s.path], d = discover[locale], book = content[locale].services.find((o) => s.path === `/services/${o.slug}/`)?.book ?? x.book!; return (
+          <li key={s.path} className="group relative flex flex-col overflow-hidden rounded-xl border border-line hover:border-brand">
             <Photo id={s.photo} locale={locale} decorative sizes="(min-width: 62rem) 24rem, (min-width: 40rem) 50vw, 100vw" className="h-48" />
-            <span className="p-6"><span className="block text-xl font-medium text-brand group-hover:underline">{s.name}</span><span className="mt-2 block text-soft">{s.short}</span></span>
-          </Link></li>
-        ))}
+            <div className="flex flex-1 flex-col p-6">
+              <h2 className="text-xl text-brand"><Link href={href(locale, s.path)} className="after:absolute after:inset-0 group-hover:underline">{s.name}</Link></h2>
+              <p className="mt-2 text-soft">{s.short}</p>
+              <ul className="mb-6 mt-4 grid gap-2">{[d.fits(getVehicle(x.largest)!.seats), ...x[locale]].map((i) => <li key={i} className="flex gap-2.5 text-[.95rem]"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" className="mt-1.5 shrink-0 text-brand" aria-hidden="true"><path d="m2 8.500 4 4 8-9" /></svg>{i}</li>)}</ul>
+              <p className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2"><Link href={href(locale, book)} className="btn btn-blue relative z-10">{d.quote}<span className="sr-only">: {s.name}</span></Link><span aria-hidden="true" className="font-medium text-brand underline-offset-4 group-hover:underline">{d.details}</span></p>
+            </div>
+          </li>); })}
       </ul>
       <Scope locale={locale} />
       <End locale={locale} page="services" />

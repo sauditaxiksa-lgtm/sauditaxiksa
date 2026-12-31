@@ -8,6 +8,7 @@ import { RouteMap } from "@/components/RouteMap";
 import { TopicQuestions } from "@/components/TopicQuestions";
 import { SectionTabs } from "@/components/SectionTabs";
 import { Gallery } from "@/components/Gallery";
+import { Related } from "@/components/Related";
 import { PriceCovers } from "@/components/PriceCovers";
 import { StopPicker } from "@/components/StopPicker";
 import { TripList } from "@/components/TripList";
@@ -124,6 +125,7 @@ export function LocationView({ locale, slug }: P) {
         {airport && <p className="max-w-[68ch] text-lg">{t.landing(airport.name)}<Link className="link" href={href(locale, `/airport-transfers/${airport.slug}`)}>{t.landingLink(airport.city)}</Link>.</p>}
         <div id="questions" className="scroll-mt-36"><Faqs title={t.locFaq(l.name)} items={[...l.faqs, t.share]} /></div>
         <TopicQuestions about={`location:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
+        <Related kind="city" slug={slug} locale={locale} />
         <section>
           <h2 className="text-2xl">{t.otherLoc}</h2>
           <ul className="mt-5 flex flex-wrap gap-3">{near.map((x) => <li key={x.slug}><Link className="btn btn-line" href={href(locale, `/locations/${x.slug}`)}>{x.name}</Link></li>)}</ul>
@@ -149,6 +151,7 @@ export function AirportView({ locale, slug }: P) {
       <div className="wrap grid gap-16 py-16">
         <section><h2 className="h-section">{t.airFrom(a.code)}</h2><p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.airText(a.city)}</p><TripList locale={locale} from={a.placeId} to={a.to} /></section>
         <Prose sections={a.sections} /><PriceCovers locale={locale} airport /><Faqs title={t.airFaq(a.city)} items={a.faqs} />
+        <Related kind="airport" slug={slug} locale={locale} />
       </div>
       <Cta title={t.airport(a.city)} text={t.airCta} href={book} label={t.getPrice} />
       <MobileBook href={book} label={t.getPrice} title={t.airport(a.city)} room={!!site.whatsapp} />
@@ -229,7 +232,9 @@ export function ServiceView({ locale, slug }: P) {
       <div className="wrap grid gap-16 py-16">
         <section><h2 className="h-section mb-6">{s.routesTitle}</h2><RouteBoard locale={locale} routes={s.routes.map(c.route) as RoutePage[]} /></section>
         <Prose locale={locale} sections={s.sections} photo={s.photo2} />
+        <PriceCovers locale={locale} cross={s.routes.some((x) => c.route(x)?.crossing)} />
         <Faqs title={t.questions} items={s.faqs} />
+        <Related kind="service" slug={slug} locale={locale} />
       </div>
       <Cta title={s.cta} text={t.decide} href={book} label={t.getPrice} />
       <MobileBook href={book} label={t.getPrice} title={s.name} room={!!site.whatsapp} />
