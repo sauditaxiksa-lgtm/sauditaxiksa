@@ -17,7 +17,7 @@ export const locations: Location[] = [
       { h: "Leaving the city", p: ["Where you are in Riyadh changes your departure time more than your destination does. From Al Malqa or Hittin you are on the Qassim road in minutes. From Al Malaz it is the Dammam road that is close. Send the district and we plan the exit."] },
       { h: "Gulf capitals by road", p: ["Bahrain, Doha and Kuwait are each a day trip in distance and an overnight trip in comfort. Abu Dhabi is a long single day. The vehicle's permit for your border is checked before you get a price."] },
     ],
-    to: ["dammam", "alahsa", "qassim", "makkah", "madinah", "jeddah", "manama", "doha", "kuwait", "abudhabi", "dubai", "amman"],
+    to: ["dammam", "alahsa", "qassim", "alkharj", "makkah", "madinah", "jeddah", "alula", "manama", "doha", "kuwait", "abudhabi", "dubai", "amman"],
     faqs: [{ q: "Can I book a car for a trip inside Riyadh?", a: "No. We only arrange trips to another city or country. For a ride across town, an app or a city taxi will serve you better." }],
   },
   {
@@ -28,7 +28,7 @@ export const locations: Location[] = [
       { h: "Hotel or airport", p: ["Pickups from the city and pickups from the airport are priced separately, because the airport involves waiting time. Choose the right one in the form and add your flight number if you are landing."] },
       { h: "North, south or up", p: ["North is Yanbu and Madinah. South is the long coast road to Jazan, with the climb to Abha. East is Makkah, and beyond it Taif in the mountains."] },
     ],
-    to: ["makkah", "taif", "madinah", "yanbu", "abha", "jazan", "riyadh", "alula", "tabuk", "dubai", "amman"],
+    to: ["makkah", "taif", "kaec", "madinah", "yanbu", "abha", "jazan", "riyadh", "alula", "tabuk", "dubai", "amman"],
     faqs: [{ q: "Do you take passengers from the cruise port?", a: "Yes, to another city. Give the ship's name and arrival time in the notes, and allow time to disembark." }],
   },
   {
@@ -141,6 +141,28 @@ export const locations: Location[] = [
     ],
     to: ["qassim", "madinah", "alula", "riyadh", "tabuk", "amman"],
     faqs: [{ q: "Can you take us to the Jubbah rock art?", a: "Only as a stop on a longer trip to another city. A return visit from Hail is a local excursion, which we do not offer." }],
+  },
+  {
+    slug: "al-kharj", placeId: "alkharj", name: "Al Kharj", title: "Private taxi from Al Kharj to Riyadh and other cities",
+    description: "Private car with driver from Al Kharj to Riyadh and its airport, Al Ahsa, Dammam, Qassim, Makkah and Bahrain. Door to door, whole car for you.",
+    intro: "Farms and dairies, a university and a growing industrial city, an hour or so from the capital. Nearly every long trip from here begins on the road to Riyadh.",
+    sections: [
+      { h: "Reaching the airport", p: ["Riyadh Airport is on the other side of the capital. For an international flight, leave Al Kharj at least five hours before departure, and a little earlier on a working morning."] },
+      { h: "Going further", p: ["For Qassim, Makkah and Madinah the usual way is around Riyadh, and the east is reached from there too. We choose the ring road by the hour of the day."] },
+    ],
+    to: ["riyadh", "ruh", "alahsa", "dammam", "qassim", "makkah", "madinah", "manama"],
+    faqs: [{ q: "Can you collect from a farm or a site outside the city?", a: "Yes. Send a map pin and a phone number of someone there. The address has to be reachable on a normal road." }],
+  },
+  {
+    slug: "kaec", placeId: "kaec", name: "KAEC", title: "Private taxi from KAEC (King Abdullah Economic City)",
+    description: "Private car with driver from King Abdullah Economic City near Rabigh to Jeddah and its airport, Makkah, Madinah, Yanbu and Taif. Door to door.",
+    intro: "King Abdullah Economic City is a city of homes, offices, factories and beaches on the Red Sea, between Jeddah and Yanbu. We take you from your door there to the next city.",
+    sections: [
+      { h: "Name the exact place", p: ["Bay La Sun, the port and the industrial valley are far apart. Send the building or gate and a phone number, and tell us if the driver needs a permit to enter."] },
+      { h: "To the airport", p: ["Jeddah Airport is on the near side of Jeddah, so the drive is shorter than to the city centre. Add your flight number to the request."] },
+    ],
+    to: ["jeddah", "jed", "makkah", "madinah", "yanbu", "taif"],
+    faqs: [{ q: "Do you drive between places inside KAEC?", a: "No. We only take you to another city or country." }],
   },
   {
     slug: "yanbu", placeId: "yanbu", name: "Yanbu", title: "Private taxi from Yanbu to Jeddah and Madinah",

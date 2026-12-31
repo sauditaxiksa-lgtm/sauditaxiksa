@@ -4,7 +4,7 @@ import { countries, findRoute, getPlace, type Locale } from "./places";
 /** Names Google finds without doubt, where our own name is a region or a short form. */
 const known: Record<string, string> = {
   jed: "King Abdulaziz International Airport, Jeddah", ruh: "King Khalid International Airport, Riyadh", med: "Prince Mohammad bin Abdulaziz International Airport, Madinah", dmm: "King Fahd International Airport, Dammam",
-  alahsa: "Hofuf, Saudi Arabia", qassim: "Buraydah, Saudi Arabia",
+  alahsa: "Hofuf, Saudi Arabia", qassim: "Buraydah, Saudi Arabia", kaec: "King Abdullah Economic City, Saudi Arabia",
 };
 export const mapQuery = (id: string) => { const p = getPlace(id)!; return known[id] ?? `${p.en.replace(/ \(.*/, "")}, ${countries[p.country].en}`; };
 

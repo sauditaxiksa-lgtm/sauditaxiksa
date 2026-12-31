@@ -51,10 +51,22 @@ import zayed from "@/images/zayed.jpg";
 import theeain from "@/images/theeain.jpg";
 import rijal from "@/images/rijal.jpg";
 import alahsa from "@/images/alahsa.jpg";
+import kharj from "@/images/kharj.jpg";
+import kaec from "@/images/kaec.jpg";
+import stadium from "@/images/stadium.jpg";
+import boulevard from "@/images/boulevard.jpg";
 
 /** Every photo needs its author and licence here: most licences require the credit, which /photo-credits shows. */
 export type Photo = { src: StaticImageData; en: string; ar: string; title: string; by: string; licence: string; licenceUrl: string; page: string };
 export const photos = {
+  "kharj": { src: kharj, en: "Al Kharj water tower above the road", ar: "برج مياه الخرج فوق الطريق",
+    title: "Al Kharj Water Tower", by: "Slayym", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Al_Kharj_Water_Tower.jpg" },
+  "kaec": { src: kaec, en: "The waterfront of King Abdullah Economic City", ar: "الواجهة البحرية في مدينة الملك عبدالله الاقتصادية",
+    title: "Waterfront King Abdullah Economic City", by: "Mrcosch", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Waterfront_King_Abdullah_Economic_City.jpg" },
+  "stadium": { src: stadium, en: "The stadium of King Abdullah Sports City in Jeddah", ar: "ملعب مدينة الملك عبدالله الرياضية في جدة",
+    title: "Jawhara Stadium", by: "saudipics", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Jawhara_Stadium.jpg" },
+  "boulevard": { src: boulevard, en: "Boulevard World in Riyadh at night, seen from above", ar: "بوليفارد وورلد في الرياض ليلًا من الأعلى",
+    title: "Boulevard World in Riyadh (2023)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Boulevard_World_in_Riyadh_(2023).jpg" },
   "balad": { src: balad, en: "Carved wooden balconies in old Jeddah", ar: "رواشين خشبية منقوشة في جدة التاريخية",
     title: "Old Jeddah (Al Balad) architecture 3 Feb 2022", by: "Francisco Anzola", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Old_Jeddah_(Al_Balad)_architecture_3_Feb_2022.jpg" },
   "badr": { src: badr, en: "Sand and palms near Badr", ar: "رمال ونخيل قرب بدر",
@@ -165,7 +177,7 @@ export type PhotoId = keyof typeof photos;
 /** Picture for each city. A route page shows its destination unless listed in routePhoto. */
 export const placePhoto: Record<string, PhotoId> = {
   riyadh: "riyadh", jeddah: "jeddah", makkah: "makkah", madinah: "madinah", dammam: "dammam", khobar: "khobar", jubail: "jubail", alahsa: "alahsa", taif: "taif", abha: "abha", tabuk: "hejaz-station",
-  hail: "hail", yanbu: "yanbu", najran: "najran", jazan: "jazan", qassim: "qassim", alula: "alula", manama: "bahrain", dubai: "dubai", abudhabi: "abudhabi", doha: "doha", kuwait: "kuwait", amman: "amman",
+  hail: "hail", yanbu: "yanbu", najran: "najran", jazan: "jazan", qassim: "qassim", alula: "alula", alkharj: "kharj", kaec: "kaec", manama: "bahrain", dubai: "dubai", abudhabi: "abudhabi", doha: "doha", kuwait: "kuwait", amman: "amman",
 };
 const routeSpecial: Record<string, PhotoId> = { "dammam-to-bahrain": "causeway", "kuwait-to-bahrain": "causeway-road", "doha-to-makkah": "makkah" };
 export const routePhoto = (slug: string, to: string): PhotoId => routeSpecial[slug] ?? placePhoto[to];

@@ -5,9 +5,11 @@ import type { Known } from "./plan";
 const number = (s: string) => Number(s.replace("¼", ".25").replace("½", ".5").replace("¾", ".75"));
 /** Driving times already published on the route pages. */
 export function knownRoutes(locale: Locale): Known {
-  return Object.fromEntries(content.en.routes.map((r) => {
+  return Object.fromEntries(content.en.routes.flatMap((r) => {
     const m = r.hours.match(/^([\d¼½¾]+) to ([\d¼½¾]+) h/);
     if (!m) throw new Error(`Cannot read the driving time of "${r.slug}": ${r.hours}`);
-    return [`${getPlace(r.from)!.node}|${getPlace(r.to)!.node}`, { hours: [number(m[1]), number(m[2])], slug: r.slug, crossing: content[locale].route(r.slug)!.crossing }];
+    const page: Known[string] = { hours: [number(m[1]), number(m[2])], slug: r.slug, crossing: content[locale].route(r.slug)!.crossing };
+    // An airport and its city can each have a page, so the exact pair comes first and the city as a fallback.
+    return [[`${r.from}|${r.to}`, page], [`${getPlace(r.from)!.node}|${getPlace(r.to)!.node}`, page]];
   }));
 }

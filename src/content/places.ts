@@ -47,6 +47,8 @@ export const places: Place[] = [
   city("najran", "SA", "Najran", "نجران"),
   city("jazan", "SA", "Jazan", "جازان"),
   city("qassim", "SA", "Qassim (Buraydah)", "القصيم (بريدة)"),
+  city("alkharj", "SA", "Al Kharj", "الخرج"),
+  city("kaec", "SA", "KAEC (King Abdullah Economic City)", "مدينة الملك عبدالله الاقتصادية"),
   city("manama", "BH", "Manama", "المنامة"),
   airport("bah", "BH", "Bahrain Airport (BAH)", "مطار البحرين (BAH)", "manama", "BAH"),
   city("dubai", "AE", "Dubai", "دبي"),
@@ -80,6 +82,7 @@ const edges: [string, string, number][] = [
   ["abudhabi", "dubai", 140], ["taif", "abha", 560], ["abha", "jazan", 200],
   ["jeddah", "jazan", 710], ["abha", "najran", 260], ["riyadh", "najran", 950], ["riyadh", "abha", 950],
   ["madinah", "alula", 330], ["alula", "tabuk", 450], ["alula", "hail", 430], ["alula", "yanbu", 370], ["kuwait", "qassim", 620], ["jeddah", "abha", 680],
+  ["riyadh", "alkharj", 100], ["jeddah", "kaec", 120], ["kaec", "yanbu", 220], ["kaec", "madinah", 330],
 ];
 export const roadEdges = edges;
 

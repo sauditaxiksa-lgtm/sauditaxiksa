@@ -13,6 +13,13 @@ type P = { locale: Locale };
 export const AboutView = ({ locale }: P) => (
   <><Head locale={locale} page="about" photo="highway" /><div className="wrap py-16"><Prose locale={locale} photo="van" sections={pages[locale].about.sections!} /></div><End locale={locale} page="about" /></>
 );
+export function SafetyView({ locale }: P) {
+  const p = pages[locale].safety;
+  return <><Head locale={locale} page="safety" photo="highway" /><div className="wrap grid gap-16 py-16"><Prose locale={locale} photo="suv-interior" sections={p.sections!} /><Faqs title={p.faqTitle!} items={p.faqs!} /></div><End locale={locale} page="safety" /></>;
+}
+export const AccessibilityView = ({ locale }: P) => (
+  <><Head locale={locale} page="accessibility" /><div className="wrap py-16"><Prose sections={pages[locale].accessibility.sections!} /><p className="mt-12 text-sm text-soft">{ui[locale].updated} {ui[locale].updatedOn}</p></div></>
+);
 export function FaqView({ locale }: P) {
   const p = pages[locale].faq;
   return <><Head locale={locale} page="faq" photo="jeddah-hall" /><div className="wrap py-16"><Faqs title={p.faqTitle!} items={p.faqs!} /></div><End locale={locale} page="faq" /></>;

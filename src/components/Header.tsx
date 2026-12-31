@@ -48,7 +48,7 @@ export function Header({ locale, groups, mine }: { locale: Locale; groups: NavGr
           <Link href={savedHref} aria-label={saved ? `${x.savedH} (${saved})` : x.savedH} title={x.saved} className="relative hidden size-11 items-center justify-center rounded-full text-brand hover:bg-mist sm:flex"><Heart on={saved > 0} />
             {saved > 0 && <span className="absolute end-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-brand px-1 text-xs font-medium text-white">{saved}</span>}</Link>
         </div>
-        <Link href={mineHref} aria-label={mine} title={mine} className="hidden size-11 items-center justify-center rounded-full text-brand hover:bg-mist xl:-ms-6 xl:flex"><Ticket /></Link>
+        <Link href={mineHref} aria-label={mine} title={mine} className="hidden size-11 items-center justify-center rounded-full text-brand hover:bg-mist xl:-ms-5 xl:flex"><Ticket /></Link>
         <Link href={other} hrefLang={locale === "ar" ? "en" : "ar"} lang={locale === "ar" ? "en" : "ar"} className="flex min-h-11 items-center px-1 text-[.95rem] text-brand hover:underline">{t.other}</Link>
         <Link href={book} className="btn btn-blue hidden whitespace-nowrap sm:inline-flex">{t.book}</Link>
         <details ref={menu} className="lg:hidden">

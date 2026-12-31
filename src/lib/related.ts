@@ -14,13 +14,17 @@ const forService: Record<string, string[]> = {
   "family-travel": ["/vehicles/family-van/", "/tours/asir-mountains/", "/guides/taif/", "/services/umrah-by-road/"],
   "group-transport": ["/vehicles/minibus/", "/vehicles/small-coach/", "/business/", "/services/umrah-transport/"],
   "umrah-by-road": ["/services/umrah-transport/", "/guides/madinah/", "/cross-border/saudi-kuwait/", "/vehicles/family-van/"],
+  "travel-agencies": ["/services/umrah-transport/", "/services/group-transport/", "/airport-transfers/jeddah/", "/tours/makkah-and-madinah/"],
+  weddings: ["/services/family-travel/", "/services/group-transport/", "/vehicles/family-van/", "/vehicles/small-coach/"],
+  events: ["/services/return-and-multi-stop/", "/guides/bahrain/", "/locations/riyadh/", "/locations/jeddah/"],
+  roadshows: ["/business/", "/services/business-travel/", "/multi-city-trip/", "/vehicles/large-suv/"],
   "return-and-multi-stop": ["/multi-city-trip/", "/tours/riyadh-to-alula/", "/tours/bahrain-weekend/", "/services/intercity/"],
 };
 
 /** Cities without an airport page, guide or tour of their own, and the pages next door that serve them. */
 const nextDoor: Record<string, string[]> = {
   khobar: ["/airport-transfers/dammam/", "/cross-border/saudi-bahrain/", "/guides/bahrain/"], jubail: ["/airport-transfers/dammam/", "/locations/dammam/", "/cross-border/saudi-kuwait/"],
-  alahsa: ["/airport-transfers/dammam/", "/cross-border/saudi-qatar/"], najran: ["/guides/abha/", "/locations/abha/", "/locations/jazan/"],
+  alahsa: ["/airport-transfers/dammam/", "/cross-border/saudi-qatar/"], alkharj: ["/airport-transfers/riyadh/", "/locations/riyadh/", "/business/"], kaec: ["/airport-transfers/jeddah/", "/locations/jeddah/", "/locations/yanbu/"], najran: ["/guides/abha/", "/locations/abha/", "/locations/jazan/"],
 };
 
 /** Up to four pages of our own that a reader of this one is likely to need next. */

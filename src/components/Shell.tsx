@@ -33,9 +33,10 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
   const col = "mb-3 font-medium text-white", a = "inline-block py-1 text-white/80 hover:text-white hover:underline";
   return (
     <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-brand">{locale === "ar" ? "انتقل إلى المحتوى" : "Skip to the content"}</a>
       {!serviceOpen && <p className="no-print bg-brand px-5 py-2.5 text-center text-[.95rem] text-white">{notice[locale].bar}</p>}
       <Header locale={locale} groups={navFor(locale)} mine={pages[locale].myBooking.crumb} />
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
       <footer className="no-print bg-brand text-[.95rem] text-white/80">
         <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
@@ -51,7 +52,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
             {content[locale].airports.map((x) => <li key={x.slug}><Link className={a} href={href(locale, `/airport-transfers/${x.slug}`)}>{ui[locale].airport(x.city)}</Link></li>)}
           </FooterCol>
           <FooterCol h={f.company} col={col}>
-            {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [pages[locale].myBooking.crumb, "/my-booking"], [pages[locale].business.crumb, "/business"], [explore[locale].saved, "/saved"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [f.photos, "/photo-credits"]].map(([l, h]) => (
+            {[[planner[locale].link, "/trip-planner"], [pages[locale].multi.crumb, "/multi-city-trip"], [pages[locale].tours.crumb, "/tours"], [pages[locale].guides.crumb, "/guides"], [pages[locale].myBooking.crumb, "/my-booking"], [pages[locale].business.crumb, "/business"], [explore[locale].saved, "/saved"], [reviewText[locale].link, "/reviews"], [t.nav.about, "/about"], [pages[locale].safety.crumb, "/safety"], [f.contact, "/contact"], [f.faq, "/faq"], [questionText[locale].link, "/questions"], [f.privacy, "/privacy-policy"], [f.terms, "/terms"], [f.cancel, "/cancellation-policy"], [f.refund, "/refund-policy"], [pages[locale].accessibility.crumb, "/accessibility"], [f.photos, "/photo-credits"]].map(([l, h]) => (
               <li key={h}><Link className={a} href={href(locale, h)}>{l}</Link></li>
             ))}
           </FooterCol>

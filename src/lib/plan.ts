@@ -21,8 +21,8 @@ const kmOf = (a: string, b: string) => roadEdges.find(([x, y]) => (x === a && y 
 const half = (n: number) => Math.max(0.5, Math.round(n * 2) / 2);
 
 /** Main airport used for each city. Cities without their own use a neighbour's. */
-const airportOf: Record<string, string> = { makkah: "jeddah", khobar: "dammam", jubail: "dammam" };
-const rail: [RailId, string[]][] = [["haramain", ["makkah", "jeddah", "madinah"]], ["east", ["riyadh", "alahsa", "dammam", "khobar"]], ["north", ["riyadh", "qassim", "hail"]]];
+const airportOf: Record<string, string> = { makkah: "jeddah", khobar: "dammam", jubail: "dammam", alkharj: "riyadh", kaec: "jeddah" };
+const rail: [RailId, string[]][] = [["haramain", ["makkah", "jeddah", "kaec", "madinah"]], ["east", ["riyadh", "alahsa", "dammam", "khobar"]], ["north", ["riyadh", "qassim", "hail"]]];
 
 /** Straight-line km, read back from the Mercator map. */
 function airKm(a: string, b: string) {
@@ -48,7 +48,7 @@ export function planTrip(fromId: string, toId: string, people: number, bags: num
     for (const id of crossingsOn(a, b)) stops.push({ kind: "border", id });
     if (getPlace(b)) stops.push({ kind: "place", node: b, km });
   }
-  const page = known[`${from.node}|${to.node}`] ?? known[`${to.node}|${from.node}`];
+  const page = known[`${from.id}|${to.id}`] ?? known[`${to.id}|${from.id}`] ?? known[`${from.node}|${to.node}`] ?? known[`${to.node}|${from.node}`];
   const hours: [number, number] = page ? page.hours : [half(low), Math.max(half(high), half(low) + 0.5)];
   const borders = stops.filter((s) => s.kind === "border").map((s) => s.id);
 

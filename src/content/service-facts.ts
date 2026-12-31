@@ -13,4 +13,8 @@ export const serviceFacts: Record<string, { largest: VehicleId; book?: string } 
   "/services/group-transport/": { largest: "coaster", en: ["Several vehicles for larger groups", "Every pickup address planned"], ar: ["عدة سيارات للمجموعات الأكبر", "تخطيط لكل عناوين الانطلاق"] },
   "/services/umrah-by-road/": { largest: "coaster", en: ["Nights on the way planned with you", "The driver's nights are in the price"], ar: ["نخطط معك للمبيت في الطريق", "مبيت السائق ضمن السعر"] },
   "/services/return-and-multi-stop/": { largest: "coaster", en: ["All legs in one price", "We price waiting and a second car, and tell you the better one"], ar: ["كل الرحلات بسعر واحد", "نقارن بين انتظار السائق وإرسال سيارة ثانية ونخبرك بالأفضل"] },
+  "/services/travel-agencies/": { largest: "coaster", en: ["A written price for each vehicle", "Your company name on the papers"], ar: ["سعر مكتوب لكل سيارة", "اسم شركتك على الأوراق"] },
+  "/services/weddings/": { largest: "coaster", en: ["Several cars from several cities in one plan", "The way home booked together"], ar: ["عدة سيارات من عدة مدن بخطة واحدة", "العودة محجوزة مع الذهاب"] },
+  "/services/events/": { largest: "coaster", en: ["Departure planned from the gate time", "The driver can wait until the end"], ar: ["وقت الانطلاق محسوب من فتح البوابات", "يمكن للسائق أن ينتظر حتى النهاية"] },
+  "/services/roadshows/": { largest: "minibus", en: ["All cities in one price", "Room for samples and equipment"], ar: ["كل المدن بسعر واحد", "متسع للعينات والمعدات"] },
 };

@@ -8,7 +8,7 @@ export type PageText = { title: string; description: string; crumb: string; h1: 
 export const paths = {
   home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
   compare: "/compare-vehicles/", business: "/business/", myBooking: "/my-booking/",
-  about: "/about/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
+  about: "/about/", safety: "/safety/", accessibility: "/accessibility/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
 export type PageKey = keyof typeof paths;
 
@@ -17,7 +17,7 @@ const pagesEn: Record<PageKey, PageText> = {
   book: { title: "Request a private transfer", description: "Send your request for a private car, with the whole vehicle for your group. Domestic, airport and cross-border transfers in Saudi Arabia, the Gulf and Jordan.", crumb: "Book a trip", h1: "", intro: "", },
   services: { title: "Private intercity and cross-border transport services", description: "Airport to city, Umrah, business, family and group trips by private car between cities in Saudi Arabia, the Gulf and Jordan. No local rides, no shared seats.", crumb: "Services", h1: "Private transport between Saudi cities and the GCC", intro: "Different reasons to travel, one way of working: a private car with a driver, from your door in one city to a door in another.",
     cta: ["Tell us the trip","You get one price for the whole vehicle before you decide."], },
-  locations: { title: "Cities we serve in Saudi Arabia, the Gulf and Jordan", description: "Private intercity cars from 17 Saudi cities and from Bahrain, Dubai, Abu Dhabi, Doha, Kuwait and Amman. Choose your city to see where you can go.", crumb: "Locations", h1: "Private taxi by city: Saudi Arabia, the GCC and Jordan", intro: "Choose a city to see the trips that leave from it, with distances and pickup advice. We drive from one city to another, never within one.",
+  locations: { title: "Cities we serve in Saudi Arabia, the Gulf and Jordan", description: "Private intercity cars from 19 Saudi cities and from Bahrain, Dubai, Abu Dhabi, Doha, Kuwait and Amman. Choose your city to see where you can go.", crumb: "Locations", h1: "Private taxi by city: Saudi Arabia, the GCC and Jordan", intro: "Choose a city to see the trips that leave from it, with distances and pickup advice. We drive from one city to another, never within one.",
     cta: ["Your town is not listed?","Choose the nearest city and write the address in the form. We will check it."], },
   routes: { title: "Private taxi routes in Saudi Arabia and the GCC", description: "Compare distance, driving time and border crossing for private transfers between Saudi cities, the Gulf states and Jordan. All routes run both ways.", crumb: "Routes", h1: "Private taxi routes in Saudi Arabia and the GCC", intro: "These have a page of their own because the drive needs explaining. Any other pair of cities can be chosen in the booking form.",
     cta: ["Your route is not here?","Choose any two cities and we will check it."], },
@@ -86,6 +86,31 @@ const pagesEn: Record<PageKey, PageText> = {
         { h: "What we will not do", p: ["We do not promise a car on a corridor before the permit is checked. We do not publish reviews we did not receive. We do not raise a price after you have accepted it."] },
       ],
     cta: ["Try us with one trip","Asking for a price costs nothing."], },
+  safety: { title: "Safety on private trips between cities", description: "What we check before a private trip, how to know the right car, breaks and night drives, child seats, sharing your trip and emergency numbers by country.", crumb: "Safety", h1: "Safety before and during your trip", intro: "Long roads ask for more care than a ride across town. This is what we do, and what you can do.",
+    sections: [
+      { h: "Before the trip", p: ["We check the driver's licence and its expiry date, the vehicle and its insurance and, when a border is involved, the operating permit for that exact corridor. If one of these is missing, the trip does not go ahead."] },
+      { h: "The right car and the right driver", p: ["Your trip page shows the driver's name, the car and the plate number once they are assigned. Compare the plate before you get in. If something does not match, stay where you are and contact us."] },
+      { h: "Tired drivers", p: ["On long drives we plan a break about every two hours. When a road takes more than about twelve hours, we suggest a night on the way. If we think a departure time is not safe, we tell you and offer another."] },
+      { h: "Seat belts and children", p: ["Everyone wears a seat belt, in the back too. Tell us the ages of the children, so that the right seats are in the car. The number of people cannot be higher than the number of seats."] },
+      { h: "Let your family follow", p: ["On the day, your trip page shows when the driver sets out, arrives, starts the drive and reaches the destination. You can send your family a view-only link, and switch it off at any time. It shows no price."] },
+      { h: "Fog, sand and heavy rain", p: ["In bad weather we would rather leave later, or wait at a safe place, than drive on. Leave a margin before a flight, above all in the mountains and in winter."] },
+      { h: "In an emergency", p: ["Call the emergency services first, then us. Saudi Arabia: 911 in the Riyadh, Makkah, Madinah and Eastern regions; elsewhere 997 for an ambulance and 996 for highway patrol. Bahrain, the UAE and Qatar: 999. Kuwait: 112. Jordan: 911."] },
+      { h: "Something did not feel right", p: ["If the driving worries you, ask the driver to slow down or to stop at the next safe place. Then write to us from your trip page, also after the trip. We want to know."] },
+    ],
+    faqTitle: "Questions about safety", faqs: [
+      { q: "Can I ask for a woman driver?", a: "You can ask in the notes. There are few, so we confirm it before you accept the price." },
+      { q: "Will the driver take other passengers on the way?", a: "No. The car is only for your booking, from the first address to the last." },
+      { q: "Can my elderly parents travel without me?", a: "Yes. Book in their name, give us both phone numbers and use the view-only link to follow the trip." },
+    ],
+    cta: ["Ready to plan the trip?", "Tell us who is travelling, and we suggest a car and a time to leave."], },
+  accessibility: { title: "Accessibility statement", description: "How we make the SaudiTaxiKSA website usable for everyone, what does not work well yet, how to tell us, and what to know about wheelchairs in our cars.", crumb: "Accessibility", h1: "Accessibility", intro: "Everyone should be able to read this site and book a trip. This page says what we do for that, and where we are not there yet.",
+    sections: [
+      { h: "What we aim for", p: ["We use the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, as our goal. We test the pages ourselves. No outside company has checked the site."] },
+      { h: "What you can expect", p: ["The site works with a keyboard, and you can see where you are on the page. Pictures that matter have a description. Text can be made larger in the browser. If your device asks for less motion, animations are switched off. Every public page exists in English and Arabic."] },
+      { h: "What does not work well yet", p: ["The maps on route and city pages come from Google, and we cannot change how they work with a screen reader. The distance, driving time and border are written as text on the route page, so you do not need the map."] },
+      { h: "In the car", p: ["A folded wheelchair fits in the larger vehicles: write it in the notes, so that we choose the right one. If someone has to stay in the wheelchair during the drive, an adapted vehicle is needed. That is a separate request, it takes longer, and we cannot promise it."] },
+      { h: "Tell us", p: [`If something on the site gets in your way, ${site.email ? `write to ${site.email}` : "use the contact page"}. Tell us the page and what happened. You can also send your trip request this way.`] },
+    ], },
   faq: { title: "Questions about booking and paying", description: "How prices, payment, changes, luggage, child seats and drivers work when you book a private transfer with SaudiTaxiKSA.", crumb: "Questions", h1: "Questions about booking", intro: "Route and border questions are answered on the route and corridor pages. These are about the booking itself.",
     faqTitle: "Booking and payment", faqs: [
         { q: "Do you do trips inside one city?", a: "No. We only arrange trips to another city or another country. There is no hourly hire and no short taxi service." },

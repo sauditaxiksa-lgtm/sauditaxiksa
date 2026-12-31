@@ -21,7 +21,8 @@ export function RouteMap({ from, to, cities, locale, label, className }: { from?
   const a = getPlace(from)?.node, b = getPlace(to)?.node;
   const path = route ? routes.map((r) => line(r!.path.slice(1).flatMap((n, i) => segment(r!.path[i], n).slice(i ? 1 : 0)))).join("") : "";
   const shown = new Map(labels);
-  if (route) for (const n of ends) if (!shown.has(n)) shown.set(n, n === "abudhabi" ? "b" : n === "makkah" || n === "taif" ? "r" : "t");
+  if (route) for (const n of ends) if (!shown.has(n)) shown.set(n, n === "abudhabi" ? "b" : n === "makkah" || n === "taif" ? "r" : n === "alkharj" ? "b" : "t");
+  if (ends.includes("alkharj") && route) shown.set("riyadh", "t");
   // Neighbours whose names would sit on top of each other
   if (a === "dammam" || b === "dammam" || a === "khobar" || b === "khobar") if (a !== "manama" && b !== "manama") shown.delete("manama");
   if (cities && (ends.includes("khobar") || ends.includes("dammam")) && !ends.includes("manama")) shown.delete("manama");
