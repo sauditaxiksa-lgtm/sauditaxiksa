@@ -18,7 +18,7 @@ import { content } from "@/content";
 import { explore, placePhotos } from "@/content/explore";
 import { sightsFor } from "@/content/stops";
 import { googleMap } from "@/content/google-map";
-import { guideFor, guideLink } from "@/content/guides";
+import { guidesFor, guideLink } from "@/content/guides";
 import { multi } from "@/content/multi";
 import { pages } from "@/content/pages";
 import { airportPhoto, corridorPhoto, placePhoto, routePhoto } from "@/content/photos";
@@ -95,7 +95,7 @@ export function RouteView({ locale, slug }: P) {
             </div>
           </div>
           <p className="px-1 text-soft">{t.moreFrom}{cities.map((l, i) => <span key={l.slug}>{i > 0 && t.and}<Link className="link" href={href(locale, `/locations/${l.slug}`)}>{l.name}</Link></span>)}</p>
-          {cities.map((l) => guideFor(l.placeId)).map((g) => g && <p key={g.slug} className="px-1"><Link className="link" href={href(locale, `/guides/${g.slug}`)}>{guideLink(g, locale)}</Link></p>)}
+          {cities.flatMap((l) => guidesFor(l.placeId)).map((g) => <p key={g.slug} className="px-1"><Link className="link" href={href(locale, `/guides/${g.slug}`)}>{guideLink(g, locale)}</Link></p>)}
           {corridor && <p className="px-1 text-soft">{t.corridorNote}<Link className="link" href={href(locale, `/cross-border/${corridor.slug}`)}>{corridor.name}</Link></p>}
         </aside>
       </div>
@@ -111,7 +111,7 @@ export function LocationView({ locale, slug }: P) {
   const c = content[locale], t = ui[locale], l = c.location(slug);
   if (!l) notFound();
   const airport = c.airports.find((a) => getPlace(a.placeId)!.node === l.placeId);
-  const near = c.locations.filter((x) => x !== l && l.to.includes(x.placeId)).slice(0, 8), book = href(locale, `/book?from=${l.placeId}`), guide = guideFor(l.placeId), x = explore[locale], pics = placePhotos[l.placeId];
+  const near = c.locations.filter((x) => x !== l && l.to.includes(x.placeId)).slice(0, 8), book = href(locale, `/book?from=${l.placeId}`), x = explore[locale], pics = placePhotos[l.placeId];
   return (
     <>
       <PageHead locale={locale} photo={placePhoto[l.placeId]} crumbs={[[pages[locale].locations.crumb, "/locations/"], [l.name, `/locations/${slug}/`]]} title={l.title} intro={l.intro}><PriceButton locale={locale} to={book} /></PageHead>
@@ -125,7 +125,7 @@ export function LocationView({ locale, slug }: P) {
         <GoogleMap from={l.placeId} names={[l.name]} locale={locale} />
         {pics && <Gallery ids={pics} title={x.photosH(l.name)} locale={locale} />}
         <div id="good" className="scroll-mt-36"><Prose sections={l.sections} /></div>
-        {guide && <p className="text-lg"><Link className="link" href={href(locale, `/guides/${guide.slug}`)}>{guideLink(guide, locale)}</Link></p>}
+        {guidesFor(l.placeId).map((guide) => <p key={guide.slug} className="text-lg"><Link className="link" href={href(locale, `/guides/${guide.slug}`)}>{guideLink(guide, locale)}</Link></p>)}
         {airport && <p className="max-w-[68ch] text-lg">{t.landing(airport.name)}<Link className="link" href={href(locale, `/airport-transfers/${airport.slug}`)}>{t.landingLink(airport.city)}</Link>.</p>}
         <div id="questions" className="scroll-mt-36"><Faqs title={t.locFaq(l.name)} items={[...l.faqs, t.share]} /></div>
         <TopicQuestions about={`location:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />

@@ -7,9 +7,9 @@ type Sight = [name: string, text: string, time: string];
 export type GuideText = {
   name: string; title: string; h1: string; description: string; intro: string; days: string; season: string; around: string;
   sights: Sight[]; plan: [when: string, what: string][]; know: { h: string; p: string[] }[]; faqs: Faq[];
-  /** Only for a sight outside the city, where the usual lines about a city do not fit. */ link?: string; getH?: string; getText?: string; ctaH?: string;
+  /** Only for a single sight, where the usual lines about a city do not fit. */ link?: string; getH?: string; getText?: string; ctaH?: string;
 };
-export type Guide = { slug: string; placeId: string; /** A sight near the city, not the city itself. */ outside?: boolean; photo: PhotoId; second?: PhotoId; /** Cities people come from. */ from: string[]; en: GuideText; ar: GuideText };
+export type Guide = { slug: string; placeId: string; /** One sight in or near the city, not the city itself. */ outside?: boolean; photo: PhotoId; second?: PhotoId; /** Cities people come from. */ from: string[]; en: GuideText; ar: GuideText };
 
 /** Opening hours and prices are left out on purpose: they change, and a wrong one spoils somebody's day. */
 export const guides: Guide[] = [
@@ -334,9 +334,62 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "al-masjid-an-nabawi", placeId: "madinah", outside: true, photo: "madinah-umbrellas", second: "madinah", from: ["makkah", "jed", "jeddah", "taif", "yanbu", "alula", "qassim", "riyadh"],
+    en: {
+      name: "Al Masjid an Nabawi", title: "Al Masjid an Nabawi, Madinah: Rawdah and visitor guide", h1: "Al Masjid an Nabawi: a guide to the Prophet's Mosque in Madinah", description: "Visiting Al Masjid an Nabawi in Madinah: the Rawdah permit in Nusuk, the green dome, the umbrellas, Al Baqi, quiet times and how to get there by car.",
+      intro: "The mosque the Prophet Muhammad, peace be upon him, built in Madinah after the Hijrah in 622. It is the second holiest mosque in Islam, and the reason most people come to the city.", days: "2 to 3 days in Madinah", season: "November to March", around: "On foot from nearby hotels",
+      link: "Guide to Al Masjid an Nabawi", getH: "Getting to Al Masjid an Nabawi by private car", getText: "We drive you from another city to your hotel near the mosque, and collect you there when you leave. Cars cannot stop at the gates, so the last few minutes are on foot. We do not offer rides inside Madinah.", ctaH: "Travelling to Madinah?",
+      sights: [
+        ["The Rawdah", "The area between the Prophet's house and his minbar, which he called a garden from the gardens of Paradise. Men and women enter at separate times, with a permit.", "A short timed slot"],
+        ["The Prophet's grave and the green dome", "The green dome stands above the chamber where the Prophet, peace be upon him, is buried beside Abu Bakr and Umar. Visitors pass quietly and give their salam.", "Depends on the queue"],
+        ["The courtyards and umbrellas", "Around 250 giant umbrellas shade the marble courtyards by day and fold away towards sunset. Many families sit here between Maghrib and Isha.", "As long as you like"],
+        ["Al Baqi cemetery", "The oldest cemetery of Madinah, next to the mosque, where many of the Prophet's family and companions are buried. It opens only at certain times, so follow the staff at the gate.", "30 minutes"],
+      ],
+      plan: [["On arrival", "Check in, rest and make wudu before you walk over. Note the number of the gate you use, because the mosque is very large and the gates look alike."], ["The first evening", "Pray Maghrib and Isha in the mosque, and see the courtyards when the umbrellas are closed and the lights are on."], ["The next day", "Fajr in the mosque, then Al Baqi if it is open. Go to your Rawdah slot early, with the permit ready on your phone."], ["Before you leave", "A last prayer, then the road. If you go on to Makkah for Umrah, you enter ihram at Dhul Hulaifah on the way out."]],
+      know: [
+        { h: "How to book the Rawdah", p: ["Permits are free and come only from the official Nusuk app or website, for a fixed date and time. Guides report that a normal permit can be issued once in 365 days, and that extra places sometimes appear for people already near the mosque. The rules and hours change, so trust what the app shows you."] },
+        { h: "Quieter times", p: ["The mosque is busiest in Ramadan, around Hajj, on Fridays and in school holidays. Mid-morning, between Fajr and Dhuhr, is usually calmer. Come early for the five prayers if you want a place inside."] },
+        { h: "Dress and manners", p: ["Wear modest, loose clothes and shoes that are easy to take off, and carry a small bag for them. Keep your voice low and your phone silent. Men and women have separate prayer areas, so agree on a meeting point outside."] },
+        { h: "Elderly visitors and wheelchairs", p: ["The mosque and courtyards are flat, but the distances are long. Choose a hotel close to the side you will use, and ask the staff inside about wheelchairs. If you bring your own, mention it when you book the car."] },
+      ],
+      faqs: [
+        { q: "Do I need a permit to pray in Al Masjid an Nabawi?", a: "No. The mosque is open to Muslims for prayer without a booking. Only the visit to the Rawdah needs a permit from Nusuk." },
+        { q: "Do I need ihram to visit the Prophet's Mosque?", a: "No. Visiting the mosque is not part of Umrah and needs no ihram. You need it only if you travel on to Makkah for Umrah or Hajj." },
+        { q: "Can non-Muslims visit Al Masjid an Nabawi?", a: "The mosque and the central Haram area are for Muslims. Other parts of Madinah are open to everyone, and road signs show where the area begins." },
+        { q: "How far is the mosque from Madinah Airport?", a: "About 20 km. That is a ride inside the city, so use a taxi, a bus or an app. We drive from other cities and airports, such as Jeddah and Yanbu." },
+      ],
+    },
+    ar: {
+      name: "المسجد النبوي", title: "المسجد النبوي: دليل الزائر وتصريح الروضة الشريفة", h1: "المسجد النبوي الشريف في المدينة المنورة: دليل الزائر", description: "زيارة المسجد النبوي في المدينة المنورة: تصريح الروضة في تطبيق نُسك والقبة الخضراء والمظلات والبقيع والأوقات الأهدأ وكيف تصل بالسيارة.",
+      intro: "المسجد الذي بناه النبي محمد صلى الله عليه وسلم في المدينة بعد الهجرة عام 622م. وهو ثاني أقدس مسجد في الإسلام، ومن أجله يأتي معظم الزوار إلى المدينة.", days: "من يومين إلى 3 أيام في المدينة", season: "من نوفمبر إلى مارس", around: "مشيًا من الفنادق القريبة",
+      link: "دليل زيارة المسجد النبوي", getH: "الوصول إلى المسجد النبوي بسيارة خاصة", getText: "نوصلك من مدينة أخرى إلى فندقك قرب المسجد ونأخذك منه عند المغادرة. لا يمكن للسيارات الوقوف عند الأبواب، فتكون الدقائق الأخيرة مشيًا. ولا نقدم رحلات داخل المدينة المنورة.", ctaH: "مسافر إلى المدينة المنورة؟",
+      sights: [
+        ["الروضة الشريفة", "ما بين بيت النبي صلى الله عليه وسلم ومنبره، وقد وصفها بأنها روضة من رياض الجنة. يدخل الرجال والنساء في أوقات منفصلة وبتصريح.", "موعد قصير محدد"],
+        ["القبر الشريف والقبة الخضراء", "تعلو القبة الخضراء الحجرة التي دُفن فيها النبي صلى الله عليه وسلم وإلى جانبه أبو بكر وعمر رضي الله عنهما. يمر الزوار بهدوء ويسلّمون.", "حسب الزحام"],
+        ["الساحات والمظلات", "نحو 250 مظلة عملاقة تظلل الساحات الرخامية نهارًا وتُطوى قرب الغروب. وتجلس فيها عائلات كثيرة بين المغرب والعشاء.", "كما تشاء"],
+        ["مقبرة البقيع", "أقدم مقابر المدينة، بجوار المسجد، وفيها كثير من آل البيت والصحابة رضي الله عنهم. تُفتح في أوقات محددة فقط، فاتبع تعليمات الموظفين عند البوابة.", "30 دقيقة"],
+      ],
+      plan: [["عند الوصول", "استلم غرفتك واسترح وتوضأ قبل الذهاب إلى المسجد. واحفظ رقم الباب الذي دخلت منه، فالمسجد كبير جدًا والأبواب متشابهة."], ["المساء الأول", "صلِّ المغرب والعشاء في المسجد، وشاهد الساحات بعد طي المظلات وإضاءة الأنوار."], ["اليوم التالي", "صلاة الفجر في المسجد ثم البقيع إن كان مفتوحًا. واذهب إلى موعد الروضة مبكرًا والتصريح جاهز في هاتفك."], ["قبل المغادرة", "صلاة أخيرة ثم الطريق. وإن كنت متجهًا إلى مكة للعمرة فإحرامك من ذي الحليفة عند الخروج من المدينة."]],
+      know: [
+        { h: "كيف تحجز زيارة الروضة", p: ["التصاريح مجانية ولا تصدر إلا من تطبيق نُسك الرسمي أو موقعه، بتاريخ ووقت محددين. وتذكر الأدلة أن التصريح المعتاد يصدر مرة كل 365 يومًا، وأن أماكن إضافية قد تظهر أحيانًا لمن هم قرب المسجد. تتغير القواعد والأوقات، فاعتمد على ما يظهر لك في التطبيق."] },
+        { h: "الأوقات الأهدأ", p: ["يشتد الزحام في رمضان وحول موسم الحج وأيام الجمعة والإجازات المدرسية. ويكون الضحى، بين الفجر والظهر، أهدأ عادة. وتعال مبكرًا للصلوات الخمس إن أردت مكانًا في الداخل."] },
+        { h: "اللباس والآداب", p: ["البس ثيابًا ساترة واسعة وحذاءً سهل الخلع، واحمل كيسًا صغيرًا له. اخفض صوتك واجعل هاتفك صامتًا. وللرجال والنساء أماكن صلاة منفصلة، فاتفقوا على نقطة لقاء في الخارج."] },
+        { h: "كبار السن والكراسي المتحركة", p: ["أرض المسجد والساحات مستوية لكن المسافات طويلة. اختر فندقًا قريبًا من الجهة التي ستستخدمها، واسأل الموظفين في الداخل عن الكراسي المتحركة. وإن كان معك كرسيك فاذكره عند حجز السيارة."] },
+      ],
+      faqs: [
+        { q: "هل أحتاج إلى تصريح للصلاة في المسجد النبوي؟", a: "لا. المسجد مفتوح للمسلمين للصلاة دون حجز. زيارة الروضة وحدها تحتاج إلى تصريح من نُسك." },
+        { q: "هل تحتاج زيارة المسجد النبوي إلى إحرام؟", a: "لا. زيارة المسجد ليست من أعمال العمرة ولا تحتاج إلى إحرام. تحتاج إليه فقط إذا تابعت إلى مكة للعمرة أو الحج." },
+        { q: "هل يمكن لغير المسلمين زيارة المسجد النبوي؟", a: "المسجد ومنطقة الحرم المركزية للمسلمين. وبقية المدينة المنورة مفتوحة للجميع، وتبين لوحات الطرق بداية المنطقة." },
+        { q: "كم يبعد المسجد النبوي عن مطار المدينة؟", a: "نحو 20 كم، وهو مشوار داخل المدينة، فاستخدم سيارة أجرة أو الحافلة أو تطبيقًا. ونحن ننقلك من المدن والمطارات الأخرى مثل جدة وينبع." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);
+/** The city guide first, then the guides to single sights there. */
+export const guidesFor = (placeId: string) => guides.filter((g) => g.placeId === placeId);
 
 export const guideLink = (g: Guide, locale: Locale) => g[locale].link ?? guideUi[locale].link(g[locale].name);
 
