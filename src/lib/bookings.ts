@@ -22,6 +22,8 @@ export type Booking = {
   traveller_name: string | null; traveller_phone: string | null;
   /** A second address in the starting city. */
   second_pickup: string | null;
+  /** Days earlier or later that would also suit. Null for exact dates. */
+  flex_days: number | null;
   /** Where the driver waits, and a link to a map. Null until the office sets it. */
   meeting_place: string | null; meeting_map: string | null;
   amount_paid: number; paid_at: string; created_at: string; updated_at: string;
@@ -43,7 +45,7 @@ const toPartner = (row: unknown): Partner => {
 const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const newRef = () => "STK-" + Array.from({ length: 6 }, () => alphabet[randomInt(alphabet.length)]).join("");
 
-export async function createBooking(v: BookingInput, extras: { stops: string[]; plan: string; secondPickup?: string; traveller?: { name: string; phone: string } } = { stops: [], plan: "" }) {
+export async function createBooking(v: BookingInput, extras: { stops: string[]; plan: string; secondPickup?: string; flexDays?: number; traveller?: { name: string; phone: string } } = { stops: [], plan: "" }) {
   const c = await db();
   const ref = newRef(), token = randomBytes(18).toString("base64url"), at = now();
   const ret = v.tripType === "return";
@@ -59,6 +61,7 @@ export async function createBooking(v: BookingInput, extras: { stops: string[]; 
   if (extras.stops.length || extras.plan) await c.execute({ sql: "INSERT INTO booking_extras (booking_id, stops, plan) VALUES (?,?,?)", args: [id, JSON.stringify(extras.stops), extras.plan] });
   if (extras.traveller) await c.execute({ sql: "INSERT INTO booking_travellers (booking_id, traveller_name, traveller_phone) VALUES (?,?,?)", args: [id, extras.traveller.name, extras.traveller.phone] });
   if (extras.secondPickup) await c.execute({ sql: "INSERT INTO booking_pickups (booking_id, second_pickup) VALUES (?,?)", args: [id, extras.secondPickup] });
+  if (extras.flexDays) await c.execute({ sql: "INSERT INTO booking_flex (booking_id, flex_days) VALUES (?,?)", args: [id, extras.flexDays] });
   await addEvent(id, "customer", "Request received from the website");
   return (await getBooking(id))!;
 }
@@ -72,7 +75,7 @@ export async function getEvents(bookingId: number) {
   const r = await (await db()).execute({ sql: "SELECT * FROM events WHERE booking_id = ? ORDER BY id DESC", args: [bookingId] });
   return r.rows.map((x) => plain<BookingEvent>(x));
 }
-const withExtras = "SELECT * FROM bookings LEFT JOIN booking_extras ON booking_extras.booking_id = bookings.id LEFT JOIN booking_travellers ON booking_travellers.booking_id = bookings.id LEFT JOIN trip_meeting ON trip_meeting.booking_id = bookings.id LEFT JOIN booking_pickups ON booking_pickups.booking_id = bookings.id";
+const withExtras = "SELECT * FROM bookings LEFT JOIN booking_extras ON booking_extras.booking_id = bookings.id LEFT JOIN booking_travellers ON booking_travellers.booking_id = bookings.id LEFT JOIN trip_meeting ON trip_meeting.booking_id = bookings.id LEFT JOIN booking_pickups ON booking_pickups.booking_id = bookings.id LEFT JOIN booking_flex ON booking_flex.booking_id = bookings.id";
 export async function getBooking(id: number) {
   const r = await (await db()).execute({ sql: `${withExtras} WHERE id = ?`, args: [id] });
   return r.rows[0] ? plain<Booking>(r.rows[0]) : null;

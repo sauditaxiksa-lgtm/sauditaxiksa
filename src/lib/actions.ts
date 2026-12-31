@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { tripDict } from "@/content/trip-dict";
+import { flexChoices } from "@/content/trip-extras";
 import { companyText, enquiryKinds } from "@/content/company";
 import { serviceOpen } from "@/content/launch";
 import { isCrossBorder, tooClose } from "@/content/places";
@@ -22,6 +23,7 @@ import { canCancel, refundOpen } from "./refund";
 import { findPlan } from "./trip-plan";
 import { topic } from "./topics";
 import { addMessage } from "./trip-messages";
+import { startSharing, stopSharing } from "./trip-share";
 
 export type FormState = { errors?: Record<string, string>; problem?: "failed" | "limited" } | null;
 
@@ -53,7 +55,7 @@ export async function submitBooking(_: FormState, form: FormData): Promise<FormS
     if (form.get("website")) return { problem: "failed" };
     if (!(await underLimit(`book:${clientKey(await headers())}`, 8, 60))) return { problem: "limited" };
     const d = parsed.data, can = stopsFor(d.from, d.to);
-    const b = await createBooking(d, { secondPickup: String(form.get("secondPickup") ?? "").trim().slice(0, 200), traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
+    const b = await createBooking(d, { flexDays: Number(flexChoices.find((x) => x === form.get("flex")) ?? 0), secondPickup: String(form.get("secondPickup") ?? "").trim().slice(0, 200), traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
     token = b.token;
     await Promise.all([notifyCustomer(b), notifyOffice(b, "New request")]);
   } catch (e) {
@@ -160,6 +162,19 @@ export async function sendMessage(form: FormData) {
   await addMessage(b.id, "customer", text);
   await notifyOffice(b, `New message from the customer: ${text}`);
   back("sent");
+}
+
+export async function shareTrip(form: FormData) {
+  const b = await getBookingByToken(String(form.get("token") ?? ""));
+  if (!b) redirect("/");
+  if (!["completed", "cancelled"].includes(b.status)) await startSharing(b.id);
+  redirect(`/trip/${b.token}/?share=on#share`);
+}
+export async function unshareTrip(form: FormData) {
+  const b = await getBookingByToken(String(form.get("token") ?? ""));
+  if (!b) redirect("/");
+  await stopSharing(b.id);
+  redirect(`/trip/${b.token}/?share=off#share`);
 }
 
 export async function cancelTrip(form: FormData) {

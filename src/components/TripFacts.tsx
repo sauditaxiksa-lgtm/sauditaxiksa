@@ -1,6 +1,7 @@
 import type { Booking } from "@/lib/bookings";
 import { planName, stopNames, vehicleLabel } from "@/lib/messages";
 import { tripDict } from "@/content/trip-dict";
+import { tripExtras } from "@/content/trip-extras";
 
 export function Facts({ items }: { items: [string, string | number | null | undefined, boolean?][] }) {
   return (
@@ -16,6 +17,7 @@ export function TripFacts({ b, locale = b.locale }: { b: Booking; locale?: "en" 
   return (
     <Facts items={[
       [t.date, `${b.date} ${b.time}`, true], [t.returnTrip, b.return_date && `${b.return_date} ${b.return_time}`, true],
+      [tripExtras[locale].flexFact, b.flex_days && tripExtras[locale].flexDays(b.flex_days)],
       [t.traveller, b.traveller_name], [t.travellerPhone, b.traveller_phone, true],
       [t.plan, planName(b, locale)], [t.stops, stopNames(b, locale)],
       [t.pickup, b.from_detail], [t.pickup2, b.second_pickup], [t.dropoff, b.to_detail], [t.flight, b.flight, true],

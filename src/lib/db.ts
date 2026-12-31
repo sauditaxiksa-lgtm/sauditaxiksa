@@ -117,6 +117,16 @@ const schema = [
     booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
     second_pickup TEXT NOT NULL
   )`,
+  // How many days earlier or later the customer could also travel.
+  `CREATE TABLE IF NOT EXISTS booking_flex (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    flex_days INTEGER NOT NULL
+  )`,
+  // View-only links for family and friends.
+  `CREATE TABLE IF NOT EXISTS trip_shares (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    share_code TEXT NOT NULL UNIQUE
+  )`,
   // The exact place where the driver waits, set by the office.
   `CREATE TABLE IF NOT EXISTS trip_meeting (
     booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),

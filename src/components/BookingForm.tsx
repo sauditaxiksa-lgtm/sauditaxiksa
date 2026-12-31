@@ -7,12 +7,13 @@ import { MAX_STOPS, stopLabel, stopsFor, stopText } from "@/content/stops";
 import { crossesAnywhere, legsOf, planFits, type PlanInfo } from "@/content/tour-plan";
 import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
 import { submitBooking } from "@/lib/actions";
+import { flexChoices, tripExtras } from "@/content/trip-extras";
 import { saveDraft } from "@/lib/draft";
 import { refundNote } from "@/lib/refund";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
 
-export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags" | "plan" | "stops", string>>;
+export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags" | "plan" | "stops" | "flex", string>>;
 const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 type TripType = "oneway" | "return";
 
@@ -108,6 +109,14 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             {row("time", f.time, <input {...attrs("time")} type="time" value={time} onChange={(e) => setTime(e.target.value)} />)}
             {type === "return" && row("returnDate", f.returnDate, <input {...attrs("returnDate")} type="date" min={date || today} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />)}
             {type === "return" && row("returnTime", f.returnTime, <input {...attrs("returnTime")} type="time" />)}
+            <fieldset className="sm:col-span-2" aria-describedby="h-flex">
+              <legend className="label">{tripExtras[locale].flexH}</legend>
+              <div className="flex flex-wrap gap-2">{flexChoices.map((v) => (
+                <label key={v} className="flex min-h-11 cursor-pointer items-center rounded-full border border-line px-4 hover:border-brand has-checked:border-brand has-checked:bg-brand has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#6f7bff]">
+                  <input type="radio" name="flex" value={v} defaultChecked={v === (flexChoices.includes(initial.flex ?? "") ? initial.flex : "0")} className="sr-only" />{tripExtras[locale].flex[v]}
+                </label>))}</div>
+              <p id="h-flex" className="mt-2 text-sm text-soft">{tripExtras[locale].flexHint}</p>
+            </fieldset>
             {fromAirport && row("flight", f.flight, <input {...attrs("flight", true)} dir="ltr" maxLength={20} />, { optional: true, hint: f.flightHint, wide: true })}
           </div>
           {stops.length > 0 && !plan?.start && (

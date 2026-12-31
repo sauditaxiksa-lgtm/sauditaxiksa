@@ -2,6 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Messages } from "@/components/Messages";
 import { ManageTrip } from "@/components/ManageTrip";
+import { ShareTrip } from "@/components/ShareTrip";
+import { SplitPrice } from "@/components/SplitPrice";
+import { TripMap, TripRoad } from "@/components/TripRoad";
 import { DraftSent } from "@/components/Resume";
 import { TripChecklist } from "@/components/TripChecklist";
 import { ReviewBox } from "@/components/ReviewBox";
@@ -18,6 +21,7 @@ import { refundNote } from "@/lib/refund";
 import { getReviewFor } from "@/lib/reviews";
 import { customerEmailReady } from "@/lib/notify";
 import { getMessages } from "@/lib/trip-messages";
+import { getShareCode } from "@/lib/trip-share";
 import { site, waLink } from "@/lib/site";
 
 export default async function Page({ params, searchParams }: PageProps<"/trip/[token]">) {
@@ -26,6 +30,7 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
   const t = tripDict[b.locale], review = b.status === "completed" ? await getReviewFor(b.id) : null, q = await searchParams, invalid = q.review === "invalid";
   const expired = b.status === "quoted" && b.quote_valid_until < todayInRiyadh();
   const showDriver = b.status === "assigned" || b.status === "completed";
+  const open = !["completed", "cancelled"].includes(b.status), code = open ? await getShareCode(b.id) : null;
   const chat = await getMessages(b.id), said = q.message === "sent" || q.message === "invalid" || q.message === "limited" ? q.message : null;
   return (
     <div className="wrap grid items-start gap-12 py-12 lg:grid-cols-[1.2fr_1fr]">
@@ -49,12 +54,14 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
               </form>
             )}
             <Link href={`/trip/${b.token}/document/`} className="link mt-5 inline-block">{b.amount_paid > 0 ? t.receiptDoc : t.quoteDoc}</Link>
+            {open && b.passengers > 1 && <SplitPrice amount={b.quote_amount} currency={b.quote_currency} people={b.passengers} locale={b.locale} />}
           </section>
         )}
         {showDriver && <section className="mt-8"><Facts items={[[t.driver, b.driver_name], [t.phone, b.driver_phone, true], [t.vehicle, b.vehicle_model], [t.plate, b.plate, true]]} /></section>}
         {b.meeting_place && ["confirmed", "assigned"].includes(b.status) && <section className="mt-8 rounded-xl border-2 border-brand p-6"><h2 className="text-xl">{t.meet.h}</h2><p dir="auto" className="mt-2 text-lg">{b.meeting_place}</p>{b.meeting_map && <a className="btn btn-line mt-4" href={b.meeting_map} target="_blank" rel="noopener noreferrer">{t.meet.map}</a>}</section>}
         {b.status === "completed" && <ReviewBox b={b} review={review} invalid={invalid} />}
-        {!["completed", "cancelled"].includes(b.status) && <TripChecklist id={b.ref} items={checklist(b)} locale={b.locale} />}
+        {open && <ShareTrip b={b} code={code} stopped={q.share === "off"} />}
+        {open && <TripChecklist id={b.ref} items={checklist(b)} locale={b.locale} />}
         <DraftSent />
         <ManageTrip b={b} result={typeof q.manage === "string" ? q.manage : undefined} />
         <section id="messages" className="mt-10 scroll-mt-24">
@@ -74,6 +81,7 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
         <p className="mb-4 mt-2 text-lg font-medium text-brand">{routeLabel(b, b.locale)}</p>
         <TripFacts b={b} />
         <p className="mt-4 text-sm text-soft">{t.partnerNote}</p>
+        {open && <><TripMap b={b} /><TripRoad b={b} /></>}
       </section>
     </div>
   );
