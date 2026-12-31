@@ -1,6 +1,7 @@
 import type { Booking } from "@/lib/bookings";
 import { planName, stopNames, vehicleLabel } from "@/lib/messages";
 import { tripDict } from "@/content/trip-dict";
+import { drive, wishList } from "@/content/drive";
 import { tripExtras } from "@/content/trip-extras";
 
 export function Facts({ items }: { items: [string, string | number | null | undefined, boolean?][] }) {
@@ -22,6 +23,7 @@ export function TripFacts({ b, locale = b.locale }: { b: Booking; locale?: "en" 
       [t.plan, planName(b, locale)], [t.stops, stopNames(b, locale)],
       [t.pickup, b.from_detail], [t.pickup2, b.second_pickup], [t.dropoff, b.to_detail], [t.flight, b.flight, true],
       [t.people, b.passengers], [t.bags, b.bags], [t.childSeats, b.child_seats], [t.vehicle, vehicleLabel(b.vehicle, locale)],
+      [drive[locale].signFact, b.sign_name], [drive[locale].wishFact, wishList(b.wishes).map((w) => drive[locale].wish[w]).join(locale === "ar" ? "، " : ", ")],
     ]} />
   );
 }

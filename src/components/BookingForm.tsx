@@ -7,6 +7,7 @@ import { MAX_STOPS, stopLabel, stopsFor, stopText } from "@/content/stops";
 import { crossesAnywhere, legsOf, planFits, type PlanInfo } from "@/content/tour-plan";
 import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
 import { submitBooking } from "@/lib/actions";
+import { drive, wishIds } from "@/content/drive";
 import { flexChoices, tripExtras } from "@/content/trip-extras";
 import { saveDraft } from "@/lib/draft";
 import { refundNote } from "@/lib/refund";
@@ -20,14 +21,14 @@ type TripType = "oneway" | "return";
 const whole = (v: string | undefined, min: number, max: number) => (v && /^\d{1,2}$/.test(v) && +v >= min && +v <= max ? +v : 2);
 
 export function BookingForm({ locale, today, initial, tour }: { locale: Locale; today: string; initial: Initial; tour?: PlanInfo }) {
-  const t = dicts[locale], f = t.form;
+  const t = dicts[locale], f = t.form, w = drive[locale];
   const [state, action, pending] = useActionState(submitBooking, null);
   const [type, setType] = useState<TripType>(initial.type === "return" ? "return" : "oneway");
   const [from, setFrom] = useState(getPlace(initial.from)?.id ?? "");
   const [to, setTo] = useState(tooClose(initial.from, initial.to) ? "" : getPlace(initial.to)?.id ?? "");
   const [date, setDate] = useState(initial.date ?? "");
   const [vehicle, setVehicle] = useState<VehicleId | "any">(getVehicle(initial.vehicle)?.id ?? "any");
-  const [time, setTime] = useState(initial.time ?? ""), [other, setOther] = useState(false), [second, setSecond] = useState(false);
+  const [time, setTime] = useState(initial.time ?? ""), [other, setOther] = useState(false), [second, setSecond] = useState(false), [business, setBusiness] = useState(false);
   const [returnDate, setReturnDate] = useState("");
   const [picked, setPicked] = useState<string[]>(() => (initial.stops ?? "").split(".").filter(Boolean).slice(0, MAX_STOPS));
   const stops = stopsFor(from, to), chosen = picked.filter((x) => stops.includes(x)), st = stopText[locale];
@@ -118,6 +119,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
               <p id="h-flex" className="mt-2 text-sm text-soft">{tripExtras[locale].flexHint}</p>
             </fieldset>
             {fromAirport && row("flight", f.flight, <input {...attrs("flight", true)} dir="ltr" maxLength={20} />, { optional: true, hint: f.flightHint, wide: true })}
+            {fromAirport && row("signName", w.sign, <input {...attrs("signName", true)} dir="auto" maxLength={60} />, { optional: true, hint: w.signHint, wide: true })}
           </div>
           {stops.length > 0 && !plan?.start && (
             <fieldset className="mt-6">
@@ -168,6 +170,11 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             </div>
             {Err({ k: "vehicle" })}
           </fieldset>
+          <fieldset className="mt-6" aria-describedby="h-wish">
+            <legend className="label">{w.wishH}<span className="font-normal text-soft"> ({f.optional})</span></legend>
+            <div className="flex flex-wrap gap-2">{wishIds.map((x) => <label key={x} className="flex min-h-11 cursor-pointer items-center rounded-full border border-line px-4 hover:border-brand has-checked:border-brand has-checked:bg-brand has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#6f7bff]"><input type="checkbox" name="wish" value={x} className="sr-only" />{w.wish[x]}</label>)}</div>
+            <p id="h-wish" className="mt-2 max-w-[60ch] text-sm text-soft">{w.wishHint}</p>
+          </fieldset>
         </fieldset>
 
         <fieldset>
@@ -182,6 +189,12 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             </div>
             {other && row("travellerName", f.travellerName, <input {...attrs("travellerName")} maxLength={100} />)}
             {other && row("travellerPhone", f.travellerPhone, <input {...attrs("travellerPhone")} type="tel" dir="ltr" maxLength={25} />)}
+            <div className="sm:col-span-2">
+              <label className="flex cursor-pointer items-center gap-3"><input type="checkbox" name="business" value="yes" checked={business} onChange={(e) => setBusiness(e.target.checked)} className="size-5 shrink-0 accent-brand" />{w.company}</label>
+              {business && <p className="mt-2 max-w-[60ch] text-sm text-soft">{w.companyHint}</p>}
+            </div>
+            {business && row("companyName", w.companyName, <input {...attrs("companyName")} autoComplete="organization" maxLength={120} />, { optional: true })}
+            {business && row("companyRef", w.companyRef, <input {...attrs("companyRef")} dir="auto" maxLength={60} />, { optional: true })}
             {row("notes", f.notes, <textarea {...attrs("notes", true)} rows={4} maxLength={1500} />, { optional: true, hint: f.notesHint, wide: true })}
           </div>
           <label className="mt-6 flex cursor-pointer items-start gap-3">

@@ -9,6 +9,7 @@ import { todayInRiyadh } from "./booking-schema";
 import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking, getBooking, getPartner, partnerProblem, recordPayment, savePartner, saveQuote } from "./bookings";
 import { clientKey } from "./client-key";
 import { underLimit } from "./db";
+import { openDrive } from "./drive";
 import { deleteEnquiry, setEnquiryStatus } from "./enquiries";
 import { crossesBorder } from "./messages";
 import { notifyCustomer, replyToCustomer, sendAnswer, sendMeeting } from "./notify";
@@ -71,8 +72,17 @@ export async function assignAction(f: FormData) {
   const costText = s(f, "cost"), cost = costText ? Number(costText) : null;
   if (cost !== null && !(cost >= 0)) return done(b.id, "The cost must be a number.", true);
   if (!(await assignPartner(b.id, { partner, cost, ...a }))) return done(b.id, stale, true);
+  // A different driver gets a new link, and the old one stops working.
+  await openDrive(b.id, a.driverPhone !== b.driver_phone);
   await tell(b.id);
   done(b.id, "Driver assigned. Send the details to the customer below.");
+}
+export async function driverLinkAction(f: FormData) {
+  const b = await load(f);
+  if (b.status !== "assigned") return done(b.id, stale, true);
+  await openDrive(b.id, true);
+  await addEvent(b.id, "admin", "New link for the driver");
+  done(b.id, "New driver link ready. The old one no longer works.");
 }
 export async function completeAction(f: FormData) {
   const b = await load(f);

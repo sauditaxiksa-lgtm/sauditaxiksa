@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { Facts } from "@/components/TripFacts";
+import { TripProgress } from "@/components/TripProgress";
 import { TripMap } from "@/components/TripRoad";
 import { tripDict } from "@/content/trip-dict";
 import { tripExtras } from "@/content/trip-extras";
+import { getDrive } from "@/lib/drive";
 import { planName, routeLabel, stopNames } from "@/lib/messages";
 import { getSharedBooking } from "@/lib/trip-share";
 
@@ -17,6 +19,7 @@ export default async function Page({ params }: PageProps<"/trip/shared/[code]">)
         <p className="text-soft">{x.viewTitle}</p>
         <h1 className="mt-2 text-4xl text-brand">{routeLabel(b, b.locale)}</h1>
         <p className="mt-4 max-w-[56ch] text-lg">{b.status === "cancelled" ? x.off : b.status === "completed" ? x.over : x.viewText}</p>
+        {driver && <TripProgress d={await getDrive(b.id)} locale={b.locale} />}
         {open && <>
           {b.meeting_place && ["confirmed", "assigned"].includes(b.status) && <section className="mt-8 rounded-xl border-2 border-brand p-6"><h2 className="text-xl">{t.meet.h}</h2><p dir="auto" className="mt-2 text-lg">{b.meeting_place}</p>{b.meeting_map && <a className="btn btn-line mt-4" href={b.meeting_map} target="_blank" rel="noopener noreferrer">{t.meet.map}</a>}</section>}
           <section className="mt-8">{driver ? <Facts items={[[t.driver, b.driver_name], [t.phone, b.driver_phone, true], [t.vehicle, b.vehicle_model], [t.plate, b.plate, true]]} /> : <p className="rounded-xl bg-mist p-5">{x.soon}</p>}</section>

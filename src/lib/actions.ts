@@ -4,9 +4,10 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { tripDict } from "@/content/trip-dict";
 import { flexChoices } from "@/content/trip-extras";
+import { wishIds } from "@/content/drive";
 import { companyText, enquiryKinds } from "@/content/company";
 import { serviceOpen } from "@/content/launch";
-import { isCrossBorder, tooClose } from "@/content/places";
+import { getPlace, isCrossBorder, tooClose } from "@/content/places";
 import { MAX_STOPS, stopsFor } from "@/content/stops";
 import { crossesAnywhere, legsOf, planFits } from "@/content/tour-plan";
 import { bookingSchema, isPhone, todayInRiyadh } from "./booking-schema";
@@ -55,7 +56,8 @@ export async function submitBooking(_: FormState, form: FormData): Promise<FormS
     if (form.get("website")) return { problem: "failed" };
     if (!(await underLimit(`book:${clientKey(await headers())}`, 8, 60))) return { problem: "limited" };
     const d = parsed.data, can = stopsFor(d.from, d.to);
-    const b = await createBooking(d, { flexDays: Number(flexChoices.find((x) => x === form.get("flex")) ?? 0), secondPickup: String(form.get("secondPickup") ?? "").trim().slice(0, 200), traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
+    const line = (k: string, max: number) => String(form.get(k) ?? "").replace(/\s+/g, " ").trim().slice(0, max), wishes = form.getAll("wish").map(String);
+    const b = await createBooking(d, { wishes: wishIds.filter((x) => wishes.includes(x)), signName: getPlace(d.from)?.airport ? line("signName", 60) : "", company: form.get("business") === "yes" ? { name: line("companyName", 120), ref: line("companyRef", 60) } : undefined, flexDays: Number(flexChoices.find((x) => x === form.get("flex")) ?? 0), secondPickup: String(form.get("secondPickup") ?? "").trim().slice(0, 200), traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
     token = b.token;
     await Promise.all([notifyCustomer(b), notifyOffice(b, "New request")]);
   } catch (e) {

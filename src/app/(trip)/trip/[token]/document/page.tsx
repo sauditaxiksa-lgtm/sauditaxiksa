@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/PrintButton";
 import { Facts, TripFacts } from "@/components/TripFacts";
+import { drive } from "@/content/drive";
 import { tripDict } from "@/content/trip-dict";
 import { getBookingByToken } from "@/lib/bookings";
 import { money, routeLabel } from "@/lib/messages";
@@ -31,7 +32,7 @@ export default async function Page({ params }: PageProps<"/trip/[token]/document
         </div>
       </header>
       <h2 className="mb-3 mt-8 text-xl text-brand">{routeLabel(b, b.locale)}</h2>
-      <Facts items={[[t.customer, b.name], [t.phone, b.phone, true]]} />
+      <Facts items={[[t.customer, b.name], [t.phone, b.phone, true], [drive[b.locale].companyFact, b.company_name], [drive[b.locale].refOwn, b.company_ref]]} />
       <TripFacts b={b} />
       {b.quote_includes && <><h2 className="mt-6 text-lg">{t.includes}</h2><p className="mt-1 whitespace-pre-line">{b.quote_includes}</p></>}
       <div className="mt-8 ms-auto max-w-sm">

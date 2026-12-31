@@ -16,6 +16,13 @@ export const vehicleLabel = (id: string, locale: "en" | "ar" = "en") =>
   getVehicle(id)?.[locale] ?? (locale === "ar" ? "حسب اقتراحكم" : "Recommend one for me");
 export const money = (n: number, cur: string) => `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })} ${cur}`;
 
+/** Local numbers such as 05XXXXXXXX do not work in wa.me links. */
+export const waNumber = (phone: string) => phone.replace(/\D/g, "").replace(/^00/, "").replace(/^05(\d{8})$/, "9665$1");
+export const driverUrl = (code: string) => `${site.url}/trip/driver/${code}/`;
+/** Goes to the driver. The page behind the link has the rest, so no passenger details are in the message itself. */
+export const driverMessage = (b: Booking, code: string) =>
+  `${b.driver_name}, your trip ${b.ref}\n${routeLabel(b)}\n${b.date} ${b.time}\nOpen this page for the details, and tap a button at each step.\nEnglish: ${driverUrl(code)}\nالعربية: ${driverUrl(code)}?lang=ar\nاردو: ${driverUrl(code)}?lang=ur`;
+
 export const meetingLine = (b: Booking) => (b.meeting_place ? `${b.locale === "ar" ? "مكان اللقاء" : "Meeting point"}: ${b.meeting_place}${b.meeting_map ? `\n${b.meeting_map}` : ""}` : "");
 
 /** Text for the message that matches the booking's current status, in the customer's language. */

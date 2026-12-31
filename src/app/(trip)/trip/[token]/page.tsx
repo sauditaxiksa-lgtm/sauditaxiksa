@@ -6,6 +6,7 @@ import { ShareTrip } from "@/components/ShareTrip";
 import { SplitPrice } from "@/components/SplitPrice";
 import { TripMap, TripRoad } from "@/components/TripRoad";
 import { DraftSent } from "@/components/Resume";
+import { TripProgress } from "@/components/TripProgress";
 import { TripChecklist } from "@/components/TripChecklist";
 import { ReviewBox } from "@/components/ReviewBox";
 import { Facts, TripFacts } from "@/components/TripFacts";
@@ -16,6 +17,7 @@ import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBookingByToken } from "@/lib/bookings";
 import { href } from "@/lib/links";
 import { money, routeLabel } from "@/lib/messages";
+import { getDrive } from "@/lib/drive";
 import { checklist } from "@/lib/checklist";
 import { refundNote } from "@/lib/refund";
 import { getReviewFor } from "@/lib/reviews";
@@ -31,6 +33,7 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
   const expired = b.status === "quoted" && b.quote_valid_until < todayInRiyadh();
   const showDriver = b.status === "assigned" || b.status === "completed";
   const open = !["completed", "cancelled"].includes(b.status), code = open ? await getShareCode(b.id) : null;
+  const progress = b.status === "assigned" ? await getDrive(b.id) : null;
   const chat = await getMessages(b.id), said = q.message === "sent" || q.message === "invalid" || q.message === "limited" ? q.message : null;
   return (
     <div className="wrap grid items-start gap-12 py-12 lg:grid-cols-[1.2fr_1fr]">
@@ -39,6 +42,7 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/[t
         <h1 className="mt-2 text-4xl text-brand">{t.head[b.status]}</h1>
         <p className="mt-4 max-w-[56ch] text-lg">{expired ? t.expired : t.text[b.status]}</p>
 
+        {b.status === "assigned" && <TripProgress d={progress} locale={b.locale} />}
         {b.quote_amount != null && b.status !== "cancelled" && (
           <section className="mt-8 rounded-xl bg-mist p-6">
             <p className="text-soft">{t.price}</p>

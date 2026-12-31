@@ -122,6 +122,24 @@ const schema = [
     booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
     flex_days INTEGER NOT NULL
   )`,
+  // What the customer would like on the drive, the name for the sign, and the details an employer wants on the receipt.
+  `CREATE TABLE IF NOT EXISTS booking_wishes (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    wishes TEXT NOT NULL DEFAULT '[]',
+    sign_name TEXT NOT NULL DEFAULT '',
+    company_name TEXT NOT NULL DEFAULT '',
+    company_ref TEXT NOT NULL DEFAULT ''
+  )`,
+  // The driver's private link and the steps reported with it.
+  `CREATE TABLE IF NOT EXISTS trip_drives (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    driver_code TEXT NOT NULL UNIQUE,
+    leg INTEGER NOT NULL DEFAULT 1,
+    way_at TEXT NOT NULL DEFAULT '',
+    arrived_at TEXT NOT NULL DEFAULT '',
+    started_at TEXT NOT NULL DEFAULT '',
+    ended_at TEXT NOT NULL DEFAULT ''
+  )`,
   // View-only links for family and friends.
   `CREATE TABLE IF NOT EXISTS trip_shares (
     booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),

@@ -4,11 +4,13 @@ import { AdminBar } from "@/components/AdminBar";
 import { Messages } from "@/components/Messages";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { serviceOpen } from "@/content/launch";
-import { assignAction, cancelAction, completeAction, confirmAction, meetingAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
+import { assignAction, cancelAction, completeAction, confirmAction, driverLinkAction, meetingAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/auth";
 import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBooking, getEvents, listPartners, partnerProblem } from "@/lib/bookings";
-import { crossesBorder, money, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
+import { drive, steps } from "@/content/drive";
+import { clock, getDrive } from "@/lib/drive";
+import { crossesBorder, driverMessage, driverUrl, money, waNumber, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
 import { customerEmailReady } from "@/lib/notify";
 import { waLink } from "@/lib/site";
 import { getMessages } from "@/lib/trip-messages";
@@ -21,12 +23,11 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
   const b = await getBooking(Number((await params).id));
   if (!b) notFound();
   const q = await searchParams;
-  const [events, partners, chat] = await Promise.all([getEvents(b.id), listPartners(), getMessages(b.id)]);
+  const [events, partners, chat, trip] = await Promise.all([getEvents(b.id), listPartners(), getMessages(b.id), getDrive(b.id)]);
   const open = !["completed", "cancelled"].includes(b.status), crosses = crossesBorder(b);
   const checked = partners.map((p) => ({ p, problem: partnerProblem(p, b) })), usable = checked.filter((x) => !x.problem);
   const m = statusMessage(b)!, today = todayInRiyadh();
-  // Local numbers such as 05XXXXXXXX do not work in wa.me links
-  const phone = b.phone.replace(/\D/g, "").replace(/^00/, "").replace(/^05(\d{8})$/, "9665$1");
+  const phone = waNumber(b.phone);
   const balance = b.quote_amount == null ? 0 : b.quote_amount - b.amount_paid;
   const id = <input type="hidden" name="id" value={b.id} />;
   return (
@@ -34,7 +35,7 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
       <main className="wrap grid items-start gap-6 py-8 lg:grid-cols-[1fr_1.15fr]">
         <div className="lg:col-span-2"><p className="text-soft">{b.ref}, <span className="capitalize">{b.status}</span></p><h1 className="text-3xl text-brand">{routeLabel(b)}</h1></div>
         <div className="grid gap-6">
-          <Card title="Customer"><Facts items={[["Name", b.name], ["Phone", b.phone, true], ["Email", b.email, true], ["Language", b.locale === "ar" ? "Arabic" : "English"], ["Notes", b.notes], ["Border documents", b.documents === "ready" ? "Says all are ready" : b.documents === "help" ? "NEEDS GUIDANCE" : ""]]} /></Card>
+          <Card title="Customer"><Facts items={[["Name", b.name], ["Phone", b.phone, true], ["Email", b.email, true], ["Language", b.locale === "ar" ? "Arabic" : "English"], ["Company", b.company_name], ["Company reference", b.company_ref], ["Notes", b.notes], ["Border documents", b.documents === "ready" ? "Says all are ready" : b.documents === "help" ? "NEEDS GUIDANCE" : ""]]} /></Card>
           <Card title="Trip"><TripFacts b={b} locale="en" />
             {b.driver_name && <div className="mt-5"><Facts items={[["Car", partners.find((p) => p.id === b.partner_id)?.name ?? "Our own"], ["Driver", b.driver_name], ["Driver phone", b.driver_phone, true], ["Vehicle", b.vehicle_model], ["Plate", b.plate], ["Permit check", b.permit_note], ["Cost", b.partner_cost == null ? "" : money(b.partner_cost, b.quote_currency)], ["Margin", b.partner_cost == null || b.quote_amount == null ? "" : money(b.quote_amount - b.partner_cost, b.quote_currency)]]} /></div>}
           </Card>
@@ -55,6 +56,14 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
               <p id="reply-h" className="mb-3 mt-1 text-sm text-soft">Appears on the customer&apos;s trip page{b.email && customerEmailReady() ? <>, and goes by email to <bdi dir="ltr">{b.email}</bdi></> : ". No email goes out, so tell the customer on WhatsApp"}.</p>
               <button className="btn btn-line">Send message</button></form>
           </Card>
+          {b.status === "assigned" && <Card title="The driver's page">
+            {trip ? <>
+              <p className="text-soft">Shows the trip and the passenger, never the price. The driver taps a button at each step, and the customer sees it on the trip page.</p>
+              {trip.way_at && <ul className="mt-4">{steps.filter((x) => trip[`${x}_at`]).map((x) => <li key={x} className="flex justify-between border-t border-line py-2"><span>{drive.en.step[x]}{trip.leg === 2 && ", way back"}</span><span>{clock(trip[`${x}_at`])}</span></li>)}</ul>}
+              <div className="mt-4 flex flex-wrap items-center gap-4"><a className="btn btn-blue" target="_blank" rel="noopener noreferrer" href={waLink(driverMessage(b, trip.driver_code), waNumber(b.driver_phone))}>Send to the driver on WhatsApp</a><a className="link" target="_blank" rel="noopener noreferrer" href={driverUrl(trip.driver_code)}>Open the driver&apos;s page</a></div>
+            </> : <p className="text-soft">This trip has no driver link yet.</p>}
+            <form action={driverLinkAction} className="mt-4">{id}<button className="link min-h-11 cursor-pointer">{trip ? "Make a new link and clear the steps" : "Make a link"}</button></form>
+          </Card>}
           {(b.status === "confirmed" || b.status === "assigned") && <Card title="Meeting point">
             <form action={meetingAction} className="grid gap-4">{id}
               <F name="place" label="Where the driver waits, in the customer's language" maxLength={300} defaultValue={b.meeting_place ?? ""} placeholder="Gate, door or landmark" />
