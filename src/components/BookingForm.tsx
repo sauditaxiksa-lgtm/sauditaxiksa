@@ -10,7 +10,7 @@ import { submitBooking } from "@/lib/actions";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
 
-export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags" | "plan", string>>;
+export type Initial = Partial<Record<"type" | "from" | "to" | "date" | "time" | "vehicle" | "passengers" | "bags" | "plan" | "stops", string>>;
 const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 type TripType = "oneway" | "return";
 
@@ -25,7 +25,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
   const [date, setDate] = useState(initial.date ?? "");
   const [vehicle, setVehicle] = useState<VehicleId | "any">(getVehicle(initial.vehicle)?.id ?? "any");
   const [returnDate, setReturnDate] = useState("");
-  const [picked, setPicked] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>(() => (initial.stops ?? "").split(".").filter(Boolean).slice(0, MAX_STOPS));
   const stops = stopsFor(from, to), chosen = picked.filter((x) => stops.includes(x)), st = stopText[locale];
   const plan = tour && planFits(tour, from, to, type) ? tour : undefined, cities = plan ? legsOf(plan, from) : null;
   const crosses = cities ? crossesAnywhere(cities) : isCrossBorder(from, to);

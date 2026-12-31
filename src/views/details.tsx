@@ -4,6 +4,7 @@ import { Modes } from "@/components/Modes";
 import { Photo } from "@/components/Photo";
 import { RouteMap } from "@/components/RouteMap";
 import { TopicQuestions } from "@/components/TopicQuestions";
+import { StopPicker } from "@/components/StopPicker";
 import { TripList } from "@/components/TripList";
 import { Cta, Faqs, JsonLd, PageHead, PriceTable, Prose, RouteBoard } from "@/components/ui";
 import { content } from "@/content";
@@ -59,6 +60,7 @@ export function RouteView({ locale, slug }: P) {
         <div className="grid gap-14">
           <Photo id={routePhoto(r.slug, r.to)} locale={locale} sizes="(min-width: 62rem) 50rem, 100vw" className="aspect-[16/8] rounded-xl" />
           <Prose sections={r.sections} />
+          <StopPicker from={r.from} to={r.to} names={[called(r.from, 0), called(r.to, 1)]} locale={locale} />
           <section>
             <h2 className="h-section">{multi[locale].howH(called(r.from, 0), called(r.to, 1))}</h2>
             <dl className="my-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">{([[multi[locale].few, two], [multi[locale].group, four]] as const).map(([k, x]) => <div key={k} className="border-s-2 border-brand ps-4"><dt className="text-soft">{k}</dt><dd className="mt-1">{planner[locale].best[x.best]}</dd></div>)}</dl>

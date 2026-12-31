@@ -12,6 +12,7 @@ import { LeaveTime } from "./LeaveTime";
 import { Modes } from "./Modes";
 import { Photo } from "./Photo";
 import { PlaceOptions } from "./PlaceSelect";
+import { StopPicker } from "./StopPicker";
 import { RouteMap } from "./RouteMap";
 
 const samples = [["riyadh", "dubai"], ["jed", "madinah"], ["dammam", "manama"], ["amman", "makkah"], ["riyadh", "abha"]];
@@ -143,6 +144,8 @@ function Details({ plan, locale, people, bags }: { plan: Plan; locale: Locale; p
           </div>
         </aside>
       </div>
+
+      <StopPicker key={plan.from + plan.to} from={plan.from} to={plan.to} names={[placeName(plan.from, locale), placeName(plan.to, locale)]} locale={locale} query={`&passengers=${people}&bags=${bags}`} />
 
       <LeaveTime key={plan.to} plan={plan} locale={locale} book={book} />
 

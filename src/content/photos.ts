@@ -37,11 +37,50 @@ import hejazStation from "@/images/hejaz-station.jpg";
 import taif from "@/images/taif.jpg";
 import abudhabi from "@/images/abudhabi.jpg";
 import khobar from "@/images/khobar.jpg";
+import balad from "@/images/balad.jpg";
+import badr from "@/images/badr.jpg";
+import khaybar from "@/images/khaybar.jpg";
+import tayma from "@/images/tayma.jpg";
+import jubbah from "@/images/jubbah.jpg";
+import petra from "@/images/petra.jpg";
+import wahbah from "@/images/wahbah.jpg";
+import ushaiger from "@/images/ushaiger.jpg";
+import qarah from "@/images/qarah.jpg";
+import dates from "@/images/dates.jpg";
+import zayed from "@/images/zayed.jpg";
+import theeain from "@/images/theeain.jpg";
+import rijal from "@/images/rijal.jpg";
 import alahsa from "@/images/alahsa.jpg";
 
 /** Every photo needs its author and licence here: most licences require the credit, which /photo-credits shows. */
 export type Photo = { src: StaticImageData; en: string; ar: string; title: string; by: string; licence: string; licenceUrl: string; page: string };
 export const photos = {
+  "balad": { src: balad, en: "Carved wooden balconies in old Jeddah", ar: "رواشين خشبية منقوشة في جدة التاريخية",
+    title: "Old Jeddah (Al Balad) architecture 3 Feb 2022", by: "Francisco Anzola", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Old_Jeddah_(Al_Balad)_architecture_3_Feb_2022.jpg" },
+  "badr": { src: badr, en: "Sand and palms near Badr", ar: "رمال ونخيل قرب بدر",
+    title: "Badr Saudi Arabia - panoramio (5)", by: "Devu Anchal", licence: "CC BY 3.0", licenceUrl: "https://creativecommons.org/licenses/by/3.0", page: "https://commons.wikimedia.org/wiki/File:Badr_Saudi_Arabia_-_panoramio_(5).jpg" },
+  "khaybar": { src: khaybar, en: "The old fortress above the palms of Khaybar", ar: "الحصن القديم فوق نخيل خيبر",
+    title: "Khaybar - view over the fortress", by: "Hardscarf", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Khaybar_-_view_over_the_fortress.jpg" },
+  "tayma": { src: tayma, en: "A lane between mud walls and palm gardens in Tayma", ar: "زقاق بين الجدران الطينية وبساتين النخيل في تيماء",
+    title: "Old town of Tayma 2020", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Old_town_of_Tayma_2020.jpg" },
+  "jubbah": { src: jubbah, en: "An ancient camel carving on the rocks of Jubbah", ar: "نقش قديم لجمل على صخور جبة",
+    title: "Camel and Thamudic inscription, Jubbah rock art site, Saudi Arabia", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Camel_and_Thamudic_inscription,_Jubbah_rock_art_site,_Saudi_Arabia.jpg" },
+  "petra": { src: petra, en: "The Treasury of Petra", ar: "الخزنة في البتراء",
+    title: "Al Khazneh (The Treasury) - Petra, Jordan - 14 Oct. 2009", by: "David Berkowitz", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Al_Khazneh_(The_Treasury)_-_Petra,_Jordan_-_14_Oct._2009.jpg" },
+  "wahbah": { src: wahbah, en: "The white salt floor of Al Wahbah crater", ar: "القاع الملحي الأبيض لفوهة الوعبة",
+    title: "Wahbah Crater", by: "SariSabban", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:Wahbah_Crater.jpg" },
+  "ushaiger": { src: ushaiger, en: "Mud-brick houses behind palms in Ushaiger", ar: "بيوت طينية خلف النخيل في أشيقر",
+    title: "Ushaiger Heritage Village, Najd, Saudi Arabia", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Ushaiger_Heritage_Village,_Najd,_Saudi_Arabia.jpg" },
+  "qarah": { src: qarah, en: "The eroded rocks of Al Qarah Mountain", ar: "صخور جبل القارة",
+    title: "Jabal Al Qara Cave - Al Hassa, Saudi Arabia ജബൽ അൽ ഖാറ ഗുഹ, അൽ ഹസ, സൗദി അറേബ്യ 12", by: "കാക്കര", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:Jabal_Al_Qara_Cave_-_Al_Hassa,_Saudi_Arabia_%E0%B4%9C%E0%B4%AC%E0%B5%BD_%E0%B4%85%E0%B5%BD_%E0%B4%96%E0%B4%BE%E0%B4%B1_%E0%B4%97%E0%B5%81%E0%B4%B9,_%E0%B4%85%E0%B5%BD_%E0%B4%B9%E0%B4%B8,_%E0%B4%B8%E0%B5%97%E0%B4%A6%E0%B4%BF_%E0%B4%85%E0%B4%B1%E0%B5%87%E0%B4%AC%E0%B5%8D%E0%B4%AF_12.JPG" },
+  "dates": { src: dates, en: "The date market in Buraydah, seen from above", ar: "سوق التمور في بريدة من الأعلى",
+    title: "Date City in Buraidah 3", by: "Suliman Al-Kurishan", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Date_City_in_Buraidah_3.JPG" },
+  "zayed": { src: zayed, en: "Sheikh Zayed Grand Mosque and its pool", ar: "جامع الشيخ زايد الكبير وبركته المائية",
+    title: "Front of Sheikh Zayed Mosque", by: "FritzDaCat", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", page: "https://en.wikipedia.org/wiki/File:Front_of_Sheikh_Zayed_Mosque.jpg" },
+  "theeain": { src: theeain, en: "Lit stone houses of Thee Ain village at dusk", ar: "بيوت قرية ذي عين الحجرية مضاءة عند الغروب",
+    title: "Thi Ain Ancient Village 16", by: "Saracen Count", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Thi_Ain_Ancient_Village_16.jpg" },
+  "rijal": { src: rijal, en: "The tall stone houses of Rijal Almaa", ar: "بيوت رجال ألمع الحجرية العالية",
+    title: "Rijal Almaa village 2021", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Rijal_Almaa_village_2021.jpg" },
   "riyadh": { src: riyadh, en: "Riyadh's financial district above a highway interchange", ar: "الحي المالي في الرياض فوق تقاطع طرق سريعة",
     title: "KAFD 20230411 114853", by: "Ahmed", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:KAFD_20230411_114853.jpg" },
   "jeddah": { src: jeddah, en: "The seafront promenade on Jeddah Corniche", ar: "ممشى كورنيش جدة على البحر",

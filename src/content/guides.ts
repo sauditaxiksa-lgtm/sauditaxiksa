@@ -103,7 +103,7 @@ export const guides: Guide[] = [
     },
   },
   {
-    slug: "abha", placeId: "abha", photo: "abha", second: "jazan", from: ["jazan", "najran", "taif", "jeddah", "makkah", "riyadh"],
+    slug: "abha", placeId: "abha", photo: "abha", second: "rijal", from: ["jazan", "najran", "taif", "jeddah", "makkah", "riyadh"],
     en: {
       name: "Abha", title: "Things to do in Abha and the Asir mountains", h1: "Things to do in Abha and Asir", description: "What to see around Abha: Rijal Almaa stone village, the Soudah mountains, Al Habala and the old market. Best months, a three-day plan and roads in.",
       intro: "Green mountains, stone villages and cool summers above 2,000 metres. The sights are spread out, so give the region more than one day.", days: "2 to 3 days", season: "April to October", around: "Local driver or rental car",
