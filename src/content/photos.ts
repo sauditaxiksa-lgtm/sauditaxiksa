@@ -24,6 +24,11 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import jabalRahmah from "@/images/jabal-rahmah.jpg";
+import uhud from "@/images/uhud.jpg";
+import archersHill from "@/images/archers-hill.jpg";
+import darAlMadinah from "@/images/dar-al-madinah.jpg";
+import seerahMuseum from "@/images/seerah-museum.jpg";
 import alulaRocks from "@/images/alula-rocks.jpg";
 import alulaTowers from "@/images/alula-towers.jpg";
 import alulaDusk from "@/images/alula-dusk.jpg";
@@ -270,6 +275,16 @@ export const photos = {
     title: "Shaden Resort", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Shaden_Resort.jpg" },
   "banyan-pool": { src: banyanPool, en: "The pool between the rocks at Banyan Tree AlUla", ar: "المسبح بين الصخور في بانيان تري العُلا",
     title: "Banyan Tree AlUla pool", by: "Uhooep", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Banyan_Tree_AlUla_pool.jpg" },
+  "jabal-rahmah": { src: jabalRahmah, en: "Jabal al-Rahmah on the plain of Arafat", ar: "جبل الرحمة في عرفات",
+    title: "Mount Arafat", by: "Md iet", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:Mount_Arafat.jpg" },
+  "uhud": { src: uhud, en: "The martyrs' square and mosque in front of Mount Uhud", ar: "ساحة الشهداء والمسجد أمام جبل أُحد",
+    title: "Graveyards of 70 Martyr in the Battle of Uhud", by: "AbuSayeed", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Graveyards_of_70_Martyr_in_the_Battle_of_Uhud.jpg" },
+  "archers-hill": { src: archersHill, en: "Archers' Hill beside Mount Uhud in Madinah", ar: "جبل الرماة بجوار جبل أُحد في المدينة المنورة",
+    title: "Jabal al Rumah جبل الرماه", by: "CR Guru PK", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Jabal_al_Rumah_%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D8%B1%D9%85%D8%A7%D9%87.jpg" },
+  "dar-al-madinah": { src: darAlMadinah, en: "Visitors at the entrance of Dar Al Madinah Museum", ar: "زوار عند مدخل متحف دار المدينة",
+    title: "Dar al-Madinah Museum", by: "Imam Khairul Annas", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Dar_al-Madinah_Museum.JPG" },
+  "seerah-museum": { src: seerahMuseum, en: "The sign of the Museum of the Prophet's Biography in Madinah", ar: "لوحة المتحف الدولي للسيرة النبوية في المدينة المنورة",
+    title: "Museum Nabi Muhammad Madinah (Umroh Ramadhan 2023)-1", by: "Indonesiagood", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0", page: "https://commons.wikimedia.org/wiki/File:Museum_Nabi_Muhammad_Madinah_(Umroh_Ramadhan_2023)-1.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
