@@ -43,7 +43,7 @@ function TourCard({ g, locale }: { g: Tour; locale: Locale }) {
   return (
     <>
           <div className="h-56"><PhotoCard locale={locale} href={href(locale, `/tours/${g.slug}`)} photo={g.photo} label={g[locale].name} /></div>
-          <p className="mt-3 font-medium text-brand">{t.n(g.days)}{locale === "ar" ? "، " : ", "}{placeName(g.start, locale)}</p>
+          <p className="mt-3 font-medium text-brand">{t.n(g.days)}{locale === "ar" ? "، " : ", "}{placeName(g.start, locale)}{g.open && ` – ${placeName(g.to, locale)}`}</p>
           <p className="mt-1 text-soft">{g[locale].intro}</p>
     </>
   );
@@ -57,22 +57,22 @@ export function TourView({ locale, slug }: { locale: Locale; slug: string }) {
   const g = getTour(slug);
   if (!g) notFound();
   const x = g[locale], e = explore[locale], t = tourUi[locale], p = planner[locale], known = knownRoutes(locale);
-  const book = href(locale, `/book?plan=${slug}&type=return&from=${g.start}&to=${g.to}`);
+  const book = href(locale, `/book?plan=${slug}&type=${g.open ? "oneway" : "return"}&from=${g.start}&to=${g.to}`);
   const cities = legsOf(g, g.start), legs = cities.slice(1).map((to, i) => planTrip(cities[i], to, 2, 2, known)!);
-  const near = guides.filter((o) => g.via.includes(o.placeId)), fmt = (n: number) => p.km(n.toLocaleString("en-US"));
+  const near = guides.filter((o) => (g.see ? g.see === o.placeId : g.via.includes(o.placeId))), fmt = (n: number) => p.km(n.toLocaleString("en-US"));
   return (
     <>
       <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].tours.crumb, "/tours/"], [x.name, `/tours/${slug}/`]]} title={x.h1} intro={x.intro}><Link href={book} className="btn btn-white mt-7">{t.book}</Link></PageHead>
       <SectionTabs label={e.tabs} cta={{ href: book, label: t.book }} items={[["plan", e.dayplan], ["drives", e.drives], ["included", e.included], ["good", e.good], ["questions", e.faq]]} />
       <div className="border-b border-line"><dl className="wrap grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
-        {[[t.days, t.n(g.days)], [t.start, placeName(g.start, locale)], [t.dist, fmt(legs.reduce((a, l) => a + l.km, 0))], [t.car, t.carText]].map(([k, v]) => <div key={k} className="border-line py-4 not-last:border-b sm:py-5 sm:not-last:border-b-0"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{v}</dd></div>)}
+        {[[t.days, t.n(g.days)], g.open ? [t.way, `${placeName(g.start, locale)} – ${placeName(g.to, locale)}`] : [t.start, placeName(g.start, locale)], [x.times ? t.distDay : t.dist, fmt(legs.reduce((a, l) => a + l.km, 0))], [t.car, t.carText]].map(([k, v]) => <div key={k} className="border-line py-4 not-last:border-b sm:py-5 sm:not-last:border-b-0"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{v}</dd></div>)}
       </dl></div>
       <div className="wrap grid gap-16 py-16">
         <section id="plan" className="grid scroll-mt-36 items-start gap-10 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <h2 className="h-section">{t.plan}</h2>
+            <h2 className="h-section">{x.times ? t.planDay : t.plan}</h2>
             <ol className="mt-6">{x.plan.map(([title, text], i) => (
-              <li key={i} className="grid gap-x-6 gap-y-1 border-t border-line py-5 sm:grid-cols-[5.5rem_1fr]"><span className="text-soft">{t.day(i + 1)}</span><div><h3 className="text-xl text-brand">{title}</h3><p className="mt-1">{text}</p></div></li>
+              <li key={i} className="grid gap-x-6 gap-y-1 border-t border-line py-5 sm:grid-cols-[5.5rem_1fr]"><span className="text-soft">{x.times?.[i] ?? t.day(i + 1)}</span><div><h3 className="text-xl text-brand">{title}</h3><p className="mt-1">{text}</p></div></li>
             ))}</ol>
           </div>
           <Photo id={g.second} locale={locale} sizes="(min-width: 62rem) 32rem, 100vw" className="aspect-[4/3] rounded-xl lg:sticky! lg:top-36 lg:aspect-[4/5]" />
@@ -84,10 +84,10 @@ export function TourView({ locale, slug }: { locale: Locale; slug: string }) {
               <span className="text-lg font-medium">{l.page ? <Link className="text-brand hover:underline" href={href(locale, `/routes/${l.page.slug}`)}>{placeName(l.from, locale)} – {placeName(l.to, locale)}</Link> : <>{placeName(l.from, locale)} – {placeName(l.to, locale)}</>}</span>
               <span className="text-soft">{fmt(l.km)}</span><span className="text-soft">{p.hours(l.hours)}</span>
             </li>))}</ul>
-          <p className="mt-4 max-w-[68ch] text-soft">{p.note}</p>
+          <p className="mt-4 max-w-[68ch] text-soft">{x.times && `${t.extra} `}{p.note}</p>
         </section>
         <section id="included" className="grid scroll-mt-36 gap-10 rounded-xl bg-mist p-7 sm:p-10 lg:grid-cols-2">
-          {([[t.inH, t.yes], [t.noH, t.no]] as const).map(([h, list]) => <div key={h}><h2 className="text-2xl">{h}</h2><ul className="mt-4">{list.map((i) => <li key={i} className="border-t border-line py-3">{i}</li>)}</ul></div>)}
+          {([[t.inH, x.times ? t.yesDay : t.yes], [t.noH, x.times ? t.noDay : t.no]] as const).map(([h, list]) => <div key={h}><h2 className="text-2xl">{h}</h2><ul className="mt-4">{list.map((i) => <li key={i} className="border-t border-line py-3">{i}</li>)}</ul></div>)}
         </section>
         <div id="good" className="scroll-mt-36"><Prose sections={x.know} /></div>
         <div id="questions" className="scroll-mt-36"><Faqs title={t.faq} items={x.faqs} /></div>

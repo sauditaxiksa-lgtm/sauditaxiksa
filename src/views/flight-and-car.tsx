@@ -5,9 +5,11 @@ import { content } from "@/content";
 import { pages } from "@/content/pages";
 import { findRoute, placeName, type Locale } from "@/content/places";
 import { arrivalUi, flyFrom, isArrival } from "@/content/routes-arrival";
+import { tours, tourUi } from "@/content/tours";
 import { ui } from "@/content/ui";
 import { href } from "@/lib/links";
 import { End, Head } from "./lists";
+import { TourCards } from "./tours";
 
 /** For people who take a flight inside the Kingdom and need a car at the other end, to a city beyond the airport. */
 export function FlightAndCarView({ locale }: { locale: Locale }) {
@@ -18,6 +20,7 @@ export function FlightAndCarView({ locale }: { locale: Locale }) {
       <TravelNotice locale={locale} />
       <div className="wrap grid gap-16 py-16">
         <section><h2 className="h-section mb-6">{t.boardH}</h2><RouteBoard locale={locale} routes={routes} /></section>
+        <section><h2 className="h-section">{tourUi[locale].days1}</h2><p className="mb-6 mt-2 max-w-[62ch] text-soft">{tourUi[locale].days1Text}</p><TourCards locale={locale} list={tours.filter((g) => g.open)} /></section>
         <section>
           <h2 className="h-section">{t.saveH}</h2>
           <p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.saveText}</p>

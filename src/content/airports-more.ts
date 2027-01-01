@@ -14,7 +14,7 @@ export const moreAirports: Airport[] = [
     to: ["makkah", "jeddah", "albaha", "bisha", "madinah", "riyadh"],
     faqs: [
       { q: "Is Taif Airport closer to Makkah than Jeddah Airport?", a: "They are not far apart in distance. Compare the flight times and fares first, then ask us to price the drive from both." },
-      { q: "Can you take us to a hotel in Taif?", a: "No, that is a local ride. We can take you to Makkah, Jeddah or another city, and collect you in Taif for a trip onwards later." },
+      { q: "Can you take us to a hotel in Taif?", a: "Not for the ride to the hotel alone, which is a local trip. We can show you Taif for a day and take you on to Makkah or Jeddah in the evening, or collect you in Taif later for a trip onwards." },
     ],
   },
   {

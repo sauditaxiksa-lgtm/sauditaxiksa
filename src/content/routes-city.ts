@@ -36,7 +36,7 @@ export const cityRoutes: RoutePage[] = [
     vehicle: { id: "suv", why: "Four hours is comfortable in the larger cabin, with room for a family and weekend bags." },
     faqs: [
       { q: "Can we go and come back on the same day?", a: "Yes, but it is about nine hours of driving. We plan breaks for the driver, and with a night in Madinah you enjoy it far more." },
-      { q: "Can you take us around the mosques in Madinah?", a: "No, ziyarat inside Madinah is a local trip, which we do not offer. One stop at Quba on the way out can be added." },
+      { q: "Can you take us around the mosques in Madinah?", a: "Yes, if you travel on with us the same day. Ask for the ziyarat day in the notes, or for one stop at Quba on the way out. We do not offer tours that stay inside Madinah." },
     ],
     related: ["jeddah-airport-to-madinah", "makkah-to-madinah", "jeddah-to-alula"],
   },

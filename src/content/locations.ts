@@ -52,7 +52,7 @@ export const locations: Location[] = [
       { h: "Hotels in the central area", p: ["The streets nearest the Prophet's Mosque close around the prayers. We set the pickup for a gap between them, or at a side street your hotel can point out."] },
     ],
     to: ["makkah", "jed", "alula", "yanbu", "hail", "qassim", "tabuk", "riyadh", "amman", "kuwait"],
-    faqs: [{ q: "Do you offer ziyarat tours inside Madinah?", a: "No, because that is a local trip. We can add one stop such as Quba on your way out to Makkah, if you ask for it in the request." }],
+    faqs: [{ q: "Do you offer ziyarat tours inside Madinah?", a: "Not as a tour that stays in the city. If you go on to Makkah with us the same day, the car can take you to Uhud, Qiblatain and Quba first. See our Madinah ziyarat day under Tour plans." }],
   },
   {
     slug: "dammam", placeId: "dammam", name: "Dammam", title: "Private taxi from Dammam to Riyadh, Bahrain and the Gulf",
@@ -107,7 +107,7 @@ export const locations: Location[] = [
       { h: "For Umrah", p: ["You pass a miqat on either road. Tell us it is an Umrah trip, and time for ihram and prayer is included."] },
     ],
     to: ["makkah", "jeddah", "jed", "abha", "riyadh", "madinah"],
-    faqs: [{ q: "Do you do sightseeing in Taif?", a: "No, we do not run local tours. We take you to Taif and collect you when you are ready to go on to another city." }],
+    faqs: [{ q: "Do you do sightseeing in Taif?", a: "Yes, when the day ends in another city. We collect you at Taif Airport, stay with you for the sights and take you to Makkah in the evening. See our Taif day trip under Tour plans." }],
   },
   {
     slug: "abha", placeId: "abha", name: "Abha", title: "Private taxi from Abha and Khamis Mushait",

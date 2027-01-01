@@ -1,12 +1,14 @@
 import type { Faq } from "./corridors";
 import type { PhotoId } from "./photos";
 import type { Locale } from "./places";
+import { dayTours } from "./tours-day";
 
 export { legsOf } from "./tour-plan";
 
-export type TourText = { name: string; title: string; h1: string; description: string; intro: string; plan: [title: string, text: string][]; know: { h: string; p: string[] }[]; faqs: Faq[] };
-/** A round trip over several days. It starts and ends in the same city; `via` lists the cities between, and `to` is the main one. */
-export type Tour = { slug: string; start: string; via: string[]; to: string; days: number; photo: PhotoId; second: PhotoId; en: TourText; ar: TourText };
+export type TourText = { name: string; title: string; h1: string; description: string; intro: string; plan: [title: string, text: string][]; /** Times of day beside the steps of a one-day plan, in place of "Day 1". */ times?: string[]; know: { h: string; p: string[] }[]; faqs: Faq[] };
+/** A round trip over several days. It starts and ends in the same city; `via` lists the cities between, and `to` is the main one.
+ * With `open` it ends in the last city of `via` instead, and `see` is the city whose sights fill the day. */
+export type Tour = { slug: string; start: string; via: string[]; to: string; see?: string; open?: boolean; days: number; photo: PhotoId; second: PhotoId; en: TourText; ar: TourText };
 
 export const tours: Tour[] = [
   {
@@ -243,17 +245,18 @@ export const tours: Tour[] = [
       ],
     },
   },
+  ...dayTours,
 ];
 export const getTour = (slug?: string | null) => tours.find((t) => t.slug === slug);
 
 const en = {
-  days: "Length", start: "Start and end", dist: "Total driving", car: "Car", carText: "Private, for your group only", n: (n: number) => `${n} days`, km: (n: string) => `about ${n} km`, day: (n: number) => `Day ${n}`, plan: "Day by day", legs: "The drives",
-  inH: "What you get", yes: ["One private car with driver for every drive in the plan", "One price for the whole vehicle, agreed before you book", "Your own departure times and stops", "The dates and nights can be changed"], noH: "What you arrange yourself", no: ["Hotels and meals", "Visas, permits and entry tickets", "Transport and guides inside the cities"],
+  days: "Length", start: "Start and end", way: "From and to", dist: "Total driving", distDay: "Between the cities", car: "Car", carText: "Private, for your group only", n: (n: number) => (n === 1 ? "1 day" : `${n} days`), km: (n: string) => `about ${n} km`, day: (n: number) => `Day ${n}`, plan: "Day by day", planDay: "The day, step by step", legs: "The drives", extra: "The short drives between the sights come on top. They are counted in your price.", days1: "One-day trips", days1Text: "Your driver meets you, stays with you for a day of sights, and takes you on to the next city in the evening.",
+  inH: "What you get", yes: ["One private car with driver for every drive in the plan", "One price for the whole vehicle, agreed before you book", "Your own departure times and stops", "The dates and nights can be changed"], yesDay: ["One private car with driver for the whole day", "Waiting time at the stops, and room for your luggage", "One price for the whole vehicle, agreed before you book", "The stops and times can be changed"], noH: "What you arrange yourself", no: ["Hotels and meals", "Visas, permits and entry tickets", "Transport and guides inside the cities"], noDay: ["Hotels and meals", "Visas, permits and entry tickets", "A tour guide: the driver drives and waits"],
   book: "Get a price for this plan", faq: "Questions about this trip", more: "Other tour plans", cta: "Want it a little different?", ctaText: "Change the start city, the nights or the stops in the request. We price the trip you really want.", link: "Ready tour plans", guides: "Read before you go",
 };
 const ar: typeof en = {
-  days: "المدة", start: "البداية والنهاية", dist: "مجموع القيادة", car: "السيارة", carText: "خاصة لمجموعتك فقط", n: (n) => (n < 11 ? `${n} أيام` : `${n} يومًا`), km: (n) => `نحو ${n} كم`, day: (n) => `اليوم ${n}`, plan: "يومًا بيوم", legs: "الطرق",
-  inH: "ما تحصل عليه", yes: ["سيارة خاصة مع سائق لكل طريق في البرنامج", "سعر واحد للسيارة كاملة تتفق عليه قبل الحجز", "أوقات انطلاق وتوقفات من اختيارك", "إمكانية تعديل التواريخ وعدد الليالي"], noH: "ما ترتبه بنفسك", no: ["الفنادق والوجبات", "التأشيرات والتصاريح وتذاكر الدخول", "المواصلات والمرشدون داخل المدن"],
+  days: "المدة", start: "البداية والنهاية", way: "من وإلى", dist: "مجموع القيادة", distDay: "المسافة بين المدن", car: "السيارة", carText: "خاصة لمجموعتك فقط", n: (n) => (n === 1 ? "يوم واحد" : n < 11 ? `${n} أيام` : `${n} يومًا`), km: (n) => `نحو ${n} كم`, day: (n) => `اليوم ${n}`, plan: "يومًا بيوم", planDay: "اليوم خطوة بخطوة", legs: "الطرق", extra: "تضاف إليها المسافات القصيرة بين المعالم، وهي محسوبة في سعرك.", days1: "رحلات اليوم الواحد", days1Text: "يستقبلك السائق ويبقى معك يومًا كاملًا بين المعالم، ثم يوصلك مساءً إلى المدينة التالية.",
+  inH: "ما تحصل عليه", yes: ["سيارة خاصة مع سائق لكل طريق في البرنامج", "سعر واحد للسيارة كاملة تتفق عليه قبل الحجز", "أوقات انطلاق وتوقفات من اختيارك", "إمكانية تعديل التواريخ وعدد الليالي"], yesDay: ["سيارة خاصة مع سائق طوال اليوم", "وقت الانتظار عند المحطات ومكان لحقائبك", "سعر واحد للسيارة كاملة تتفق عليه قبل الحجز", "إمكانية تعديل المحطات والأوقات"], noH: "ما ترتبه بنفسك", no: ["الفنادق والوجبات", "التأشيرات والتصاريح وتذاكر الدخول", "المواصلات والمرشدون داخل المدن"], noDay: ["الفنادق والوجبات", "التأشيرات والتصاريح وتذاكر الدخول", "المرشد السياحي، فالسائق يقود وينتظر"],
   book: "اطلب سعر هذا البرنامج", faq: "أسئلة عن هذه الرحلة", more: "برامج أخرى", cta: "تريد برنامجًا مختلفًا قليلًا؟", ctaText: "غيّر مدينة الانطلاق أو الليالي أو التوقفات في الطلب، ونحسب سعر الرحلة التي تريدها فعلًا.", link: "برامج رحلات جاهزة", guides: "اقرأ قبل السفر",
 };
 export const tourUi: Record<Locale, typeof en> = { en, ar };

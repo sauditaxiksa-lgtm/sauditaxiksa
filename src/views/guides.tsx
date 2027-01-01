@@ -46,7 +46,7 @@ export function GuidesView({ locale }: { locale: Locale }) {
 export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
   const g = getGuide(slug);
   if (!g) notFound();
-  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!, trips = tours.filter((o) => o.via.includes(g.placeId)).slice(0, 3), e = explore[locale], pics = g.outside ? undefined : placePhotos[g.placeId];
+  const x = g[locale], t = guideUi[locale], book = href(locale, `/book?to=${g.placeId}`), city = content[locale].locations.find((l) => l.placeId === g.placeId)!, trips = tours.filter((o) => o.see === g.placeId || o.via.includes(g.placeId)).sort((a, b) => Number(b.see === g.placeId) - Number(a.see === g.placeId)).slice(0, 3), e = explore[locale], pics = g.outside ? undefined : placePhotos[g.placeId];
   return (
     <>
       <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].guides.crumb, "/guides/"], [x.name, `/guides/${slug}/`]]} title={x.h1} intro={x.intro} />

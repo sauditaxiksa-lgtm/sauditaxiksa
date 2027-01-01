@@ -31,7 +31,8 @@ const nextDoor: Record<string, string[]> = {
 export function relatedTo(kind: "airport" | "city" | "service" | "tour", slug: string, locale: Locale): Entry[] {
   const c = content[locale], node = (id: string) => getPlace(id)!.node, want: string[] = [];
   const city = (id: string) => { const l = c.locations.find((x) => x.placeId === node(id)); if (l) want.push(`/locations/${l.slug}/`); };
-  const trips = (id: string) => tours.filter((t) => t.via.includes(node(id)) || node(t.start) === node(id)).slice(0, 2).forEach((t) => want.push(`/tours/${t.slug}/`));
+  // A day of sights in this very city comes first.
+  const trips = (id: string) => tours.filter((t) => t.see === node(id) || t.via.includes(node(id)) || node(t.start) === node(id)).sort((a, b) => Number(b.see === node(id)) - Number(a.see === node(id))).slice(0, 2).forEach((t) => want.push(`/tours/${t.slug}/`));
   const guide = (id: string) => { guidesFor(node(id)).slice(0, 2).forEach((g) => want.push(`/guides/${g.slug}/`)); };
   const border = (id: string) => c.corridors.filter((x) => x.from === node(id) || x.to === node(id)).slice(0, 2).forEach((x) => want.push(`/cross-border/${x.slug}/`));
   if (kind === "service") want.push(...(forService[slug] ?? []));

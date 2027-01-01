@@ -224,7 +224,7 @@ export const guides: Guide[] = [
       faqs: [
         { q: "How many days should I spend in Madinah?", a: "Two nights give time for the mosque, Quba and Uhud. Many pilgrims stay three or more to pray longer." },
         { q: "How do I get a Rawdah permit?", a: "Through the official Nusuk app, free of charge. Be careful with anyone who offers to sell you one." },
-        { q: "Can you take me to Quba and Uhud?", a: "We do not run tours inside the city. If you travel with us from Madinah to Makkah, you can ask for one stop such as Quba on the way out." },
+        { q: "Can you take me to Quba and Uhud?", a: "Yes, on the day you travel on with us to Makkah. The car takes you to Uhud, Qiblatain and Quba first, and then to the miqat. We do not run tours that stay inside the city." },
       ],
     },
     ar: {
@@ -245,7 +245,7 @@ export const guides: Guide[] = [
       faqs: [
         { q: "كم يومًا أقضي في المدينة المنورة؟", a: "ليلتان تكفيان للمسجد النبوي وقباء وأُحد. ويبقى كثير من المعتمرين ثلاث ليالٍ أو أكثر." },
         { q: "كيف أحصل على تصريح الروضة؟", a: "من خلال تطبيق نُسك الرسمي مجانًا. واحذر ممن يعرض بيع التصاريح." },
-        { q: "هل توصلوننا إلى قباء وأُحد؟", a: "لا ننظم جولات داخل المدينة. لكن إذا سافرت معنا من المدينة إلى مكة يمكنك طلب توقف واحد مثل قباء عند الخروج." },
+        { q: "هل توصلوننا إلى قباء وأُحد؟", a: "نعم، في اليوم الذي تسافر فيه معنا إلى مكة. تأخذك السيارة أولًا إلى أُحد والقبلتين وقباء ثم إلى الميقات. ولا ننظم جولات تبقى داخل المدينة." },
       ],
     },
   },

@@ -23,7 +23,7 @@ const pagesEn: Record<PageKey, PageText> = {
     cta: ["Your route is not here?","Choose any two cities and we will check it."], },
   guides: { title: "City guides: what to see in Saudi Arabia and the Gulf", description: "Short guides to AlUla, Taif, Abha, Madinah, Bahrain and Dubai: what to see, how many days, the best months, a day plan and how to get there by private car.", crumb: "City guides", h1: "City guides for Saudi Arabia and the Gulf", intro: "What to see, how long to stay and when to go. Written for people arriving by road.",
     cta: ["Know where you are going?","Tell us the cities and the date. You get one price for the whole car."], },
-  tours: { title: "Tour plans in Saudi Arabia and Bahrain by car", description: "Ready trip plans of 3 to 7 days by private car: Umrah and Taif, Makkah and Madinah, AlUla, Bahrain and the Asir mountains. Day by day, with distances.", crumb: "Tour plans", h1: "Ready tour plans by private car", intro: "Trips of three to seven days between cities, planned day by day. Take one as it is, or change it to suit you.",
+  tours: { title: "Tour plans in Saudi Arabia and Bahrain by car", description: "Trip plans of 1 to 7 days by private car with driver: a day in Taif, Madinah ziyarat, Umrah, AlUla, Bahrain and the Asir mountains. Step by step, with distances.", crumb: "Tour plans", h1: "Ready tour plans by private car", intro: "Trips of one to seven days that take you from city to city, planned step by step. Take one as it is, or change it to suit you.",
     cta: ["Have your own plan?","Send us the cities and dates, and we price the whole trip."], },
   multi: { title: "Multi-city trip planner: Saudi Arabia and the Gulf", description: "Put up to six cities in order and see every drive, the distance, driving time and borders. Then ask for one price for the whole trip by private car.", crumb: "Multi-city trip", h1: "Multi-city trip planner for Saudi Arabia and the Gulf", intro: "Makkah, Madinah and AlUla in one trip, or four Gulf capitals in ten days. Put your cities in order and see the whole road.",
     sections: [
@@ -141,7 +141,7 @@ const pagesEn: Record<PageKey, PageText> = {
     ], },
   faq: { title: "Questions about booking and paying", description: "How prices, payment, changes, luggage, child seats and drivers work when you book a private transfer with SaudiTaxiKSA.", crumb: "Questions", h1: "Questions about booking", intro: "Route and border questions are answered on the route and corridor pages. These are about the booking itself.",
     faqTitle: "Booking and payment", faqs: [
-        { q: "Do you do trips inside one city?", a: "No. We only arrange trips to another city or another country. There is no hourly hire and no short taxi service." },
+        { q: "Do you do trips inside one city?", a: "No. We only arrange trips to another city or another country. There is no hourly hire and no short taxi service. On the way to the next city, the car can stay with you for a day of sights: see our one-day trips under Tour plans." },
         { q: "Will there be other passengers in the car?", a: "No. The whole vehicle is private to your booking." },
         { q: "Is my request a confirmed booking?", a: "Not yet. It becomes a booking when you accept the price we send you." },
         { q: "What does the price include?", a: "The quote lists it line by line: vehicle, driver, fuel, tolls, waiting time and any car change. If something is not listed, ask before you accept." },
