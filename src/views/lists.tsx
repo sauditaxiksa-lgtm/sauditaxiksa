@@ -15,6 +15,7 @@ import { vehiclePath } from "@/content/vehicle-pages";
 import { discover } from "@/content/discover";
 import { serviceFacts } from "@/content/service-facts";
 import { getVehicle, vehicles } from "@/content/vehicles";
+import { airportLinkPath, airportLinkUi, isAirportLink } from "@/content/routes-airport";
 import { CompareLink } from "./compare";
 import { href } from "@/lib/links";
 
@@ -36,7 +37,8 @@ export function RoutesView({ locale }: P) {
       <div className="wrap grid gap-16 py-16">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{planner[locale].linkText}</p><Link href={href(locale, "/trip-planner")} className="btn btn-blue">{planner[locale].link}</Link></div>
         <RouteFilter locale={locale} rows={c.routes.map((r) => `${reach(r)} ${sideOf(r)}`)}>
-        <section><h2 className="h-section mb-6">{ui[locale].inside}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor)} /></section>
+        <section><h2 className="h-section mb-6">{ui[locale].inside}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor && !isAirportLink(r))} /></section>
+        <section><h2 className="h-section mb-6">{airportLinkUi[locale].boardH}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor && isAirportLink(r))} /></section>
         {c.corridors.map((x) => <section key={x.slug}><h2 className="h-section mb-6">{x.name}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => r.corridor === x.slug)} /></section>)}
         </RouteFilter>
       </div>
@@ -145,6 +147,7 @@ export function AirportsView({ locale }: P) {
       <Head locale={locale} page="airports" photo="jeddah-airport" />
       <TravelNotice locale={locale} />
       <div className="wrap grid gap-16 py-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{airportLinkUi[locale].banner}</p><Link href={href(locale, airportLinkPath)} className="btn btn-blue">{pages[locale].airportLinks.crumb}</Link></div>
         <section>
           <h2 className="h-section mb-6">{t.saAirports}</h2>
           <ul className="grid gap-4 sm:grid-cols-2">

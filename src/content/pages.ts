@@ -6,7 +6,7 @@ import type { Locale } from "./places";
 export type PageText = { title: string; description: string; crumb: string; h1: string; intro: string; sections?: { h: string; p: string[] }[]; faqTitle?: string; faqs?: Faq[]; cta?: [string, string] };
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
-  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/",
+  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/", airportLinks: "/airport-transfers/airport-to-airport/",
   compare: "/compare-vehicles/", business: "/business/", myBooking: "/my-booking/",
   about: "/about/", safety: "/safety/", accessibility: "/accessibility/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
@@ -77,6 +77,20 @@ const pagesEn: Record<PageKey, PageText> = {
           { q: "Can I book for someone else?", a: "Yes. Put the passenger's name and number in the notes, and yours in the contact fields." },
         ],
     cta: ["Landing soon?","Send the flight number and where you are going."], },
+  airportLinks: { title: "Airport to airport transfer in Saudi Arabia by car", description: "Private car from one airport to another: Riyadh to Taif, Jeddah to Madinah, Riyadh to Dammam, Dammam to Bahrain and more. How many hours to leave between two flights.", crumb: "Airport to airport", h1: "Airport to airport transfer in Saudi Arabia", intro: "Your flight lands at one airport, and the next one leaves from another. We drive you and your bags from terminal to terminal in a private car.",
+    sections: [
+          { h: "When people need it", p: ["The connecting flight is full or cancelled. The long-haul fare from the other airport is much lower. The family lands in Jeddah and the group in Madinah. In all these cases the road joins what the airlines do not."] },
+          { h: "Two tickets are two separate trips", p: ["If you bought the flights separately, the second airline does not wait and does not move your bags. Collect everything at the first airport, and choose a ticket that can be changed. We follow the landing of your first flight and leave when you are out."] },
+          { h: "You leave the airport, so check your visa", p: ["Driving to another airport means entering Saudi Arabia, even for a few hours. A transit without a visa is not enough. For Bahrain, Qatar, Kuwait, the UAE or Jordan you also need permission to enter that country."] },
+          { h: "What to send us", p: ["Both flight numbers, the landing time, the departure time, the number of people and of large bags. Write the second flight in the notes of the booking form. We answer with one price for the car and a pickup time that fits."] },
+        ],
+    faqTitle: "Questions about airport to airport transfers", faqs: [
+          { q: "What happens if my first flight is late?", a: "We plan the pickup around the actual landing. Your quote states how much waiting is included. If the delay puts the second flight at risk, tell the airline early, because the road cannot always make up the time." },
+          { q: "Can you drive between two terminals of the same airport?", a: "No. We drive between airports in different cities. Inside one airport, use the free shuttle or an airport taxi." },
+          { q: "Do you drive at night?", a: "Yes, when it is arranged in advance, so that the driver is rested. On long roads we may advise a night on the way." },
+          { q: "How do I get a price?", a: "Choose the two airports in the booking form and send the date. You see one price for the whole car before you decide." },
+        ],
+    cta: ["Two flights, two airports?","Send both flight numbers and get one price."], },
   about: { title: "How we work: private trips in our own cars", description: "SaudiTaxiKSA arranges private trips in its own cars between cities in Saudi Arabia, the Gulf and Jordan. What we do, and what we check first.", crumb: "How we work", h1: "Our own cars, one group at a time.", intro: "You book the whole vehicle and deal with one team. This page explains what we do and what we do not.",
     sections: [
         { h: "What we do for you", p: ["We take your request, check the route, agree one fixed price and put it in writing. We stay your contact from the first message until you arrive."] },

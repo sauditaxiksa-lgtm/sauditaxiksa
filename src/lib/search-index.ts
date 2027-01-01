@@ -34,6 +34,7 @@ export function searchIndex(locale: Locale): Entry[] {
     ...c.corridors.map((x) => add("more", `/cross-border/${x.slug}/`, x.name, corridorPhoto[x.slug], `${other.corridor(x.slug)!.name} border visa حدود`)),
     add("more", "/compare-vehicles/", pages[locale].compare.crumb, "suv", "compare vehicles cars which مقارنة سيارات"),
     add("more", "/business/", pages[locale].business.crumb, "riyadh-night", "company corporate event delegation شركة فعالية وفد"), add("more", "/my-booking/", pages[locale].myBooking.crumb, "suv-interior", "reference manage reservation حجز رقم"),
+    add("more", "/airport-transfers/airport-to-airport/", pages[locale].airportLinks.h1, "riyadh-airport", "airport to airport connection flight transit terminal من مطار إلى مطار ترانزيت"),
     add("more", "/safety/", pages[locale].safety.crumb, "highway", "safe emergency أمان طوارئ"),
     add("more", "/trip-planner/", pages[locale].planner.crumb, "highway", "planner distance مخطط"), add("more", "/multi-city-trip/", pages[locale].multi.crumb, "causeway-road", "multi city planner متعددة"),
   ];

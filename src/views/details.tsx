@@ -36,6 +36,7 @@ import { planTrip } from "@/lib/plan";
 import { meta } from "@/lib/seo";
 import { CompareLink } from "./compare";
 import { site } from "@/lib/site";
+import { airportLinkPath, airportLinkUi, isAirportLink } from "@/content/routes-airport";
 
 type P = { locale: Locale; slug: string };
 /** Each list of pages: its address and how to find one entry. */
@@ -147,7 +148,7 @@ export function LocationView({ locale, slug }: P) {
 export function AirportView({ locale, slug }: P) {
   const t = ui[locale], a = content[locale].airport(slug), photo = airportPhoto[slug];
   if (!a) notFound();
-  const book = href(locale, `/book?from=${a.placeId}`);
+  const book = href(locale, `/book?from=${a.placeId}`), links = content[locale].routes.filter((r) => isAirportLink(r) && [r.from, r.to].includes(a.placeId));
   return (
     <>
       <PageHead locale={locale} photo={photo} aside={photo ? undefined : <RouteMap from={a.placeId} to={a.to[0]} locale={locale} label={t.mapOf(`${a.city} - ${placeName(a.to[0], locale)}`)} className="h-auto w-full" />} crumbs={[[pages[locale].airports.crumb, "/airport-transfers/"], [a.city, `/airport-transfers/${slug}/`]]} title={t.airH1(a.city)} intro={a.intro}>
@@ -157,6 +158,7 @@ export function AirportView({ locale, slug }: P) {
       <TravelNotice locale={locale} />
       <div className="wrap grid gap-16 py-16">
         <section><h2 className="h-section">{t.airFrom(a.code)}</h2><p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.airText(a.city)}</p><TripList locale={locale} from={a.placeId} to={a.to} /></section>
+        {links.length > 0 && <section><h2 className="h-section mb-6">{airportLinkUi[locale].here}</h2><RouteBoard locale={locale} routes={links} /><p className="mt-5"><Link className="link" href={href(locale, airportLinkPath)}>{airportLinkUi[locale].all}</Link></p></section>}
         <Prose sections={a.sections} /><PriceCovers locale={locale} airport /><Faqs title={t.airFaq(a.city)} items={a.faqs} />
         <Related kind="airport" slug={slug} locale={locale} />
       </div>

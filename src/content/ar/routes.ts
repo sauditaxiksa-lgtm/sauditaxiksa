@@ -1,6 +1,7 @@
 import { routesMoreAr } from "./routes-more";
 import { routesCityAr } from "./routes-city";
 import { routesNewAr } from "./routes-new";
+import { routesAirportAr } from "./routes-airport";
 import type { RouteAr } from "./types";
 
 const main: Record<string, RouteAr> = {
@@ -185,4 +186,4 @@ const main: Record<string, RouteAr> = {
     ],
   },
 };
-export const routesAr: Record<string, RouteAr> = { ...main, ...routesMoreAr, ...routesNewAr, ...routesCityAr };
+export const routesAr: Record<string, RouteAr> = { ...main, ...routesMoreAr, ...routesNewAr, ...routesCityAr, ...routesAirportAr };
