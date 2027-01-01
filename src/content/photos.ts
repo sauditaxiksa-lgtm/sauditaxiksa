@@ -24,6 +24,14 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import alulaRoad from "@/images/alula-road.jpg";
+import alulaAirport from "@/images/alula-airport.jpg";
+import dadan from "@/images/dadan.jpg";
+import ikmah from "@/images/ikmah.jpg";
+import maraya from "@/images/maraya.jpg";
+import marayaMirror from "@/images/maraya-mirror.jpg";
+import khaybarVillage from "@/images/khaybar-village.jpg";
+import taymaWell from "@/images/tayma-well.jpg";
 import hegra from "@/images/hegra.jpg";
 import hegraDiwan from "@/images/hegra-diwan.jpg";
 import elephant from "@/images/elephant.jpg";
@@ -216,6 +224,22 @@ export const photos = {
     title: "Old Town, Al-'Ula (5)", by: "Radosław Botev", licence: "CC BY 3.0 pl", licenceUrl: "https://creativecommons.org/licenses/by/3.0/pl/deed.en", page: "https://commons.wikimedia.org/wiki/File:Old_Town,_Al-%27Ula_(5).jpg" },
   "alula-market": { src: alulaMarket, en: "The market in AlUla town", ar: "السوق في مدينة العُلا",
     title: "Al-'Ula market", by: "Radosław Botev", licence: "CC BY 3.0 pl", licenceUrl: "https://creativecommons.org/licenses/by/3.0/pl/deed.en", page: "https://commons.wikimedia.org/wiki/File:Al-%27Ula_market.jpg" },
+  "alula-road": { src: alulaRoad, en: "The road through the Ashar Valley in AlUla", ar: "الطريق عبر وادي عشار في العُلا",
+    title: "Maraya Concert Hall 20260130 10", by: "Z thomas", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0", page: "https://commons.wikimedia.org/wiki/File:Maraya_Concert_Hall_20260130_10.jpg" },
+  "alula-airport": { src: alulaAirport, en: "AlUla International Airport", ar: "مطار العُلا الدولي",
+    title: "Al-Ula International Airport 20260130 1", by: "Z thomas", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0", page: "https://commons.wikimedia.org/wiki/File:Al-Ula_International_Airport_20260130_1.jpg" },
+  "dadan": { src: dadan, en: "Stone walls at the ancient site of Dadan in AlUla", ar: "جدران حجرية في موقع دادان الأثري بالعُلا",
+    title: "Ancient site of Dadan at al-Ula, 1st millenium BCE, Saudi Arabia 42", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Ancient_site_of_Dadan_at_al-Ula,_1st_millenium_BCE,_Saudi_Arabia_42.jpg" },
+  "ikmah": { src: ikmah, en: "Ancient inscriptions on the rocks of Jabal Ikmah", ar: "نقوش قديمة على صخور جبل عكمة",
+    title: "Jabal Ikmah, ancient Arabian rock art and inscription site; 1st millenium BCE; al-Ula, Saudi Arabia (9)", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Jabal_Ikmah,_ancient_Arabian_rock_art_and_inscription_site;_1st_millenium_BCE;_al-Ula,_Saudi_Arabia_(9).jpg" },
+  "maraya": { src: maraya, en: "Maraya, the mirrored hall in the Ashar Valley", ar: "مرايا، القاعة المغطاة بالمرايا في وادي عشار",
+    title: "Maraya Concert Hall 20260130 1", by: "Z thomas", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0", page: "https://commons.wikimedia.org/wiki/File:Maraya_Concert_Hall_20260130_1.jpg" },
+  "maraya-mirror": { src: marayaMirror, en: "Cliffs reflected in the walls of Maraya", ar: "جبال تنعكس على جدران مرايا",
+    title: "Maraya Concert Hall 20260130 5", by: "Z thomas", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0", page: "https://commons.wikimedia.org/wiki/File:Maraya_Concert_Hall_20260130_5.jpg" },
+  "khaybar-village": { src: khaybarVillage, en: "Empty mud-brick houses beside the palms of Khaybar", ar: "بيوت طينية مهجورة بجوار نخيل خيبر",
+    title: "Khaybar - deserted houses", by: "Hardscarf", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Khaybar_-_deserted_houses.jpg" },
+  "tayma-well": { src: taymaWell, en: "The Haddaj well in Tayma", ar: "بئر هداج في تيماء",
+    title: "Brunnen Bir Haddadsch in Tayma", by: "Lomufro", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Brunnen_Bir_Haddadsch_in_Tayma.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",

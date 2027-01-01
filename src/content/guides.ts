@@ -8,6 +8,7 @@ export type GuideText = {
   name: string; title: string; h1: string; description: string; intro: string; days: string; season: string; around: string;
   sights: Sight[]; plan: [when: string, what: string][]; know: { h: string; p: string[] }[]; faqs: Faq[];
   /** Only for a single sight, where the usual lines about a city do not fit. */ link?: string; getH?: string; getText?: string; ctaH?: string;
+  /** Only for a page about the journey, where the list holds roads and not sights. */ sightsH?: string; planH?: string; noteText?: string; faqH?: string;
 };
 export type Guide = { slug: string; placeId: string; /** One sight in or near the city, not the city itself. */ outside?: boolean; photo: PhotoId; second?: PhotoId; /** Cities people come from. */ from: string[]; en: GuideText; ar: GuideText };
 
@@ -709,6 +710,7 @@ export const guides: Guide[] = [
         { h: "Hegra, Mada'in Salih or Al-Hijr?", p: ["All three are the same place. Hegra is the ancient name used on tickets and signs, Mada'in Salih means the cities of Salih, and Al-Hijr is the name in the Quran."] },
         { h: "A note for Muslim visitors", p: ["Muslim tradition links Al-Hijr with the people of Thamud, and a hadith tells those who pass to do so with humility. For that reason some Muslims choose not to visit. If you are unsure, ask a scholar you trust."] },
         { h: "What to bring", p: ["A hat, water and closed shoes. There is very little shade between the tombs. Do not climb on or touch the carvings, and ask before you use a drone."] },
+        { h: "Conservation work in early 2027", p: ["From 10 January to 14 February 2027 there is work at Qasr al-Farid and the Diwan. Tours continue, but some views and photo points may be blocked."] },
       ],
       faqs: [
         { q: "Can I visit Hegra without a tour?", a: "No. Visitors enter on an official tour booked through Experience AlUla, with a fixed time." },
@@ -733,6 +735,7 @@ export const guides: Guide[] = [
         { h: "الحِجر أم مدائن صالح؟", p: ["هما مكان واحد. الحِجر هو الاسم الوارد في القرآن الكريم والمستخدم في التذاكر، ومدائن صالح هو الاسم الشائع، ويكتب بالإنجليزية Hegra."] },
         { h: "ملاحظة للزائر المسلم", p: ["ترتبط الحِجر بقوم ثمود، وقد ورد في الحديث أن يكون المرور بها بخشوع. ولذلك يختار بعض المسلمين عدم زيارتها. وإن ترددت فاسأل من تثق به من أهل العلم."] },
         { h: "ماذا تحمل معك", p: ["قبعة وماء وحذاء مغلق، فالظل قليل بين المدافن. لا تصعد على النقوش ولا تلمسها، واسأل قبل استخدام الطائرات المسيّرة."] },
+        { h: "أعمال حفظ في بداية 2027", p: ["من 10 يناير إلى 14 فبراير 2027 توجد أعمال في قصر الفريد والديوان. تستمر الجولات، لكن قد تُحجب بعض المناظر ومواقع التصوير."] },
       ],
       faqs: [
         { q: "هل يمكن زيارة الحِجر دون جولة؟", a: "لا. يدخل الزوار مع جولة رسمية تُحجز عبر Experience AlUla بموعد محدد." },
@@ -759,7 +762,7 @@ export const guides: Guide[] = [
         { h: "Tickets", p: ["Guides and the official tourism site describe entry as free, and you pay only for food and drink. Special events can change this, so check before a holiday weekend."] },
         { h: "How the shape was made", p: ["Over a very long time, wind, sand and rain wore away the softer layers of sandstone and left the harder ones. AlUla has many rocks like this, but none so close to a real animal."] },
         { h: "Taking photos", p: ["Put a person near the foot of the rock to show how big it is. A phone is enough at sunset; for stars you need a tripod or something steady."] },
-        { h: "Families and older visitors", p: ["The ground is soft sand, which is slow for wheelchairs and pushchairs. Evenings from December to February are cold, so bring a warm layer and a blanket for children."] },
+        { h: "Families and older visitors", p: ["A wooden path leads in from the car park. Beyond it the ground is soft sand, which is slow for wheelchairs and pushchairs. Evenings from December to February are cold, so bring a warm layer and a blanket for children."] },
       ],
       faqs: [
         { q: "How high is Elephant Rock?", a: "52 metres at its highest point." },
@@ -783,7 +786,7 @@ export const guides: Guide[] = [
         { h: "التذاكر", p: ["تذكر الأدلة وموقع السياحة الرسمي أن الدخول مجاني ولا تدفع إلا ثمن الطعام والشراب. وقد تغير الفعاليات الخاصة ذلك، فتأكد قبل الإجازات."] },
         { h: "كيف تكوّن الشكل", p: ["على مدى زمن طويل جدًا أزالت الرياح والرمال والأمطار الطبقات اللينة من الصخر الرملي وبقيت الطبقات الصلبة. وفي العُلا صخور كثيرة مثلها، لكن هذه أقربها إلى شكل حيوان حقيقي."] },
         { h: "التصوير", p: ["اجعل شخصًا يقف قرب قاعدة الصخرة ليظهر حجمها. ويكفي الهاتف عند الغروب، أما النجوم فتحتاج إلى حامل ثابت."] },
-        { h: "العائلات وكبار السن", p: ["الأرض رمل ناعم يصعب على الكراسي المتحركة وعربات الأطفال. والمساء بارد من ديسمبر إلى فبراير، فأحضر ملابس دافئة وبطانية للأطفال."] },
+        { h: "العائلات وكبار السن", p: ["يبدأ ممر خشبي من المواقف، وبعده رمل ناعم يصعب على الكراسي المتحركة وعربات الأطفال. والمساء بارد من ديسمبر إلى فبراير، فأحضر ملابس دافئة وبطانية للأطفال."] },
       ],
       faqs: [
         { q: "كم يبلغ ارتفاع جبل الفيل؟", a: "52 مترًا عند أعلى نقطة." },
@@ -858,7 +861,7 @@ export const guides: Guide[] = [
       ],
       plan: [["Early morning", "Start about an hour after sunrise. It is cool, the birds are active and farmers are at work."], ["On the trail", "Follow the signs from the Old Town side towards Dadan, and keep to the marked path."], ["At the far end", "Visit Dadan if you have booked a tour, or arrange a taxi back. Walking both ways doubles the time."], ["Later", "Coffee or lunch in the Old Town, and a rest before the sunset."]],
       know: [
-        { h: "How long is the trail?", p: ["Most guides say about 3 km, while some count the side paths and give up to 6 km. There is also a shorter guided walk sold by Experience AlUla. Ask locally which part is open when you visit."] },
+        { h: "How long is the trail?", p: ["The guided Heritage Trail sold by Experience AlUla is 3 km and takes up to 90 minutes. The paths you can walk on your own are longer, almost 6 km in all. Ask locally which part is open when you visit."] },
         { h: "When to walk", p: ["Mornings and the last two hours before sunset are best from October to April. In summer the heat is dangerous in the middle of the day, even under the palms. The date harvest is in late summer and early autumn."] },
         { h: "What to bring", p: ["Water, a hat, flat shoes and something against insects. Parts of the path are sand and are not lit, so finish before dark."] },
         { h: "Respect the farms", p: ["Do not pick fruit or open gates, and ask before you photograph people. Take your rubbish with you, because the water channels feed the trees."] },
@@ -882,7 +885,7 @@ export const guides: Guide[] = [
       ],
       plan: [["الصباح الباكر", "ابدأ بعد الشروق بنحو ساعة، فالجو معتدل والطيور نشطة والمزارعون في عملهم."], ["على المسار", "اتبع اللوحات من جهة البلدة القديمة نحو دادان والتزم الممر المحدد."], ["في النهاية", "زر دادان إن حجزت جولة، أو رتب سيارة أجرة للعودة. والمشي ذهابًا وعودة يضاعف الوقت."], ["بعد ذلك", "قهوة أو غداء في البلدة القديمة ثم راحة قبل الغروب."]],
       know: [
-        { h: "كم يبلغ طول المسار؟", p: ["تذكر معظم الأدلة نحو 3 كم، ويحسب بعضها الممرات الجانبية فيصل إلى 6 كم. وتوجد أيضًا جولة مرشدة أقصر من Experience AlUla. اسأل هناك عن الجزء المفتوح وقت زيارتك."] },
+        { h: "كم يبلغ طول المسار؟", p: ["الجولة المرشدة من Experience AlUla طولها 3 كم وتستغرق حتى 90 دقيقة. أما الممرات التي تمشيها وحدك فأطول، نحو 6 كم في المجموع. اسأل هناك عن الجزء المفتوح وقت زيارتك."] },
         { h: "متى تمشي", p: ["الصباح وآخر ساعتين قبل الغروب هما الأفضل من أكتوبر إلى أبريل. وفي الصيف يكون حر الظهيرة خطرًا حتى تحت النخيل. وموسم التمر في أواخر الصيف وبداية الخريف."] },
         { h: "ماذا تحمل معك", p: ["ماء وقبعة وحذاء مسطح وطارد للحشرات. أجزاء من الممر رملية وغير مضاءة، فأنهِ المشي قبل الظلام."] },
         { h: "احترام المزارع", p: ["لا تقطف الثمار ولا تفتح البوابات، واستأذن قبل تصوير الناس. وخذ نفاياتك معك لأن قنوات الماء تسقي الأشجار."] },
@@ -943,6 +946,265 @@ export const guides: Guide[] = [
         { q: "هل توجد رسوم لدخول الجديدة؟", a: "لا. الشوارع مفتوحة للجميع. وتحتاج بعض المعارض والورش والفعاليات إلى تذكرة." },
         { q: "ما أفضل وقت لزيارة الجديدة؟", a: "من قبل الغروب بنحو ساعة إلى المساء، حين تفتح المقاهي وتنشط الشوارع." },
         { q: "كم تبعد الجديدة عن البلدة القديمة؟", a: "هما متجاورتان ويمكنك المشي بينهما." },
+      ],
+    },
+  },
+  {
+    slug: "getting-to-alula", placeId: "alula", outside: true, photo: "alula-road", second: "alula-airport", from: ["madinah", "med", "jeddah", "riyadh", "tabuk", "hail", "yanbu", "wajh"],
+    en: {
+      name: "Getting to AlUla", title: "How to get to AlUla: flights, roads, bus and private car", h1: "How to get to AlUla, and how to get around", description: "How to get to AlUla by air or road from Madinah, Jeddah, Riyadh, Tabuk and Hail, with distances, which airport to choose, and how to get around once you are there.",
+      intro: "AlUla has a small airport of its own, but Madinah, about 330 km away, has far more flights. Many visitors fly to Madinah and come the rest of the way by road.", days: "4 to 5 hours from Madinah, with a stop", season: "October to April", around: "Tour coaches, taxis and the local app",
+      link: "How to get to AlUla", getH: "Private car to AlUla", getText: "We drive you from your city or airport to your hotel in AlUla, and collect you when you leave. Inside AlUla you use the official tours, taxis or local transport, because we do not offer rides inside the city.", ctaH: "Ready to travel to AlUla?",
+      sightsH: "Ways to reach AlUla", planH: "How to plan the journey", faqH: "Questions about getting to AlUla", noteText: "Flights change with the season. Check with the airline before you book anything else.",
+      sights: [
+        ["Flying to AlUla (ULH)", "The airport is about 30 km from the Old Town. Jeddah is the most regular connection, with fewer flights from Riyadh, Dammam and Doha. Some tickets from Riyadh include a stop or a bus, so read the details.", "About 30 km to town"],
+        ["From Madinah by road", "The easiest road and the best choice after Umrah. It is paved and quiet, with few services, so take water and use the rest stops when you see them.", "About 330 km"],
+        ["From Jeddah by road", "By Madinah or by Yanbu on the coast. It is most of a day in the car, and a night in Madinah makes it gentle for families.", "About 700 km"],
+        ["From Tabuk and Hail", "Two desert roads for people who are already in the north, or on the way to Jordan. Tayma is an easy stop between Tabuk and AlUla if your driver takes the road through it.", "About 450 km and 430 km"],
+        ["From Riyadh by road", "Through Qassim and Hail. It is one very long day, or two good ones with a night in Hail.", "About 1,070 km"],
+      ],
+      plan: [["First", "Book your Hegra tour. Its day and time decide when you need to arrive."], ["Then the flight", "Compare AlUla with Madinah. If the direct flight does not suit your dates, Madinah and a car often does."], ["The road", "Leave in the morning and arrive in daylight. Long stretches are unlit, and camels can cross."], ["The way out", "You do not have to go back the same way. Leave by Tabuk, Hail or the Red Sea coast and see more of the country."]],
+      know: [
+        { h: "Which airport is best for AlUla?", p: ["AlUla Airport is the closest and saves half a day when a flight fits. Madinah has many more flights, including international ones. Tabuk is useful if you come from NEOM or Jordan."] },
+        { h: "Getting around AlUla", p: ["Hegra, Dadan and Jabal Ikmah are visited on official tours with their own coaches, and you cannot drive yourself around inside. For the rest there are taxis, the Darb AlUla ride app and a public bus between the town areas. Ask your hotel too, because many run a shuttle."] },
+        { h: "Driving yourself", p: ["There are car hire desks at AlUla Airport. Visitors need their own licence, and an international permit is advised. The roads are good, but avoid driving at night if you do not know them."] },
+        { h: "How long does the road really take?", p: ["The official tourism site gives about three hours from Madinah. We plan four to five with a family, prayer and a stop, so that nobody has to hurry."] },
+      ],
+      faqs: [
+        { q: "What is the nearest airport to AlUla?", a: "AlUla International Airport (ULH), about 30 km from the Old Town. The next useful one is Madinah (MED), about 330 km away by road." },
+        { q: "How do I get from Madinah to AlUla?", a: "By private car, hire car or an organised transfer. It is about 330 km. We collect you from your hotel in Madinah or from Madinah Airport." },
+        { q: "Is there a train to AlUla?", a: "No. The Haramain train stops in Madinah. The old Hejaz Railway station you see at Hegra closed about a century ago." },
+        { q: "Can I get around AlUla without a car?", a: "Yes. Tours include their own transport, and taxis, the local app and hotel shuttles cover most of the rest." },
+        { q: "Can I go from AlUla to Jordan?", a: "Yes, by Tabuk and the Halat Ammar border. Choose Amman in the booking form so that border papers are checked first." },
+      ],
+    },
+    ar: {
+      name: "الوصول إلى العُلا", title: "كيف تصل إلى العُلا: الطيران والطرق والسيارة الخاصة", h1: "كيف تصل إلى العُلا وكيف تتنقل فيها", description: "كيف تصل إلى العُلا جوًا أو برًا من المدينة المنورة وجدة والرياض وتبوك وحائل، مع المسافات وأي مطار تختار وكيف تتنقل بعد وصولك.",
+      intro: "للعُلا مطار صغير خاص بها، لكن رحلات مطار المدينة المنورة أكثر بكثير، وهو على بعد نحو 330 كم. لذلك يصل كثير من الزوار إلى المدينة ثم يكملون الطريق بالسيارة.", days: "من 4 إلى 5 ساعات من المدينة مع توقف", season: "من أكتوبر إلى أبريل", around: "حافلات الجولات والأجرة والتطبيق المحلي",
+      link: "كيف تصل إلى العُلا", getH: "سيارة خاصة إلى العُلا", getText: "نوصلك من مدينتك أو من المطار إلى فندقك في العُلا ونأخذك منه عند المغادرة. أما داخل العُلا فتستخدم الجولات الرسمية أو سيارات الأجرة أو النقل المحلي، لأننا لا نقدم رحلات داخل المدينة.", ctaH: "مستعد للسفر إلى العُلا؟",
+      sightsH: "طرق الوصول إلى العُلا", planH: "كيف ترتب رحلتك", faqH: "أسئلة عن الوصول إلى العُلا", noteText: "تتغير الرحلات الجوية بحسب الموسم. تأكد من شركة الطيران قبل أن تحجز أي شيء آخر.",
+      sights: [
+        ["الطيران إلى مطار العُلا (ULH)", "يبعد المطار نحو 30 كم عن البلدة القديمة. أكثر الرحلات انتظامًا من جدة، وأقل منها من الرياض والدمام والدوحة. وبعض تذاكر الرياض فيها توقف أو حافلة، فاقرأ التفاصيل.", "نحو 30 كم إلى البلدة"],
+        ["من المدينة المنورة برًا", "أسهل الطرق وأفضلها بعد العمرة. الطريق معبد وهادئ وخدماته قليلة، فاحمل الماء وتوقف عند الاستراحات حين تجدها.", "نحو 330 كم"],
+        ["من جدة برًا", "عبر المدينة المنورة أو عبر ينبع على الساحل. يأخذ الطريق معظم اليوم، والمبيت ليلة في المدينة يريح العائلات.", "نحو 700 كم"],
+        ["من تبوك ومن حائل", "طريقان صحراويان لمن هو في الشمال أو في طريقه إلى الأردن. وتيماء محطة سهلة بين تبوك والعُلا إذا سلك السائق الطريق المار بها.", "نحو 450 كم و430 كم"],
+        ["من الرياض برًا", "عبر القصيم وحائل. يوم واحد طويل جدًا، أو يومان مريحان مع ليلة في حائل.", "نحو 1,070 كم"],
+      ],
+      plan: [["أولًا", "احجز جولة الحِجر، فموعدها يحدد متى يجب أن تصل."], ["ثم الطيران", "قارن بين مطار العُلا ومطار المدينة. وإن لم تناسبك الرحلة المباشرة فغالبًا تناسبك المدينة مع سيارة."], ["الطريق", "انطلق صباحًا لتصل نهارًا. مسافات طويلة غير مضاءة وقد تعبرها الإبل."], ["طريق المغادرة", "لا يلزم أن تعود من الطريق نفسه. غادر عبر تبوك أو حائل أو ساحل البحر الأحمر لترى أكثر."]],
+      know: [
+        { h: "ما أفضل مطار للوصول إلى العُلا؟", p: ["مطار العُلا هو الأقرب ويوفر نصف يوم إذا ناسبتك رحلة. ومطار المدينة المنورة رحلاته أكثر بكثير ومنها الدولية. أما تبوك فمفيد للقادم من نيوم أو الأردن."] },
+        { h: "التنقل داخل العُلا", p: ["تُزار الحِجر ودادان وجبل عكمة في جولات رسمية لها حافلاتها، ولا يمكنك القيادة بنفسك داخلها. ولبقية الأماكن توجد سيارات أجرة وتطبيق درب العُلا وحافلة عامة بين أحياء المدينة. واسأل فندقك أيضًا، فكثير منها لديه حافلة للضيوف."] },
+        { h: "القيادة بنفسك", p: ["توجد مكاتب لتأجير السيارات في مطار العُلا. يحتاج الزائر إلى رخصته ويُنصح برخصة دولية معها. الطرق جيدة، لكن تجنب القيادة ليلًا إن كنت لا تعرفها."] },
+        { h: "كم يستغرق الطريق فعلًا؟", p: ["يذكر موقع السياحة الرسمي نحو ثلاث ساعات من المدينة المنورة. ونحن نخطط لأربع إلى خمس ساعات مع العائلة والصلاة والتوقف حتى لا يستعجل أحد."] },
+      ],
+      faqs: [
+        { q: "ما أقرب مطار إلى العُلا؟", a: "مطار العُلا الدولي (ULH) على بعد نحو 30 كم من البلدة القديمة. ويليه في الفائدة مطار المدينة المنورة (MED) على بعد نحو 330 كم برًا." },
+        { q: "كيف أذهب من المدينة المنورة إلى العُلا؟", a: "بسيارة خاصة أو سيارة مستأجرة أو نقل منظم، والمسافة نحو 330 كم. ونأخذك من فندقك في المدينة أو من مطارها." },
+        { q: "هل يوجد قطار إلى العُلا؟", a: "لا. يتوقف قطار الحرمين في المدينة المنورة. أما محطة سكة حديد الحجاز التي تراها في الحِجر فتوقفت قبل نحو قرن." },
+        { q: "هل يمكن التنقل في العُلا دون سيارة؟", a: "نعم. تشمل الجولات نقلها، وتغطي سيارات الأجرة والتطبيق المحلي وحافلات الفنادق معظم الباقي." },
+        { q: "هل يمكن السفر من العُلا إلى الأردن؟", a: "نعم عبر تبوك ومنفذ حالة عمار. اختر عمّان في نموذج الحجز لنراجع أوراق الحدود أولًا." },
+      ],
+    },
+  },
+  {
+    slug: "dadan-and-jabal-ikmah", placeId: "alula", outside: true, photo: "dadan", second: "ikmah", from: ["madinah", "med", "yanbu", "hail", "tabuk", "jeddah"],
+    en: {
+      name: "Dadan and Jabal Ikmah", title: "Dadan and Jabal Ikmah, AlUla: lion tombs and inscriptions", h1: "Dadan and Jabal Ikmah in AlUla: a visitor's guide", description: "Visiting Dadan and Jabal Ikmah in AlUla: the lion tombs, the open-air library of inscriptions, how the official tour works, what to wear and how to get there.",
+      intro: "Dadan was the capital of two kingdoms that ruled this valley before the Nabataeans built Hegra. Its people left hundreds of messages on the rocks of Jabal Ikmah, about 10 minutes away by road. One official tour shows you both.", days: "2 to 3 hours", season: "October to April", around: "Official tour only",
+      link: "Guide to Dadan and Jabal Ikmah", getH: "Getting to Dadan by private car", getText: "We drive you to your hotel in AlUla from another city, and collect you when you leave. Dadan and Jabal Ikmah are visited on the official tour with its own coach. We do not offer rides inside AlUla.", ctaH: "Travelling to AlUla for Dadan?",
+      sights: [
+        ["The lion tombs", "Small square tombs cut nearly 50 metres up a red cliff, two of them with carved lions beside the door. You see them from below, so bring binoculars or a camera with zoom.", "20 minutes"],
+        ["The city of Dadan", "Low stone walls and a temple area where archaeologists are still working. A large round stone basin is the piece most people remember.", "30 minutes"],
+        ["Jabal Ikmah", "A narrow canyon with hundreds of inscriptions about offerings, harvests, journeys and family. It is often called an open-air library.", "45 minutes"],
+        ["The exhibition", "More than a hundred finds from the area, for guests with a tour ticket. It makes the ruins much easier to picture.", "30 minutes"],
+      ],
+      plan: [["Before you travel", "Book the combined tour on the official Experience AlUla website. The number of places each day is limited."], ["Choose a time", "Morning is cooler. Late afternoon gives the red cliff its strongest colour."], ["On the day", "Read the meeting point on your ticket. Tours have lately left by coach from Winter Park, where you can leave a car."], ["Afterwards", "Walk part of the Oasis Trail, or go to the Old Town for the evening."]],
+      know: [
+        { h: "Who lived here", p: ["The Dadanites, and after them the Lihyanites, grew rich in the first millennium BCE from the caravans that carried incense north. Some of their statues are larger than life. Hegra became the main city of the valley later, under the Nabataeans."] },
+        { h: "Why Jabal Ikmah matters", p: ["Most of the texts are in Dadanitic, a local script from the time before the Arabic alphabet. They show how the languages of Arabia were developing. In 2023 the site was added to UNESCO's Memory of the World Register."] },
+        { h: "Walking and access", p: ["The tour is easy, but it crosses sand and uneven ground. The organisers say it does not suit wheelchairs or pushchairs. Wear closed shoes, and bring a hat and water."] },
+        { h: "Protect the carvings", p: ["Stay on the marked path and never touch or trace the letters. Going into the tombs is not allowed. Rangers can close an area at short notice because of weather or conservation work."] },
+      ],
+      faqs: [
+        { q: "Can I visit Dadan and Jabal Ikmah without a tour?", a: "No. Both are visited on an official tour, and you cannot drive yourself in." },
+        { q: "How long does the Dadan and Jabal Ikmah tour take?", a: "About two to three hours, with the coach between the two places." },
+        { q: "What is the difference between Dadan and Hegra?", a: "Dadan is older and was the capital of the Dadanite and Lihyanite kingdoms. Hegra is the later Nabataean city with the large carved tombs." },
+        { q: "Can we see Hegra and Dadan on the same day?", a: "Yes. Take one in the morning and one in the afternoon, with a rest in the hot hours between them." },
+      ],
+    },
+    ar: {
+      name: "دادان وجبل عكمة", title: "دادان وجبل عكمة في العُلا: مقابر الأسود والنقوش", h1: "دادان وجبل عكمة في العُلا: دليل الزائر", description: "زيارة دادان وجبل عكمة في العُلا: مقابر الأسود والمكتبة المفتوحة من النقوش وكيف تعمل الجولة الرسمية وماذا تلبس وكيف تصل.",
+      intro: "كانت دادان عاصمة مملكتين حكمتا هذا الوادي قبل أن يبني الأنباط الحِجر. وترك أهلها مئات النقوش على صخور جبل عكمة على بعد نحو 10 دقائق بالسيارة. وتزور الموقعين في جولة رسمية واحدة.", days: "من ساعتين إلى 3 ساعات", season: "من أكتوبر إلى أبريل", around: "بالجولة الرسمية فقط",
+      link: "دليل زيارة دادان وجبل عكمة", getH: "الوصول إلى دادان بسيارة خاصة", getText: "نوصلك إلى فندقك في العُلا من مدينة أخرى ونأخذك منه عند المغادرة. وتُزار دادان وجبل عكمة مع الجولة الرسمية وحافلتها. ولا نقدم رحلات داخل العُلا.", ctaH: "مسافر إلى العُلا لزيارة دادان؟",
+      sights: [
+        ["مقابر الأسود", "مقابر مربعة صغيرة منحوتة على ارتفاع يقارب 50 مترًا في جبل أحمر، على جانبي اثنتين منها أسود منقوشة. تراها من الأسفل، فأحضر منظارًا أو كاميرا بتقريب.", "20 دقيقة"],
+        ["مدينة دادان", "جدران حجرية منخفضة ومنطقة معبد لا يزال علماء الآثار يعملون فيها. وأكثر ما يتذكره الزوار حوض حجري كبير مستدير.", "30 دقيقة"],
+        ["جبل عكمة", "وادٍ ضيق فيه مئات النقوش عن القرابين والمحاصيل والأسفار والعائلة. ويسمى كثيرًا المكتبة المفتوحة.", "45 دقيقة"],
+        ["المعرض", "أكثر من مئة قطعة من المنطقة لحاملي تذاكر الجولة. ويسهّل عليك كثيرًا تخيل المدينة القديمة.", "30 دقيقة"],
+      ],
+      plan: [["قبل السفر", "احجز الجولة المشتركة من الموقع الرسمي Experience AlUla، فالأماكن محدودة كل يوم."], ["اختر الوقت", "الصباح أبرد، وآخر النهار يعطي الجبل الأحمر أجمل ألوانه."], ["في يوم الزيارة", "اقرأ نقطة التجمع في تذكرتك. انطلقت الجولات مؤخرًا بالحافلة من وينتر بارك حيث يمكنك ترك السيارة."], ["بعد الجولة", "امشِ جزءًا من مسار الواحة، أو اقضِ المساء في البلدة القديمة."]],
+      know: [
+        { h: "من سكن هنا", p: ["أثرى الدادانيون ثم اللحيانيون في الألف الأول قبل الميلاد من القوافل التي حملت البخور شمالًا. وبعض تماثيلهم أكبر من الحجم الطبيعي. ثم أصبحت الحِجر مدينة الوادي الكبرى لاحقًا في عهد الأنباط."] },
+        { h: "لماذا جبل عكمة مهم", p: ["معظم النقوش بالخط الداداني، وهو خط محلي من زمن سبق الأبجدية العربية. وتبين كيف تطورت لغات الجزيرة العربية. وفي عام 2023 أضيف الموقع إلى سجل ذاكرة العالم لدى اليونسكو."] },
+        { h: "المشي وسهولة الوصول", p: ["الجولة سهلة لكنها تمر برمال وأرض غير مستوية. ويذكر المنظمون أنها لا تناسب الكراسي المتحركة وعربات الأطفال. البس حذاءً مغلقًا وأحضر قبعة وماء."] },
+        { h: "حافظ على النقوش", p: ["التزم الممر المحدد ولا تلمس الحروف أو تتتبعها بيدك. ودخول المقابر غير مسموح. وقد يغلق الحراس جزءًا فجأة بسبب الطقس أو أعمال الحفظ."] },
+      ],
+      faqs: [
+        { q: "هل يمكن زيارة دادان وجبل عكمة دون جولة؟", a: "لا. يُزار الموقعان في جولة رسمية ولا يمكنك الدخول بسيارتك." },
+        { q: "كم تستغرق جولة دادان وجبل عكمة؟", a: "من ساعتين إلى ثلاث ساعات تقريبًا مع الحافلة بين الموقعين." },
+        { q: "ما الفرق بين دادان والحِجر؟", a: "دادان أقدم وكانت عاصمة مملكتي دادان ولحيان. أما الحِجر فهي المدينة النبطية اللاحقة ذات المدافن الكبيرة المنحوتة." },
+        { q: "هل يمكن زيارة الحِجر ودادان في يوم واحد؟", a: "نعم. واحدة صباحًا والأخرى بعد الظهر مع راحة في الساعات الحارة بينهما." },
+      ],
+    },
+  },
+  {
+    slug: "maraya", placeId: "alula", outside: true, photo: "maraya", second: "maraya-mirror", from: ["madinah", "med", "yanbu", "hail", "tabuk", "jeddah"],
+    en: {
+      name: "Maraya", title: "Maraya, AlUla: the mirrored concert hall, visitor guide", h1: "Maraya in AlUla: a guide to the mirrored concert hall", description: "Visiting Maraya in AlUla: what the mirrored building is, whether you can go inside, the best light for photos, concerts and how to get there by private car.",
+      intro: "A concert hall covered in 9,740 mirror panels, standing alone among the cliffs of the Ashar Valley. It is called the largest mirrored building in the world, and from some angles it almost disappears.", days: "About 1 hour", season: "October to April", around: "Taxi or local transport",
+      link: "Guide to Maraya", getH: "Getting to Maraya by private car", getText: "We drive you to your hotel in AlUla from another city, and collect you when you leave. For Maraya itself, use a taxi, the local app or your hotel's transport. We do not offer rides inside AlUla.", ctaH: "Travelling to AlUla?",
+      sights: [
+        ["The mirror walls", "Cliffs, sand and sky appear in the walls, and the picture changes with every step. Walk along the long sides slowly.", "30 minutes"],
+        ["The Ashar Valley", "The road to Maraya runs between tall sandstone cliffs, with resorts hidden among the rocks. The approach is half of the experience.", "15 minutes"],
+        ["Inside the hall", "A 500-seat hall with a 26-metre glass front that can open onto the desert. You see it at a concert, or on a guided tour when tours are running.", "45 minutes"],
+      ],
+      plan: [["A few days before", "Look at the Experience AlUla website for tours, concerts and closures. An event can close the area to other visitors."], ["Two hours before sunset", "Go while the sun is lower. At noon the mirrors are very bright and the photos are flat."], ["At the building", "Begin far away, where the whole hall melts into the cliffs, and then walk closer."], ["Afterwards", "Elephant Rock for the sunset, or dinner in the Old Town."]],
+      know: [
+        { h: "Can you go inside Maraya?", p: ["Not at all times. When we checked at the start of 2027, one official page offered a 45-minute guided tour and another said there was no access to the inside. Do not plan your trip around the interior until you have a confirmed ticket."] },
+        { h: "Who built it", p: ["The Italian studio Giò Forma designed it for the festivals of AlUla. Maraya is the Arabic word for mirrors."] },
+        { h: "Taking photos", p: ["You will be in your own picture, so stand at an angle to the wall. Plain clothes look better than bright ones. A wide lens helps, and leave drones at home unless you have a permit."] },
+        { h: "With children and wheelchairs", p: ["The ground around the hall is paved and level, which makes it one of the easier places in AlUla. There is almost no shade outside, so bring water."] },
+      ],
+      faqs: [
+        { q: "Can you visit Maraya without a concert ticket?", a: "People usually come to see the outside without one. To go inside you need a tour or an event ticket, when these are offered. Check first, because events can change access." },
+        { q: "How far is Maraya from AlUla Old Town?", a: "About 20 minutes by car, in the Ashar Valley." },
+        { q: "What is the best time to photograph Maraya?", a: "Early morning or the last two hours before sunset, when the cliffs are warm in colour and the mirrors do not dazzle." },
+        { q: "Is Maraya worth visiting?", a: "Yes, if you like buildings or photography and have a second or third day. With only one day, see Hegra and the Old Town first." },
+      ],
+    },
+    ar: {
+      name: "مرايا", title: "مرايا في العُلا: دليل زيارة قاعة المرايا وأفضل وقت", h1: "مرايا في العُلا: دليل زيارة قاعة المرايا", description: "زيارة قاعة مرايا في العُلا: ما هو المبنى المغطى بالمرايا وهل يمكن الدخول وأفضل ضوء للتصوير والحفلات وكيف تصل بسيارة خاصة.",
+      intro: "قاعة حفلات تغطيها 9,740 لوحة عاكسة وتقف وحدها بين جبال وادي عشار. وتوصف بأنها أكبر مبنى مغطى بالمرايا في العالم، وتكاد تختفي من بعض الزوايا.", days: "نحو ساعة", season: "من أكتوبر إلى أبريل", around: "سيارة أجرة أو نقل محلي",
+      link: "دليل زيارة مرايا", getH: "الوصول إلى مرايا بسيارة خاصة", getText: "نوصلك إلى فندقك في العُلا من مدينة أخرى ونأخذك منه عند المغادرة. أما مرايا نفسها فاذهب إليها بسيارة أجرة أو بالتطبيق المحلي أو بنقل الفندق. ولا نقدم رحلات داخل العُلا.", ctaH: "مسافر إلى العُلا؟",
+      sights: [
+        ["جدران المرايا", "تظهر الجبال والرمال والسماء على الجدران وتتغير الصورة مع كل خطوة. امشِ ببطء على طول الجانبين.", "30 دقيقة"],
+        ["وادي عشار", "يمر الطريق إلى مرايا بين جبال رملية عالية ومنتجعات مخفية بين الصخور. والطريق نفسه نصف المتعة.", "15 دقيقة"],
+        ["داخل القاعة", "قاعة من 500 مقعد فيها واجهة زجاجية مقاسها 26 مترًا يمكن أن تُفتح على الصحراء. تراها في حفل، أو في جولة مرشدة حين تتوفر الجولات.", "45 دقيقة"],
+      ],
+      plan: [["قبل أيام من الزيارة", "راجع موقع Experience AlUla لمعرفة الجولات والحفلات والإغلاقات، فقد تغلق فعالية المكان أمام بقية الزوار."], ["قبل الغروب بساعتين", "اذهب حين تنخفض الشمس. ففي الظهيرة تكون المرايا ساطعة جدًا والصور باهتة."], ["عند المبنى", "ابدأ من بعيد حيث تذوب القاعة في الجبال، ثم اقترب مشيًا."], ["بعد ذلك", "جبل الفيل عند الغروب، أو عشاء في البلدة القديمة."]],
+      know: [
+        { h: "هل يمكن دخول مرايا؟", p: ["ليس في كل وقت. عندما راجعنا الموقع الرسمي في بداية 2027 كانت صفحة تعرض جولة مرشدة مدتها 45 دقيقة، وأخرى تذكر أن الدخول غير متاح. فلا تبنِ رحلتك على زيارة الداخل قبل أن تكون معك تذكرة مؤكدة."] },
+        { h: "من صممها", p: ["صممها الاستوديو الإيطالي جيو فورما (Giò Forma) لمهرجانات العُلا. والاسم جمع مرآة."] },
+        { h: "التصوير", p: ["ستظهر أنت في الصورة، فقف مائلًا عن الجدار. والملابس الهادئة أجمل من الألوان الصارخة. وتفيد العدسة الواسعة، ولا تحضر طائرة مسيّرة دون تصريح."] },
+        { h: "مع الأطفال والكراسي المتحركة", p: ["الأرض حول القاعة مرصوفة ومستوية، فهي من أسهل الأماكن في العُلا. والظل في الخارج يكاد يكون معدومًا، فأحضر الماء."] },
+      ],
+      faqs: [
+        { q: "هل يمكن زيارة مرايا دون تذكرة حفل؟", a: "يأتي الزوار عادة لمشاهدتها من الخارج دون تذكرة. أما الدخول فيحتاج إلى جولة أو تذكرة فعالية حين تتوفر. وتأكد أولًا لأن الفعاليات قد تغير ذلك." },
+        { q: "كم تبعد مرايا عن البلدة القديمة في العُلا؟", a: "نحو 20 دقيقة بالسيارة، في وادي عشار." },
+        { q: "ما أفضل وقت لتصوير مرايا؟", a: "الصباح الباكر أو آخر ساعتين قبل الغروب، حين تكون ألوان الجبال دافئة والمرايا أقل سطوعًا." },
+        { q: "هل تستحق مرايا الزيارة؟", a: "نعم إن كنت تحب العمارة أو التصوير ولديك يوم ثانٍ أو ثالث. أما في يوم واحد فابدأ بالحِجر والبلدة القديمة." },
+      ],
+    },
+  },
+  {
+    slug: "khaybar", placeId: "madinah", outside: true, photo: "khaybar", second: "khaybar-village", from: ["tabuk", "alula"],
+    en: {
+      name: "Khaybar", title: "Khaybar, Saudi Arabia: forts, oasis and visitor guide", h1: "Khaybar: a guide to the forts and the oasis", description: "Visiting Khaybar north of Madinah: the old forts, the palm oasis, the lava fields and the history of the battle, what you can see, tours and how to stop on the way.",
+      intro: "A long valley of palms in a black lava field, about 150 to 170 km north of Madinah. Ruined mud-brick villages and old forts stand above it, and Muslims know it from the battle in the seventh year of the Hijrah.", days: "1 hour as a stop, half a day with a tour", season: "October to April", around: "On foot, or with a tour",
+      link: "Guide to Khaybar", getH: "Stopping in Khaybar with a private car", getText: "Khaybar is on the road between Madinah and Tabuk. Choose that trip in the booking form and add Khaybar as a stop of about an hour. For a stop on the way to or from AlUla, write it in the notes and we tell you if your road passes it.", ctaH: "Driving north from Madinah?",
+      sights: [
+        ["The fort of Qamus", "The best known of the forts, on a rock above the old houses and the palms. You see it well from below, and the walls are fragile.", "20 minutes"],
+        ["The old villages", "Hundreds of roofless mud-brick houses packed together at the edge of the palms. Families lived here until about the 1980s.", "30 minutes"],
+        ["The palm oasis", "Springs have fed date palms here for many centuries. The green valley against black stone is the view to remember.", "20 minutes"],
+        ["Harrat Khaybar", "One of the largest lava fields in Arabia, with a black volcano and a pale one. It is far from the road and needs a guide with a 4x4, not an ordinary car.", "A full day, with a guide"],
+      ],
+      plan: [["Before you go", "Decide what you want: a short look on a long drive, or a tour inside the heritage sites. A tour has to be booked ahead."], ["On the road", "Leave Madinah after breakfast and you are in Khaybar before noon."], ["In Khaybar", "See the forts and the old village from the open viewpoints, then take a break for prayer and food in the modern town."], ["Then", "Go on to Tabuk in daylight, with Tayma as the next good stop."]],
+      know: [
+        { h: "The battle of Khaybar", p: ["In the seventh year of the Hijrah, 628 CE, the Prophet, peace be upon him, came here with the Muslims, and the forts were taken one after another. Books of hadith tell how the banner was given to Ali ibn Abi Talib, may Allah be pleased with him. An agreement then let the people of Khaybar stay and farm the land."] },
+        { h: "What is open to visitors", p: ["The old villages and forts are protected heritage, and parts are fenced. Experience AlUla and Visit Saudi sell guided visits. We could not confirm that you may walk in on your own, so respect the signs and do not count on entering without a tour."] },
+        { h: "Much older than the forts", p: ["People lived here long before Islam. Archaeologists have described a walled town of about 4,000 years ago, and the lava around it is full of ancient stone tombs and animal traps."] },
+        { h: "Safety and respect", p: ["Do not climb the mud walls or enter empty houses, because roofs and floors collapse. Wear closed shoes. Women and families visit without difficulty; modest clothes are right here."] },
+      ],
+      faqs: [
+        { q: "How far is Khaybar from Madinah?", a: "About 150 to 170 km, or roughly two hours by road, depending on which part of the town you go to." },
+        { q: "How far is Khaybar from AlUla?", a: "About 200 km. The official coach trip from AlUla takes a little over two hours each way." },
+        { q: "Can you go inside the Khaybar fort?", a: "Do not plan on it. Parts of the site are fenced and fragile. Book an official tour if you want to go closer, and ask what it includes." },
+        { q: "Can we stop in Khaybar on the way to Tabuk?", a: "Yes. Add it in the booking form on the Madinah to Tabuk trip. The driver waits while you look around." },
+      ],
+    },
+    ar: {
+      name: "خيبر", title: "خيبر: دليل زيارة الحصون والواحة شمال المدينة المنورة", h1: "خيبر: دليل زيارة الحصون والواحة", description: "زيارة خيبر شمال المدينة المنورة: الحصون القديمة وواحة النخيل والحرة وتاريخ الغزوة وما يمكنك رؤيته والجولات وكيف تتوقف فيها.",
+      intro: "وادٍ طويل من النخيل وسط حرة سوداء على بعد نحو 150 إلى 170 كم شمال المدينة المنورة. تقف فوقه قرى طينية وحصون قديمة، ويعرفه المسلمون من غزوة خيبر في السنة السابعة للهجرة.", days: "ساعة توقف أو نصف يوم مع جولة", season: "من أكتوبر إلى أبريل", around: "مشيًا أو مع جولة",
+      link: "دليل زيارة خيبر", getH: "التوقف في خيبر بسيارة خاصة", getText: "تقع خيبر على الطريق بين المدينة المنورة وتبوك. اختر هذه الرحلة في نموذج الحجز وأضف خيبر محطة لنحو ساعة. وإن أردتها في طريق العُلا فاكتبها في الملاحظات ونخبرك هل يمر طريقك بها.", ctaH: "متجه شمالًا من المدينة المنورة؟",
+      sights: [
+        ["حصن القموص", "أشهر الحصون، على صخرة فوق البيوت القديمة والنخيل. تراه جيدًا من الأسفل، وجدرانه ضعيفة.", "20 دقيقة"],
+        ["القرى القديمة", "مئات البيوت الطينية المتلاصقة بلا أسقف عند حافة النخيل. سكنتها العائلات حتى الثمانينيات تقريبًا.", "30 دقيقة"],
+        ["واحة النخيل", "تسقي العيون النخيل هنا منذ قرون طويلة. ومنظر الوادي الأخضر بين الحجر الأسود هو ما يبقى في الذاكرة.", "20 دقيقة"],
+        ["حرة خيبر", "من أكبر الحرات في الجزيرة العربية وفيها بركان أسود وآخر فاتح اللون. وهي بعيدة عن الطريق وتحتاج إلى مرشد وسيارة دفع رباعي لا سيارة عادية.", "يوم كامل مع مرشد"],
+      ],
+      plan: [["قبل الرحلة", "قرر ما تريد: نظرة قصيرة في طريق طويل أم جولة داخل المواقع التراثية. والجولة تحتاج إلى حجز مسبق."], ["على الطريق", "انطلق من المدينة بعد الفطور لتصل إلى خيبر قبل الظهر."], ["في خيبر", "شاهد الحصون والقرية القديمة من المطلات المفتوحة، ثم توقف للصلاة والطعام في المدينة الحديثة."], ["بعد ذلك", "تابع إلى تبوك نهارًا، وتيماء هي المحطة الجيدة التالية."]],
+      know: [
+        { h: "غزوة خيبر", p: ["في السنة السابعة للهجرة (628م) جاء النبي صلى الله عليه وسلم إلى خيبر مع المسلمين وفُتحت الحصون واحدًا بعد آخر. وتروي كتب الحديث إعطاء الراية لعلي بن أبي طالب رضي الله عنه. ثم أُبقي أهل خيبر في الأرض يزرعونها باتفاق."] },
+        { h: "ما المفتوح للزوار", p: ["القرى والحصون القديمة مواقع تراث محمية وبعضها مسوّر. وتُباع جولات مرشدة عبر Experience AlUla وروح السعودية. ولم نتمكن من التأكد من السماح بالدخول دون جولة، فاحترم اللوحات ولا تعتمد على ذلك."] },
+        { h: "أقدم بكثير من الحصون", p: ["سكن الناس هنا قبل الإسلام بزمن طويل. ووصف علماء الآثار بلدة مسوّرة عمرها نحو 4,000 سنة، وتنتشر في الحرة حولها مدافن حجرية ومصائد حيوانات قديمة."] },
+        { h: "السلامة والاحترام", p: ["لا تصعد على الجدران الطينية ولا تدخل البيوت المهجورة، فالأسقف والأرضيات تنهار. البس حذاءً مغلقًا وملابس محتشمة. والمكان مناسب للعائلات."] },
+      ],
+      faqs: [
+        { q: "كم تبعد خيبر عن المدينة المنورة؟", a: "نحو 150 إلى 170 كم، أي ساعتان تقريبًا بالسيارة بحسب الجزء الذي تقصده." },
+        { q: "كم تبعد خيبر عن العُلا؟", a: "نحو 200 كم. وتستغرق الحافلة الرسمية من العُلا أكثر من ساعتين بقليل لكل اتجاه." },
+        { q: "هل يمكن دخول حصن خيبر؟", a: "لا تبنِ رحلتك على ذلك، فأجزاء من الموقع مسوّرة وضعيفة. احجز جولة رسمية إن أردت الاقتراب واسأل عما تشمله." },
+        { q: "هل يمكن التوقف في خيبر في الطريق إلى تبوك؟", a: "نعم. أضفها في نموذج الحجز ضمن رحلة المدينة المنورة إلى تبوك، وينتظرك السائق أثناء الزيارة." },
+      ],
+    },
+  },
+  {
+    slug: "tayma", placeId: "tabuk", outside: true, photo: "tayma", second: "tayma-well", from: ["madinah", "hail", "alula"],
+    en: {
+      name: "Tayma", title: "Tayma, Saudi Arabia: Haddaj well, old town and guide", h1: "Tayma: a guide to the Haddaj well and the old town", description: "Visiting Tayma between Tabuk, AlUla and Madinah: the Haddaj well, the old town, palaces, the king of Babylon who lived here and how to stop by private car.",
+      intro: "An oasis town on the old caravan roads, more than 200 km south-east of Tabuk and about 200 km from AlUla. A king of Babylon once ruled from here for about ten years, and its great well is still in the middle of town.", days: "1 to 2 hours", season: "October to April", around: "On foot in the centre",
+      link: "Guide to Tayma", getH: "Stopping in Tayma with a private car", getText: "Tayma is on our roads from Madinah and from Hail to Tabuk. Choose one of these trips in the booking form and add Tayma as a stop of about an hour. For a stop between Tabuk and AlUla, write it in the notes.", ctaH: "Driving to or from Tabuk?",
+      sights: [
+        ["The Haddaj well", "One of the largest old wells in Arabia, about 18 metres across, with wooden wheels around the edge. Camels once pulled up its water for the palm gardens.", "20 minutes"],
+        ["The old town", "Quiet lanes between mud walls and palm gardens, close to the well. Late afternoon light is the best.", "30 minutes"],
+        ["Qasr Ibn Rumman", "The governor's palace from the early 20th century, with thick mud walls and corner towers.", "20 minutes"],
+        ["Qasr al-Hamra and the city wall", "Ruins on a hill at the edge of the oasis, and the remains of a very long ancient wall. They are fenced, so you usually look from outside.", "20 minutes"],
+      ],
+      plan: [["Morning", "From Madinah leave early, because the whole road to Tabuk is nearly 700 km. From Hail or Tabuk you can start after breakfast."], ["On arrival", "Go first to the Haddaj well, which is easy to find in the centre."], ["Next", "Walk the lanes of the old town and see the palace nearby."], ["Before you go on", "Lunch, prayer and fuel in the modern town. It is a long way to the next one."]],
+      know: [
+        { h: "The king of Babylon in the desert", p: ["In the sixth century BCE King Nabonidus left Babylon and lived in Tayma for about ten years. Nobody is sure why. His name has been found on stones in this region."] },
+        { h: "Stones that travelled", p: ["A carved stone from Tayma with an Aramaic text is now in the Louvre in Paris. On a rock about 60 km from the town, a royal name of the Egyptian pharaoh Ramesses III was announced in 2010, a sign of how far these roads reached."] },
+        { h: "A town in Arabic poetry", p: ["Arabs remember Tayma for al-Samaw'al, a poet of the time before Islam who kept his word at a terrible price. People still say: more loyal than al-Samaw'al. His castle, al-Ablaq, was here."] },
+        { h: "Tours and opening", p: ["The well is in the town itself. Some of the ancient sites are fenced and seen with a guide. Experience AlUla sells a day trip from AlUla with a local expert, and adds events in the cool season. Check its website before you travel."] },
+      ],
+      faqs: [
+        { q: "Where is Tayma?", a: "In the Tabuk region of north-west Saudi Arabia, on the road between Madinah and Tabuk, and about 200 km north-east of AlUla." },
+        { q: "How long do you need in Tayma?", a: "One hour for the well and the lanes around it. Two or more if you want the palace and the ancient sites." },
+        { q: "Is Tayma the same as the Tema of the Bible?", a: "Yes, scholars identify the two. It was an important caravan town in the first millennium BCE." },
+        { q: "Can we stop in Tayma on the way to Tabuk?", a: "Yes. Add it in the booking form on the trip from Madinah or from Hail. The driver waits while you look around." },
+      ],
+    },
+    ar: {
+      name: "تيماء", title: "تيماء: دليل زيارة بئر هداج والبلدة القديمة", h1: "تيماء: دليل زيارة بئر هداج والبلدة القديمة", description: "زيارة تيماء بين تبوك والعُلا والمدينة المنورة: بئر هداج والبلدة القديمة والقصور وملك بابل الذي عاش فيها وكيف تتوقف بسيارة خاصة.",
+      intro: "بلدة واحة على طرق القوافل القديمة، على بعد أكثر من 200 كم جنوب شرق تبوك ونحو 200 كم من العُلا. حكم منها ملك بابل نحو عشر سنوات، ولا تزال بئرها الكبيرة في وسط البلدة.", days: "من ساعة إلى ساعتين", season: "من أكتوبر إلى أبريل", around: "مشيًا في وسط البلدة",
+      link: "دليل زيارة تيماء", getH: "التوقف في تيماء بسيارة خاصة", getText: "تقع تيماء على طرقنا من المدينة المنورة ومن حائل إلى تبوك. اختر إحدى الرحلتين في نموذج الحجز وأضف تيماء محطة لنحو ساعة. وإن أردتها بين تبوك والعُلا فاكتبها في الملاحظات.", ctaH: "مسافر من تبوك أو إليها؟",
+      sights: [
+        ["بئر هداج", "من أكبر الآبار القديمة في الجزيرة العربية، قطرها نحو 18 مترًا وحول حافتها بكرات خشبية. كانت الإبل تسحب ماءها لبساتين النخيل.", "20 دقيقة"],
+        ["البلدة القديمة", "أزقة هادئة بين الجدران الطينية وبساتين النخيل قرب البئر. وأجمل ضوء لها آخر النهار.", "30 دقيقة"],
+        ["قصر ابن رمان", "قصر الإمارة من أوائل القرن العشرين بجدران طينية سميكة وأبراج في الزوايا.", "20 دقيقة"],
+        ["قصر الحمراء والسور", "أطلال على تلة عند طرف الواحة وبقايا سور قديم طويل جدًا. وهي مسوّرة فتراها عادة من الخارج.", "20 دقيقة"],
+      ],
+      plan: [["الصباح", "من المدينة المنورة انطلق مبكرًا، فالطريق كله إلى تبوك نحو 700 كم. ومن حائل أو تبوك يمكنك الانطلاق بعد الفطور."], ["عند الوصول", "ابدأ ببئر هداج، فالوصول إليها سهل في وسط البلدة."], ["بعدها", "امشِ في أزقة البلدة القديمة وشاهد القصر القريب."], ["قبل المتابعة", "غداء وصلاة ووقود في البلدة الحديثة، فالمسافة إلى البلدة التالية طويلة."]],
+      know: [
+        { h: "ملك بابل في الصحراء", p: ["في القرن السادس قبل الميلاد ترك الملك نبونيد بابل وعاش في تيماء نحو عشر سنوات، ولا أحد يعرف السبب يقينًا. وقد وُجد اسمه على حجارة في هذه المنطقة."] },
+        { h: "حجارة سافرت بعيدًا", p: ["يُعرض في متحف اللوفر بباريس حجر منقوش بالآرامية من تيماء. وفي عام 2010 أُعلن عن اسم ملكي للفرعون رمسيس الثالث على صخرة تبعد نحو 60 كم عن البلدة، وهو دليل على امتداد هذه الطرق."] },
+        { h: "تيماء في الشعر العربي", p: ["يتذكر العرب تيماء بالسموأل، الشاعر الجاهلي الذي وفى بعهده بثمن مؤلم، ولا يزال المثل يقول: أوفى من السموأل. وكان حصنه الأبلق هنا."] },
+        { h: "الجولات والمواقع المفتوحة", p: ["البئر في البلدة نفسها. أما بعض المواقع الأثرية فمسوّرة وتُزار مع مرشد. ويبيع Experience AlUla رحلة يومية من العُلا مع خبير محلي ويضيف فعاليات في الموسم المعتدل. راجع موقعه قبل السفر."] },
+      ],
+      faqs: [
+        { q: "أين تقع تيماء؟", a: "في منطقة تبوك شمال غرب السعودية، على الطريق بين المدينة المنورة وتبوك، ونحو 200 كم شمال شرق العُلا." },
+        { q: "كم من الوقت تحتاج في تيماء؟", a: "ساعة للبئر والأزقة حولها، وساعتان أو أكثر إن أردت القصر والمواقع الأثرية." },
+        { q: "من هو ملك بابل الذي عاش في تيماء؟", a: "الملك نبونيد، في القرن السادس قبل الميلاد. أقام فيها نحو عشر سنوات وترك ابنه في بابل." },
+        { q: "هل يمكن التوقف في تيماء في الطريق إلى تبوك؟", a: "نعم. أضفها في نموذج الحجز ضمن الرحلة من المدينة المنورة أو من حائل، وينتظرك السائق أثناء الزيارة." },
       ],
     },
   },

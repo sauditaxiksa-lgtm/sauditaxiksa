@@ -51,13 +51,13 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
     <>
       <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].guides.crumb, "/guides/"], [x.name, `/guides/${slug}/`]]} title={x.h1} intro={x.intro} />
       {g.placeId === "riyadh" && <TravelNotice locale={locale} />}
-      <SectionTabs label={e.tabs} cta={{ href: book, label: pages[locale].book.crumb }} items={[["sights", e.sights], ...(pics ? [["photos", e.photos] as [string, string]] : []), ["plan", e.dayplan], ["how", e.how], ["questions", e.faq]]} />
+      <SectionTabs label={e.tabs} cta={{ href: book, label: pages[locale].book.crumb }} items={[["sights", x.sightsH ?? e.sights], ...(pics ? [["photos", e.photos] as [string, string]] : []), ["plan", x.planH ?? e.dayplan], ["how", e.how], ["questions", e.faq]]} />
       <div className="border-b border-line"><dl className="wrap grid gap-x-6 sm:grid-cols-3">
         {[[t.days, x.days], [t.season, x.season], [t.around, x.around]].map(([k, v]) => <div key={k} className="border-line py-4 not-last:border-b sm:py-5 sm:not-last:border-b-0"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{v}</dd></div>)}
       </dl></div>
       <div className="wrap grid gap-16 py-16">
         <section id="sights" className="scroll-mt-36">
-          <h2 className="h-section">{t.sights}</h2>
+          <h2 className="h-section">{x.sightsH ?? t.sights}</h2>
           <ul className="mt-6 border-t-2 border-brand">
             {x.sights.map(([name, text, time]) => (
               <li key={name} className="grid gap-x-8 gap-y-2 border-b border-line py-6 lg:grid-cols-[1fr_2fr_9rem]">
@@ -65,12 +65,12 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-soft">{t.note}</p>
+          <p className="mt-4 text-soft">{x.noteText ?? t.note}</p>
         </section>
         {pics && <Gallery ids={pics} title={e.photosH(x.name)} locale={locale} />}
         <section id="plan" className="grid scroll-mt-36 items-center gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="h-section">{t.plan}</h2>
+            <h2 className="h-section">{x.planH ?? t.plan}</h2>
             <dl className="mt-6">{x.plan.map(([when, what]) => <div key={when} className="border-t border-line py-5"><dt className="text-lg font-medium text-brand">{when}</dt><dd className="mt-1">{what}</dd></div>)}</dl>
           </div>
           <Photo id={g.second ?? g.photo} locale={locale} sizes="(min-width: 62rem) 36rem, 100vw" className="aspect-[4/3] rounded-xl" />
@@ -82,7 +82,7 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
           <TripList locale={locale} from={g.placeId} to={g.from} arriving />
           <p className="mt-5"><Link className="link" href={href(locale, `/locations/${city.slug}`)}>{city.title}</Link></p>
         </section>
-        <div id="questions" className="scroll-mt-36"><Faqs title={t.faq(x.name)} items={x.faqs} /></div>
+        <div id="questions" className="scroll-mt-36"><Faqs title={x.faqH ?? t.faq(x.name)} items={x.faqs} /></div>
         <TopicQuestions about={`guide:${slug}`} locale={locale} t={{ hereH: questionText[locale].hereH, askHere: questionText[locale].askHere, answer: questionText[locale].answer }} />
         {trips.length > 0 && <section><h2 className="h-section mb-6">{tourUi[locale].link}</h2><TourCards locale={locale} list={trips} /></section>}
         <section>
@@ -91,7 +91,7 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
         </section>
       </div>
       <Cta title={x.ctaH ?? t.cta(x.name)} text={t.ctaText} href={book} label={pages[locale].book.crumb} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "TouristDestination", name: x.name, description: x.description, url: site.url + href(locale, `/guides/${slug}`), includesAttraction: x.sights.map(([name, description]) => ({ "@type": "TouristAttraction", name, description })) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "TouristDestination", name: x.name, description: x.description, url: site.url + href(locale, `/guides/${slug}`), ...(!x.sightsH && { includesAttraction: x.sights.map(([name, description]) => ({ "@type": "TouristAttraction", name, description })) }) }} />
     </>
   );
 }
