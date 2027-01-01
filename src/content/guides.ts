@@ -640,6 +640,57 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "alula-hot-air-balloon", placeId: "alula", outside: true, photo: "balloon", second: "balloon-hegra", from: ["madinah", "med", "yanbu", "hail", "tabuk", "jeddah"],
+    en: {
+      name: "AlUla by balloon", title: "Hot air balloon in AlUla, Saudi Arabia: visitor guide", h1: "Hot air balloon flights in AlUla: a visitor's guide", description: "Hot air balloon flights over Hegra in AlUla: who runs them, how long they last, age and height limits, what happens in bad weather and how to get to AlUla.",
+      intro: "A sunrise flight over the sandstone and tombs of Hegra is one of the best-known things to do in AlUla. Balloon companies run the flights and sell the tickets; we drive you to AlUla.", days: "3 to 4 hours, with under an hour in the air", season: "October to March", around: "Transfers from the balloon company",
+      link: "Guide to hot air balloons in AlUla", getH: "Getting to AlUla for a balloon flight", getText: "We drive you to your hotel in AlUla from another city, and collect you when you leave. Arrive the day before, because the flight meets before dawn. We do not sell balloon tickets or offer rides inside AlUla.", ctaH: "Travelling to AlUla?",
+      sights: [
+        ["Hegra from the air", "More than a hundred Nabataean tombs cut into separate rocks. From above you see how they are spread over the plain.", "Part of the flight"],
+        ["Sandstone at sunrise", "The low sun turns the cliffs orange and throws long shadows. This is the reason flights leave so early.", "Part of the flight"],
+        ["Filling the balloon", "Before take-off you watch the crew fill the balloon with burners and hot air. Wear a jacket, as desert mornings are cold.", "30 minutes"],
+        ["Balloons from the ground", "If you do not fly, you may still see the balloons in the early morning sky on days with calm weather.", "1 hour"],
+      ],
+      plan: [["The day before", "Reach AlUla in daylight, check the meeting time with the balloon company and sleep early."], ["Before dawn", "The company's transfer takes you to the launch site. Dress in layers and wear closed, flat shoes."], ["Sunrise", "The flight itself. The wind decides the exact route and the landing place, so no two flights are the same."], ["Later in the day", "Back at the hotel by mid-morning. Rest, then visit Elephant Rock or the Old Town before sunset."]],
+      know: [
+        { h: "Who runs the flights", p: ["The official Experience AlUla website named SAMA Ballooning as the operator when we checked in January 2027. Travel guides also name Hero Balloon Flights. Operators change between seasons, so start from the official website. We are a car service and have no link with either company."] },
+        { h: "Who can fly", p: ["Limits reported for flights in AlUla are a minimum age of 5 and a minimum height of 110 cm. Pregnant women, anyone who had major surgery in the last six months, and people who cannot stand for the whole flight or climb into the basket are usually not accepted. Ask the company before you pay."] },
+        { h: "Weather and cancelled flights", p: ["Balloons fly only in calm, clear weather, and a flight can be cancelled at short notice. Read the refund rules before you book, and plan the flight for your first morning so that you have a second chance."] },
+        { h: "Booking", p: ["Places are limited in the cool season, so book early through the official website or the company itself. Prices change, so we do not list them. Be careful with offers sent by message that ask for a bank transfer."] },
+      ],
+      faqs: [
+        { q: "How long is a balloon flight in AlUla?", a: "Experience AlUla gives 35 to 55 minutes in the air and about four hours for the whole visit, with transfers." },
+        { q: "Can I book the balloon flight with you?", a: "No. Book it with the balloon company or on the official Experience AlUla website. We provide the private car to AlUla and back." },
+        { q: "Can children go on the balloon?", a: "Usually from the age of 5 and a height of 110 cm. Check with the company, because its own rules decide." },
+        { q: "Can we come from Madinah on the morning of the flight?", a: "We do not advise it. The drive takes about four hours and the flight meets before sunrise, so stay in AlUla the night before." },
+      ],
+    },
+    ar: {
+      name: "العُلا بالمنطاد", title: "منطاد العُلا: دليل رحلات المنطاد فوق الحِجر", h1: "رحلات المنطاد في العُلا: دليل الزائر", description: "رحلات المنطاد فوق الحِجر في العُلا: من ينظمها وكم تستغرق وشروط العمر والطول وماذا يحدث عند سوء الطقس وكيف تصل إلى العُلا.",
+      intro: "التحليق عند الشروق فوق صخور الحِجر ومدافنها من أشهر تجارب العُلا. تنظم شركات المناطيد الرحلات وتبيع تذاكرها، ونحن نوصلك إلى العُلا.", days: "من 3 إلى 4 ساعات، منها أقل من ساعة في الجو", season: "من أكتوبر إلى مارس", around: "نقل من شركة المنطاد",
+      link: "دليل رحلات المنطاد في العُلا", getH: "الوصول إلى العُلا لرحلة المنطاد", getText: "نوصلك إلى فندقك في العُلا من مدينة أخرى ونأخذك منه عند المغادرة. تعال قبل الرحلة بيوم لأن التجمع قبل الفجر. ولا نبيع تذاكر المنطاد ولا نقدم رحلات داخل العُلا.", ctaH: "مسافر إلى العُلا؟",
+      sights: [
+        ["الحِجر من الجو", "أكثر من مئة مدفن نبطي منحوت في صخور متفرقة. ومن الأعلى ترى كيف تنتشر في السهل.", "ضمن الرحلة"],
+        ["الصخور عند الشروق", "تصبغ الشمس المنخفضة الجبال بالبرتقالي وتمد الظلال الطويلة. ولهذا تنطلق الرحلات باكرًا جدًا.", "ضمن الرحلة"],
+        ["نفخ المنطاد", "تشاهد الفريق قبل الإقلاع وهو يملأ المنطاد بالهواء الساخن. البس سترة لأن صباح الصحراء بارد.", "30 دقيقة"],
+        ["المناطيد من الأرض", "إن لم تحلق فقد ترى المناطيد في سماء الصباح الباكر في الأيام الهادئة.", "ساعة"],
+      ],
+      plan: [["اليوم السابق", "صل إلى العُلا نهارًا، وتأكد من موعد التجمع مع شركة المنطاد، ونم مبكرًا."], ["قبل الفجر", "ينقلك فريق الشركة إلى موقع الإقلاع. البس طبقات من الثياب وحذاءً مغلقًا مسطحًا."], ["الشروق", "الرحلة نفسها. تحدد الرياح المسار ومكان الهبوط، فلا تتشابه رحلتان."], ["بقية اليوم", "تعود إلى الفندق في الضحى. استرح ثم زر جبل الفيل أو البلدة القديمة قبل الغروب."]],
+      know: [
+        { h: "من ينظم الرحلات", p: ["ذكر الموقع الرسمي Experience AlUla أن المشغل هو SAMA Ballooning عندما راجعناه في يناير 2027. وتذكر أدلة السفر أيضًا شركة Hero Balloon Flights. يتغير المشغلون بين المواسم، فابدأ من الموقع الرسمي. ونحن خدمة سيارات ولا صلة لنا بأي من الشركتين."] },
+        { h: "من يمكنه التحليق", p: ["الشروط المذكورة لرحلات العُلا هي عمر 5 سنوات وطول 110 سم على الأقل. ولا تُقبل عادة الحوامل ومن أجرى جراحة كبرى في آخر ستة أشهر ومن لا يستطيع الوقوف طوال الرحلة أو الصعود إلى السلة. اسأل الشركة قبل الدفع."] },
+        { h: "الطقس وإلغاء الرحلات", p: ["لا تطير المناطيد إلا في جو هادئ وصافٍ، وقد تُلغى الرحلة قبل موعدها بقليل. اقرأ شروط الاسترداد قبل الحجز، واجعل الرحلة في صباحك الأول لتبقى لك فرصة ثانية."] },
+        { h: "الحجز", p: ["الأماكن محدودة في الموسم المعتدل، فاحجز مبكرًا من الموقع الرسمي أو من الشركة نفسها. تتغير الأسعار ولذلك لا نذكرها. واحذر العروض التي تصلك برسالة وتطلب تحويلًا بنكيًا."] },
+      ],
+      faqs: [
+        { q: "كم تستغرق رحلة المنطاد في العُلا؟", a: "يذكر موقع Experience AlUla من 35 إلى 55 دقيقة في الجو، ونحو أربع ساعات للزيارة كاملة مع النقل." },
+        { q: "هل يمكنني حجز رحلة المنطاد معكم؟", a: "لا. احجزها من شركة المنطاد أو من الموقع الرسمي Experience AlUla. ونحن نوفر السيارة الخاصة إلى العُلا والعودة." },
+        { q: "هل يمكن للأطفال ركوب المنطاد؟", a: "عادة من عمر 5 سنوات وطول 110 سم. وتأكد من الشركة لأن شروطها هي المعتمدة." },
+        { q: "هل يمكن القدوم من المدينة المنورة صباح يوم الرحلة؟", a: "لا ننصح بذلك. يستغرق الطريق نحو أربع ساعات والتجمع قبل الشروق، فبت في العُلا الليلة السابقة." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);

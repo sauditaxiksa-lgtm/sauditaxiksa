@@ -24,6 +24,8 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import balloon from "@/images/balloon.jpg";
+import balloonHegra from "@/images/balloon-hegra.jpg";
 import rahma from "@/images/rahma.jpg";
 import rahmaDome from "@/images/rahma-dome.jpg";
 import hiraFoot from "@/images/hira-foot.jpg";
@@ -180,6 +182,10 @@ export const photos = {
     title: "مسجد الرحمة", by: "saudipics", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9.jpg" },
   "rahma-dome": { src: rahmaDome, en: "The dome and chandelier inside Al Rahma Mosque", ar: "القبة والثريا داخل مسجد الرحمة",
     title: "قبة - مسجد الرحمة - جدة", by: "Faisal Al-Abdullah", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:%D9%82%D8%A8%D8%A9_-_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9_-_%D8%AC%D8%AF%D8%A9.jpg" },
+  "balloon": { src: balloon, en: "Hot air balloons over the desert rocks of AlUla", ar: "مناطيد فوق صخور صحراء العُلا",
+    title: "AlUla Hot Air Balloon (2023)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:AlUla_Hot_Air_Balloon_(2023).jpg" },
+  "balloon-hegra": { src: balloonHegra, en: "Balloons behind a Nabataean tomb at Hegra", ar: "مناطيد خلف مدفن نبطي في الحِجر",
+    title: "\"Summer Untold\" Campaign Launched, AlUla (2024)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%22Summer_Untold%22_Campaign_Launched,_AlUla_(2024).jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
