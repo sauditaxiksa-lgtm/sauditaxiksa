@@ -487,6 +487,57 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "jabal-al-nour", placeId: "makkah", outside: true, photo: "jabal-nour", second: "hira-cave", from: ["jed", "jeddah", "madinah", "med", "taif", "yanbu", "abha", "riyadh"],
+    en: {
+      name: "Jabal al-Nour", title: "Jabal al-Nour and the Cave of Hira, Makkah: visitor guide", h1: "Jabal al-Nour and the Cave of Hira in Makkah: a visitor's guide", description: "Visiting Jabal al-Nour in Makkah: the Cave of Hira, how hard the climb is, the best time to go, what to bring, the Hira Cultural District and how to get there.",
+      intro: "The Mountain of Light, about 4 km northeast of Al Masjid al Haram. In the Cave of Hira near its top, the Prophet Muhammad, peace be upon him, received the first verses of the Quran.", days: "3 to 4 hours with the climb", season: "November to March", around: "Taxi or bus, then on foot",
+      link: "Guide to Jabal al-Nour and the Cave of Hira", getH: "Getting to Jabal al-Nour by private car", getText: "We drive you to your hotel in Makkah from another city or from Jeddah Airport, and collect you when you leave. For the mountain itself, take a taxi or a bus from your hotel. We do not offer rides inside Makkah.", ctaH: "Travelling to Makkah?",
+      sights: [
+        ["The Cave of Hira", "A small opening between large rocks, with room for only a few people. The Prophet, peace be upon him, used to withdraw here to worship before the revelation began.", "Depends on the queue"],
+        ["The climb", "A steep path with many steps; guides count from 1,200 to 1,750. There is little shade, so take it slowly and rest often.", "30 to 90 minutes up"],
+        ["The view from the top", "Makkah spreads out below, with the clock tower beside Al Masjid al Haram in the distance on a clear day.", "20 minutes"],
+        ["Hira Cultural District", "A visitor area at the foot of the mountain, with an exhibition about the revelation and a museum of the Quran. A good choice for anyone who does not climb.", "1 to 2 hours"],
+      ],
+      plan: [["The evening before", "Sleep early, charge your phone and pack water. Check the Hira Cultural District website for hours and for any change to the path."], ["After Fajr", "Take a taxi to the foot of the mountain and start while it is cool. In the warm months, do not climb in the middle of the day."], ["At the top", "Wait your turn at the cave, keep the visit short, and hold on to children near the edges."], ["On the way down", "Go slowly, because tired legs slip on the steps. See the exhibition at the bottom before you return to the hotel."]],
+      know: [
+        { h: "Why the mountain matters", p: ["Al-Bukhari records from Aisha that the Prophet, peace be upon him, used to worship alone in the Cave of Hira until the angel Jibril came to him there. The first words revealed were the opening verses of Surah Al-Alaq: Read, in the name of your Lord (Quran 96:1 to 5). This was around the year 610."] },
+        { h: "Is the climb part of Umrah or Hajj?", p: ["No. The rites of Umrah and Hajj do not include Jabal al-Nour, and your Umrah is complete without it. People go to see where the revelation began. If you are short of time or strength, keep it for the prayers in the Haram."] },
+        { h: "Who should not climb", p: ["The path is hard for anyone with heart, breathing or knee trouble, for late pregnancy and for small children. It is not suitable for wheelchairs. A cable car has been announced, but we could not confirm that it is open, so do not plan your day around it."] },
+        { h: "What to bring", p: ["Shoes with a good grip, a hat, and more water than you think you need. Carry little, keep your hands free, and take your rubbish back down. Do not write on the rocks or take stones away."] },
+      ],
+      faqs: [
+        { q: "How long does it take to climb to the Cave of Hira?", a: "Many fit adults need 30 to 60 minutes. With rests, or with older family members, allow 90 minutes or more, and time for the way down." },
+        { q: "How far is Jabal al-Nour from the Haram?", a: "About 4 km from Al Masjid al Haram. A taxi is the easy way, and there is also a bus to the Hira Cultural District." },
+        { q: "Can non-Muslims visit Jabal al-Nour?", a: "No. The mountain is inside Makkah, and only Muslims may enter the city." },
+        { q: "Can you take us to Jabal al-Nour from Jeddah?", a: "We drive you from Jeddah or Jeddah Airport to Makkah by private car. Write in your request if you would like to be dropped at the mountain instead of the hotel, and we will confirm it with the price." },
+      ],
+    },
+    ar: {
+      name: "جبل النور", title: "جبل النور وغار حراء في مكة: دليل الزائر وصعود الجبل", h1: "جبل النور وغار حراء في مكة المكرمة: دليل الزائر", description: "زيارة جبل النور في مكة المكرمة: غار حراء وصعوبة الصعود وأفضل وقت للزيارة وما تحمله معك وحي حراء الثقافي وكيف تصل إليه.",
+      intro: "يقع جبل النور على بعد نحو 4 كم شمال شرق المسجد الحرام. وفي غار حراء قرب قمته نزلت أولى آيات القرآن على النبي محمد صلى الله عليه وسلم.", days: "من 3 إلى 4 ساعات مع الصعود", season: "من نوفمبر إلى مارس", around: "سيارة أجرة أو حافلة ثم مشيًا",
+      link: "دليل زيارة جبل النور وغار حراء", getH: "الوصول إلى جبل النور بسيارة خاصة", getText: "نوصلك إلى فندقك في مكة من مدينة أخرى أو من مطار جدة، ونأخذك منه عند المغادرة. أما الجبل نفسه فاذهب إليه من الفندق بسيارة أجرة أو بالحافلة، فنحن لا نقدم رحلات داخل مكة.", ctaH: "مسافر إلى مكة المكرمة؟",
+      sights: [
+        ["غار حراء", "فتحة صغيرة بين صخور كبيرة لا تتسع إلا لعدد قليل. كان النبي صلى الله عليه وسلم يخلو فيه للعبادة قبل نزول الوحي.", "حسب الزحام"],
+        ["الصعود", "طريق شديد الانحدار فيه درج كثير، تقدّره الأدلة بين 1200 و1750 درجة. الظل فيه قليل، فاصعد على مهل واسترح كثيرًا.", "من 30 إلى 90 دقيقة صعودًا"],
+        ["المنظر من القمة", "تمتد مكة أمامك، ويظهر برج الساعة بجوار المسجد الحرام من بعيد في الجو الصافي.", "20 دقيقة"],
+        ["حي حراء الثقافي", "منطقة للزوار عند سفح الجبل فيها معرض عن الوحي ومتحف للقرآن الكريم. وهو خيار جيد لمن لا يصعد.", "من ساعة إلى ساعتين"],
+      ],
+      plan: [["في الليلة السابقة", "نم مبكرًا واشحن هاتفك وجهز الماء. وراجع موقع حي حراء الثقافي لمعرفة الأوقات وأي تغيير في الطريق."], ["بعد الفجر", "خذ سيارة أجرة إلى سفح الجبل وابدأ والجو معتدل. ولا تصعد وسط النهار في الأشهر الحارة."], ["في القمة", "انتظر دورك عند الغار ولا تُطل المكوث، وأمسك بالأطفال قرب الحواف."], ["عند النزول", "انزل ببطء لأن القدم المتعبة تنزلق على الدرج. وشاهد المعرض في الأسفل قبل العودة إلى الفندق."]],
+      know: [
+        { h: "مكانة الجبل", p: ["روى البخاري عن عائشة رضي الله عنها أن النبي صلى الله عليه وسلم كان يخلو بغار حراء يتعبد فيه حتى جاءه جبريل عليه السلام. وكان أول ما نزل مطلع سورة العلق: اقرأ باسم ربك الذي خلق (العلق 1 إلى 5)، وذلك نحو عام 610م."] },
+        { h: "هل الصعود من أعمال العمرة أو الحج؟", p: ["لا. ليس جبل النور من مناسك العمرة أو الحج، وعمرتك تامة دونه. يقصده الناس لرؤية المكان الذي بدأ فيه الوحي. وإن ضاق وقتك أو قلّ جهدك فاجعله للصلاة في الحرم."] },
+        { h: "من لا يناسبه الصعود", p: ["الطريق صعب على مرضى القلب والتنفس والركبتين وعلى الحوامل في الأشهر الأخيرة والأطفال الصغار، ولا يناسب الكراسي المتحركة. وقد أُعلن عن عربات معلقة لكننا لم نتأكد من تشغيلها، فلا تبنِ خطتك عليها."] },
+        { h: "ماذا تحمل معك", p: ["حذاء ثابت وقبعة وماء أكثر مما تتوقع. خفف حملك واجعل يديك حرتين، وأنزل نفاياتك معك. ولا تكتب على الصخور ولا تأخذ منها شيئًا."] },
+      ],
+      faqs: [
+        { q: "كم يستغرق الصعود إلى غار حراء؟", a: "يحتاج كثير من البالغين الأصحاء إلى 30 إلى 60 دقيقة. ومع الاستراحات أو كبار السن خصص 90 دقيقة أو أكثر، مع وقت للنزول." },
+        { q: "كم يبعد جبل النور عن الحرم؟", a: "نحو 4 كم عن المسجد الحرام. سيارة الأجرة هي الأسهل، وتوجد حافلة إلى حي حراء الثقافي." },
+        { q: "هل يمكن لغير المسلمين زيارة جبل النور؟", a: "لا. الجبل داخل مكة المكرمة، ودخول المدينة للمسلمين فقط." },
+        { q: "هل توصلوننا من جدة إلى جبل النور؟", a: "نوصلك من جدة أو مطار جدة إلى مكة بسيارة خاصة. وإن أردت النزول عند الجبل بدل الفندق فاكتب ذلك في طلبك، ونؤكده لك مع السعر." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);
