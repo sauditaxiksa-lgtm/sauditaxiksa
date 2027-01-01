@@ -60,7 +60,7 @@ const en = {
     faqH: "Before you book",
     faqs: [
       ["Is the price per person?", "No. It is for the whole vehicle, whether two of you travel or six."],
-      ["When do I pay?", "Your quote states how and when. You never pay to receive a price."],
+      ["When do I pay?", "Your quote states when. You can pay the driver in cash, by bank transfer, or by card through a link we send. You never pay to receive a price."],
       ["Will the same car take me across the border?", "Often, but not always. It depends on the vehicle's permit for that corridor. If you need to change cars, the quote says where."],
       ["Do you arrange visas?", "No. Each traveller is responsible for their own passport, visa or residency. We can tell you which crossing you will use."],
       ["Is the car shared?", "Never. The whole vehicle is for you and the people you bring."],
@@ -136,7 +136,7 @@ const ar: Dict = {
     faqH: "قبل أن تحجز",
     faqs: [
       ["هل السعر للشخص الواحد؟", "لا، السعر للسيارة كاملة سواء كنتم اثنين أو ستة."],
-      ["متى أدفع؟", "يوضح عرض السعر طريقة الدفع وموعده. لا تدفع شيئًا للحصول على السعر."],
+      ["متى أدفع؟", "يوضح عرض السعر موعد الدفع. ويمكنك الدفع نقدًا للسائق أو بتحويل بنكي أو بالبطاقة عبر رابط نرسله إليك. ولا تدفع شيئًا للحصول على السعر."],
       ["هل تعبر بي السيارة نفسها الحدود؟", "غالبًا، وليس دائمًا. يعتمد ذلك على تصريح السيارة لهذا المسار. وإذا لزم تغيير السيارة نذكر المكان في عرض السعر."],
       ["هل تستخرجون التأشيرات؟", "لا. كل مسافر مسؤول عن جوازه وتأشيرته أو إقامته. ويمكننا إخبارك بالمنفذ الذي ستستخدمه."],
       ["هل السيارة مشتركة؟", "لا. السيارة كاملة لك ولمن معك فقط."],

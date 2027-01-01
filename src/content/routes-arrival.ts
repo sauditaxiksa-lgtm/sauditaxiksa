@@ -74,7 +74,7 @@ export const arrivalRoutes: RoutePage[] = [
     vehicle: { id: "sedan", why: "One to three people with a bag each. Crews with tool cases should take the van or the minibus." },
     faqs: [
       { q: "Can my company book and pay for the trip?", a: "Yes. Write the company name and the passenger's phone number in the notes. We also have a page for companies with regular trips." },
-      { q: "How long will the driver wait?", a: "Your quote states how much waiting after the landing is included. Passport control can take an hour on busy evenings." },
+      { q: "How long will the driver wait?", a: "60 minutes after the landing are free. After that, each hour is 100 SAR for a sedan and 130 SAR for a large SUV. A late landing costs nothing extra." },
     ],
     related: ["riyadh-to-dammam", "dammam-airport-to-al-ahsa", "dammam-to-bahrain"],
   },

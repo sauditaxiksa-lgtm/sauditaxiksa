@@ -21,7 +21,7 @@ export const services: Service[] = [
     ],
     routesTitle: "The Umrah legs", routes: ["jeddah-airport-to-makkah", "makkah-to-madinah", "jeddah-airport-to-madinah"],
     faqs: [
-      { q: "Do you drive between the hotel and the Haram, or on ziyarat tours?", a: "No. Those are local trips. We take you between cities: airport to Makkah, Makkah to Madinah and back to your airport." },
+      { q: "Do you drive between the hotel and the Haram, or on ziyarat tours?", a: "Between the hotel and the Haram, no, that is a local trip. Ziyarat, yes, on a day when you travel on with us: see Makkah before the drive to Madinah, or Madinah before the drive to Makkah. Both are one-day trips under Tour plans." },
       { q: "Do you provide the Umrah permit or visa?", a: "No. We arrange transport only. Permits are issued through the official Nusuk platform." },
       { q: "Can we drive to Makkah from Kuwait, Doha or Dubai?", a: "Yes, subject to permits. These are long journeys, so we plan at least one overnight stop." },
       { q: "How do I book several legs?", a: "Fill in the first leg and list the others, with dates, in the notes. You receive one combined quote." },
@@ -158,7 +158,7 @@ export const services: Service[] = [
       { h: "What to send us", p: ["For each trip: the two cities, the date and time, the number of people and large bags, the hotel names and the flight number. A simple list in one message is enough."] },
       { h: "Your client's name, your contact", p: ["You can book for someone else. We ask for the passenger's name and phone number for the driver, and you stay the person we write to about the price and any change."] },
       { h: "Following the trip", p: ["Every booking has its own page with the driver, the car and the plate number once they are assigned. On the day it shows when the driver sets out, arrives and starts the drive. A view-only link for your client leaves out the price."] },
-      { h: "Umrah groups", p: ["Jeddah Airport to Makkah, Makkah to Madinah with or without a stop on the way, and back to the flight. We do not do ziyarat tours or rides between hotel and Haram, so plan those with a local company."] },
+      { h: "Umrah groups", p: ["Jeddah Airport to Makkah, Makkah to Madinah with or without a stop on the way, and back to the flight. Ziyarat can be added on the day the group moves to the other city. We do not drive between hotel and Haram."] },
       { h: "Papers", p: ["Each accepted trip has a printable quotation and, once paid, a receipt. Your company name and your own reference can be printed on both."] },
     ],
     routesTitle: "Drives agencies ask for", routes: ["jeddah-airport-to-makkah", "makkah-to-madinah", "jeddah-airport-to-madinah", "madinah-to-alula", "riyadh-to-bahrain"],

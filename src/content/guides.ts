@@ -174,7 +174,7 @@ export const guides: Guide[] = [
         { q: "How many days should I stay in Makkah?", a: "Two nights are enough for Umrah and a rest. Stay three or four if you also want to visit the historic places without hurry." },
         { q: "Can I visit Arafat and Mina outside Hajj?", a: "Yes, normally you can drive through and stop at Jabal al-Rahmah. Before and during Hajj the area is closed to other visitors." },
         { q: "How far is Makkah from Jeddah Airport?", a: "About 90 to 100 km, usually 1 to 1½ hours by car. It takes longer in Ramadan and on weekends." },
-        { q: "Can your driver take us around Makkah for ziyarat?", a: "No, we do not run trips inside the city. We bring you to your hotel from the airport or another city, and take you on to Madinah, Taif or Jeddah. Inside Makkah use a taxi or a bus." },
+        { q: "Can your driver take us around Makkah for ziyarat?", a: "Yes, on the day you travel on with us. The car takes you to Jabal al-Nour, Arafat and Jabal Thawr first, and then to Madinah or another city. We do not run trips that stay inside Makkah; for those use a taxi or a bus." },
       ],
     },
     ar: {
@@ -200,7 +200,7 @@ export const guides: Guide[] = [
         { q: "كم يومًا أبقى في مكة؟", a: "ليلتان تكفيان للعمرة والراحة. وابقَ ثلاثًا أو أربعًا إن أردت زيارة المواقع التاريخية على مهل." },
         { q: "هل يمكن زيارة عرفات ومنى خارج الحج؟", a: "نعم، يمكنك عادة المرور بها والتوقف عند جبل الرحمة. وقبل الحج وخلاله تُغلق المنطقة أمام بقية الزوار." },
         { q: "كم تبعد مكة عن مطار جدة؟", a: "نحو 90 إلى 100 كم، أي من ساعة إلى ساعة ونصف عادة بالسيارة. ويطول الوقت في رمضان وعطلة نهاية الأسبوع." },
-        { q: "هل يأخذنا سائقكم لزيارة معالم مكة؟", a: "لا، لا نقدم رحلات داخل المدينة. نوصلك إلى فندقك من المطار أو من مدينة أخرى ثم إلى المدينة المنورة أو الطائف أو جدة. وداخل مكة استخدم سيارة أجرة أو حافلة." },
+        { q: "هل يأخذنا سائقكم لزيارة معالم مكة؟", a: "نعم، في اليوم الذي تكمل فيه السفر معنا. تأخذك السيارة أولًا إلى جبل النور وعرفات وجبل ثور ثم إلى المدينة المنورة أو مدينة أخرى. ولا نقدم رحلات تبقى داخل مكة، فاستخدم لها سيارة أجرة أو حافلة." },
       ],
     },
   },

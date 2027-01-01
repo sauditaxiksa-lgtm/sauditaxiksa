@@ -66,7 +66,7 @@ const mainRoutes: RoutePage[] = [
     sections: [
       { h: "Makkah to Madinah", p: ["Leave after Fajr or after Dhuhr. A morning start reaches Madinah in time for hotel check-in; a Friday midday start gets caught in the crowd around the Haram."] },
       { h: "Madinah to Makkah, with the miqat", p: ["Dhul Hulaifah, also called Abyar Ali, is just outside Madinah. Pilgrims going for Umrah stop there to enter ihram. Tick this in your request: allow 30 to 60 minutes, more when coach groups are there."] },
-      { h: "A stop at Quba", p: ["If you leave Madinah for Makkah, one stop at Quba on the way out can be added to the booking. Ziyarat tours within Madinah are local trips, which we do not offer."] },
+      { h: "A stop at Quba", p: ["If you leave Madinah for Makkah, one stop at Quba on the way out can be added to the booking. If you would like Uhud and Qiblatain too, ask for our Madinah ziyarat day, which ends in Makkah."] },
     ],
     vehicle: { id: "van", why: "Fits a family of six or seven with luggage, and the low step helps elderly pilgrims at every stop." },
     faqs: [

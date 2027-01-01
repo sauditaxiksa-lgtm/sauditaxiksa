@@ -3,7 +3,7 @@ import type { VehicleId } from "./vehicles";
 
 /** Two facts for each card on the services page, all taken from the page behind it, and the largest vehicle that is usual for it. */
 export const serviceFacts: Record<string, { largest: VehicleId; book?: string } & Record<Locale, [string, string]>> = {
-  "/airport-transfers/": { largest: "coaster", book: "/book?from=jed", en: ["Pickup planned around your real landing time", "Waiting time written in the quote"], ar: ["استقبال حسب وقت الهبوط الفعلي", "مدة الانتظار مكتوبة في عرض السعر"] },
+  "/airport-transfers/": { largest: "coaster", book: "/book?from=jed", en: ["Pickup planned around your real landing time", "60 minutes of waiting free after landing"], ar: ["استقبال حسب وقت الهبوط الفعلي", "انتظار مجاني 60 دقيقة بعد الهبوط"] },
   "/services/umrah-transport/": { largest: "coaster", en: ["Miqat stop written into the booking", "All legs in one price"], ar: ["التوقف في الميقات مكتوب في الحجز", "كل الرحلات بسعر واحد"] },
   "/services/intercity/": { largest: "coaster", en: ["Door to door, at the time you choose", "Short breaks on the way"], ar: ["من الباب إلى الباب في الوقت الذي تختاره", "وقفات قصيرة في الطريق"] },
   "/cross-border/": { largest: "coaster", book: "/book", en: ["Border waiting written in the quote", "Guidance on border documents"], ar: ["مدة الانتظار في المنفذ مكتوبة في عرض السعر", "توضيح وثائق عبور الحدود"] },

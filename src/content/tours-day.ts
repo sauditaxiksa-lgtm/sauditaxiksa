@@ -100,6 +100,53 @@ export const dayTours: Tour[] = [
     },
   },
   {
+    slug: "makkah-ziyarat-day-trip", start: "makkah", via: ["madinah"], to: "madinah", see: "makkah", open: true, days: 1, photo: "jabal-rahmah", second: "jabal-nour",
+    en: {
+      name: "Makkah ziyarat day to Madinah", title: "Makkah ziyarat with driver, then on to Madinah", h1: "Makkah ziyarat by private car, then Madinah", description: "See Jabal al-Nour, Mina, Arafat and Jabal Thawr with a private car and driver on the day you leave Makkah, and sleep in Madinah. One car, one price, your bags on board.",
+      intro: "You have to travel to Madinah anyway. Start the day with the places of ziyarat around Makkah, with your luggage in the car, and reach Madinah in the evening.",
+      times: ["After Fajr", "Morning", "Late morning", "Around noon", "Evening"],
+      plan: [
+        ["Pickup at your hotel in Makkah", "Check out early and bring all your bags. It is cooler now, and the roads are still empty."],
+        ["Jabal al-Nour", "The mountain of the Cave of Hira, where the first verses of the Quran were revealed. You see it from below. The climb takes hours and does not fit into this day."],
+        ["Mina, Muzdalifah and Arafat", "The places of Hajj, along one road. At Arafat you can stand at the foot of Jabal al-Rahmah and make dua."],
+        ["Jabal Thawr, then the road", "The mountain where the Prophet, peace be upon him, and Abu Bakr sheltered on the way to Madinah. You see it from the road, and then set out for the same city."],
+        ["Arrival in Madinah", "About 450 km, four and a half to five hours, with a stop for prayer and lunch. We take you to your hotel near the mosque."],
+      ],
+      know: [
+        { h: "Ziyarat is a visit, not part of Umrah", p: ["Your Umrah is complete without these places. People go to remember what happened there. There is no special prayer that you have to say at any of them."] },
+        { h: "If you want to climb to Hira", p: ["Do it on another day, before dawn, and only if you are fit. Our guide to Jabal al-Nour explains the path."] },
+        { h: "Around Hajj", p: ["In the weeks before and after Hajj, Mina and Arafat are closed to visitors or open only with a permit. Entry to Makkah has its own rules then too."] },
+      ],
+      faqs: [
+        { q: "Can we do the ziyarat and go to Jeddah Airport or Taif?", a: "Yes. Choose your destination in the form and write Makkah ziyarat in the notes. Arafat lies near the road to Taif, so that works especially well." },
+        { q: "How long does the ziyarat in Makkah take?", a: "About three hours by car, with short stops. Leave by seven in the morning and you are in Madinah in the afternoon or early evening." },
+        { q: "Is there one price for Jeddah, Makkah, ziyarat and Madinah together?", a: "Yes. Send all the trips and dates in one request, and you get one price for the whole journey." },
+      ],
+    },
+    ar: {
+      name: "مزارات مكة ثم المدينة", title: "مزارات مكة المكرمة مع سائق ثم إلى المدينة المنورة", h1: "مزارات مكة المكرمة بسيارة خاصة ثم المدينة المنورة", description: "زر جبل النور ومنى وعرفات وجبل ثور بسيارة خاصة مع سائق في يوم مغادرتك مكة، وبت ليلتك في المدينة المنورة. سيارة واحدة وسعر واحد وحقائبك معك.",
+      intro: "ستسافر إلى المدينة المنورة على كل حال. فابدأ يومك بالمزارات حول مكة وحقائبك في السيارة، ثم صل إلى المدينة مساءً.",
+      times: ["بعد الفجر", "الصباح", "الضحى", "قرابة الظهر", "المساء"],
+      plan: [
+        ["الانطلاق من فندقك في مكة", "سلّم الغرفة مبكرًا وأحضر كل حقائبك. الجو الآن أبرد والطرق ما زالت خالية."],
+        ["جبل النور", "جبل غار حراء حيث نزلت أول آيات القرآن الكريم. تراه من الأسفل، فالصعود يستغرق ساعات ولا يتسع له هذا اليوم."],
+        ["منى ومزدلفة وعرفات", "مشاعر الحج على طريق واحد. وفي عرفات يمكنك الوقوف أسفل جبل الرحمة والدعاء."],
+        ["جبل ثور ثم الطريق", "الجبل الذي أوى إليه النبي صلى الله عليه وسلم وأبو بكر رضي الله عنه في طريق الهجرة. تراه من الطريق ثم تنطلق إلى المدينة نفسها."],
+        ["الوصول إلى المدينة المنورة", "نحو 450 كم في أربع ساعات ونصف إلى خمس مع توقف للصلاة والغداء. ونوصلك إلى فندقك قرب المسجد النبوي."],
+      ],
+      know: [
+        { h: "الزيارة ليست من أعمال العمرة", p: ["عمرتك تامة دون هذه الأماكن. يزورها الناس لتذكر ما حدث فيها، ولا يلزمك دعاء أو صلاة مخصوصة عندها."] },
+        { h: "إن أردت صعود غار حراء", p: ["فاجعله في يوم آخر قبل الفجر، وإن كنت قادرًا بدنيًا فقط. ويشرح دليلنا لجبل النور الطريق."] },
+        { h: "قرب موسم الحج", p: ["في الأسابيع التي تسبق الحج وتليه تُغلق منى وعرفات أمام الزوار أو تُفتح بتصريح فقط. ولدخول مكة حينها شروطه أيضًا."] },
+      ],
+      faqs: [
+        { q: "هل يمكن زيارة المزارات ثم الذهاب إلى مطار جدة أو الطائف؟", a: "نعم. اختر وجهتك في النموذج واكتب مزارات مكة في الملاحظات. وعرفات قريبة من طريق الطائف فيناسبها ذلك كثيرًا." },
+        { q: "كم تستغرق مزارات مكة؟", a: "نحو ثلاث ساعات بالسيارة مع توقفات قصيرة. انطلق قبل السابعة صباحًا لتصل إلى المدينة بعد الظهر أو أول المساء." },
+        { q: "هل يوجد سعر واحد لجدة ومكة والمزارات والمدينة معًا؟", a: "نعم. أرسل كل الرحلات والتواريخ في طلب واحد ويصلك سعر واحد للرحلة كلها." },
+      ],
+    },
+  },
+  {
     slug: "jeddah-day-trip", start: "makkah", via: ["jed"], to: "jed", see: "jeddah", open: true, days: 1, photo: "jeddah-pier", second: "naseef-house",
     en: {
       name: "Jeddah day trip from Makkah", title: "Jeddah day trip from Makkah to the airport", h1: "Jeddah day trip from Makkah, ending at the airport", description: "Flying home at night after Umrah? Leave Makkah with your bags, see Al-Balad, the Corniche and King Fahd's Fountain with a private driver, then go to Jeddah Airport.",
