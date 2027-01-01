@@ -436,6 +436,57 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "king-fahd-fountain", placeId: "jeddah", outside: true, photo: "fahd-fountain", second: "fahd-fountain-night", from: ["makkah", "madinah", "med", "taif", "yanbu", "kaec", "abha", "riyadh"],
+    en: {
+      name: "King Fahd's Fountain", title: "King Fahd's Fountain, Jeddah: best time and where to see it", h1: "King Fahd's Fountain in Jeddah: a visitor's guide", description: "King Fahd's Fountain on the Jeddah Corniche: how high it goes, the best time and places to see it, when it is switched off and how to get to Jeddah by car.",
+      intro: "The tallest fountain in the world, by Guinness World Records. It throws water from the Red Sea into the air off the Jeddah Corniche, and can be seen from much of the city.", days: "1 to 2 hours", season: "November to March", around: "Taxi or app, then on foot",
+      link: "Guide to King Fahd's Fountain", getH: "Getting to King Fahd's Fountain by private car", getText: "We drive you to Jeddah from another city and take you to your hotel, and collect you there when you leave. From the hotel, a taxi or an app is best for the fountain. We do not offer rides inside Jeddah.", ctaH: "Travelling to Jeddah?",
+      sights: [
+        ["The fountain", "A single jet of sea water. Published heights differ, from 260 to 312 metres. It has run since 1985 and was a gift to the city from King Fahd.", "30 minutes"],
+        ["The sunset view", "The sun goes down over the Red Sea behind the jet, so the sky colours first and the water follows. This is the time for photos.", "1 hour"],
+        ["The lights after dark", "Hundreds of spotlights turn the water white against the night sky, and it reflects in the sea on a calm evening.", "30 minutes"],
+        ["Al Hamra Corniche", "The seafront closest to the fountain, with paths and places to sit. Families come here in the evening when the air cools.", "1 hour"],
+      ],
+      plan: [["Late afternoon", "See the old houses of Al Balad while there is light, then take a taxi to Al Hamra Corniche."], ["Before sunset", "Be on the seafront about 45 minutes early and find a place with open water in front of you."], ["After sunset", "Stay until the spotlights are bright. Walk along the water to see the jet from another side."], ["Evening", "Dinner by the sea, then back to the hotel. Allow extra time at weekends, when the Corniche road is slow."]],
+      know: [
+        { h: "When the fountain is switched off", p: ["It normally runs in the evening, not all day. Guides report a stop of about three weeks each year for maintenance, and pauses in strong or southerly wind, when the spray would reach the road and buildings. The dates are not announced far ahead, so ask your hotel on the day."] },
+        { h: "How to take a good photo", p: ["Stand well back: close up, the top does not fit in the picture. Put a palm tree or people in front to show the size. After dark, rest the phone on a railing so that the picture stays sharp."] },
+        { h: "Cost and tickets", p: ["Watching from the public seafront is free and needs no ticket. The fountain itself stands in the water and cannot be entered."] },
+        { h: "Children and elderly visitors", p: ["The seafront is flat and easy with a pushchair or wheelchair. Keep children close to you near the water and the busy road, and bring a light jacket in winter because the sea wind is cool."] },
+      ],
+      faqs: [
+        { q: "How high is King Fahd's Fountain?", a: "Sources give between 260 and 312 metres. Guinness World Records lists it as the tallest fountain in the world." },
+        { q: "What is the best time to see the fountain?", a: "From just before sunset until after dark. You see it against the coloured sky first and then lit by spotlights." },
+        { q: "Is there a ticket for King Fahd's Fountain?", a: "No. You can watch it free of charge from the public seafront in Jeddah." },
+        { q: "Can you take us from Makkah to see the fountain?", a: "Yes. We can drive you from Makkah to Jeddah by private car, and back if you book a return. Choose the time so that you arrive before sunset." },
+      ],
+    },
+    ar: {
+      name: "نافورة الملك فهد", title: "نافورة الملك فهد في جدة: أفضل وقت وأماكن المشاهدة", h1: "نافورة الملك فهد في جدة: دليل الزائر", description: "نافورة الملك فهد على كورنيش جدة: كم يبلغ ارتفاعها وأفضل وقت وأماكن لمشاهدتها ومتى تتوقف وكيف تصل إلى جدة بالسيارة.",
+      intro: "أعلى نافورة في العالم بحسب موسوعة غينيس للأرقام القياسية. تدفع مياه البحر الأحمر إلى السماء أمام كورنيش جدة، وتُرى من أنحاء كثيرة من المدينة.", days: "من ساعة إلى ساعتين", season: "من نوفمبر إلى مارس", around: "سيارة أجرة أو تطبيق ثم مشيًا",
+      link: "دليل زيارة نافورة الملك فهد", getH: "الوصول إلى نافورة الملك فهد بسيارة خاصة", getText: "نوصلك إلى جدة من مدينة أخرى حتى فندقك ونأخذك منه عند المغادرة. ومن الفندق إلى النافورة استخدم سيارة أجرة أو تطبيقًا، فنحن لا نقدم رحلات داخل جدة.", ctaH: "مسافر إلى جدة؟",
+      sights: [
+        ["النافورة", "عمود واحد من مياه البحر. تختلف المصادر في ارتفاعه بين 260 و312 مترًا. تعمل منذ عام 1985 وهي هدية من الملك فهد إلى المدينة.", "30 دقيقة"],
+        ["منظر الغروب", "تغيب الشمس في البحر الأحمر خلف النافورة، فتتلون السماء ثم الماء. وهذا أجمل وقت للتصوير.", "ساعة"],
+        ["الأضواء ليلًا", "مئات الكشافات تجعل الماء أبيض أمام سماء الليل، وينعكس على البحر في المساء الهادئ.", "30 دقيقة"],
+        ["كورنيش الحمراء", "أقرب واجهة بحرية إلى النافورة، وفيها ممرات وأماكن للجلوس. تأتي إليها العائلات مساءً حين يبرد الجو.", "ساعة"],
+      ],
+      plan: [["آخر النهار", "شاهد البيوت القديمة في البلد قبل حلول الظلام، ثم خذ سيارة أجرة إلى كورنيش الحمراء."], ["قبل الغروب", "كن على الواجهة البحرية قبل الغروب بنحو 45 دقيقة، واختر مكانًا أمامه بحر مفتوح."], ["بعد الغروب", "ابقَ حتى تسطع الكشافات، وامشِ بمحاذاة البحر لترى النافورة من جهة أخرى."], ["المساء", "عشاء على البحر ثم العودة إلى الفندق. وخصص وقتًا إضافيًا في عطلة نهاية الأسبوع لأن طريق الكورنيش يزدحم."]],
+      know: [
+        { h: "متى تتوقف النافورة", p: ["تعمل عادة في المساء لا طوال اليوم. وتذكر الأدلة أنها تتوقف نحو ثلاثة أسابيع كل عام للصيانة، وعند الرياح القوية أو الجنوبية حين يصل الرذاذ إلى الطريق والمباني. ولا تُعلن المواعيد مبكرًا، فاسأل فندقك في اليوم نفسه."] },
+        { h: "كيف تلتقط صورة جيدة", p: ["قف بعيدًا، فمن قرب لا تظهر القمة في الصورة. واجعل نخلة أو أشخاصًا في المقدمة ليظهر الحجم. وفي الليل أسند الهاتف إلى السياج لتبقى الصورة واضحة."] },
+        { h: "التكلفة والتذاكر", p: ["المشاهدة من الواجهة البحرية العامة مجانية ولا تحتاج إلى تذكرة. والنافورة نفسها داخل البحر ولا يمكن الدخول إليها."] },
+        { h: "الأطفال وكبار السن", p: ["الواجهة البحرية مستوية وسهلة لعربات الأطفال والكراسي المتحركة. أبقِ الأطفال قريبين منك عند الماء والطريق المزدحم، وأحضر سترة خفيفة في الشتاء لأن هواء البحر بارد."] },
+      ],
+      faqs: [
+        { q: "كم يبلغ ارتفاع نافورة الملك فهد؟", a: "تذكر المصادر بين 260 و312 مترًا. وتسجلها موسوعة غينيس أعلى نافورة في العالم." },
+        { q: "ما أفضل وقت لمشاهدة النافورة؟", a: "من قبيل الغروب إلى ما بعد حلول الظلام. تراها أولًا أمام ألوان السماء ثم مضاءة بالكشافات." },
+        { q: "هل توجد تذكرة لنافورة الملك فهد؟", a: "لا. يمكنك مشاهدتها مجانًا من الواجهة البحرية العامة في جدة." },
+        { q: "هل توصلوننا من مكة لمشاهدة النافورة؟", a: "نعم. نوصلك من مكة إلى جدة بسيارة خاصة، ونعيدك إن حجزت ذهابًا وعودة. واختر الموعد بحيث تصل قبل الغروب." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);

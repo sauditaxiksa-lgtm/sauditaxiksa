@@ -24,6 +24,8 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import fahdFountain from "@/images/fahd-fountain.jpg";
+import fahdFountainNight from "@/images/fahd-fountain-night.jpg";
 import qubaInside from "@/images/quba-inside.jpg";
 import causewayRoad from "@/images/causeway-road.jpg";
 import suvInterior from "@/images/suv-interior.jpg";
@@ -156,6 +158,10 @@ export const photos = {
     title: "The Historic Quba Mosque in Madinah (2025)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:The_Historic_Quba_Mosque_in_Madinah_(2025).jpg" },
   "quba-inside": { src: qubaInside, en: "The shaded inner courtyard of Quba Mosque", ar: "الصحن الداخلي المظلل في مسجد قباء",
     title: "Quba Mosque Center", by: "Kaliper1", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Quba_Mosque_Center.jpg" },
+  "fahd-fountain": { src: fahdFountain, en: "King Fahd's Fountain in Jeddah at sunset", ar: "نافورة الملك فهد في جدة عند الغروب",
+    title: "نافورة الملك فهد في جدة غرب السعودية (2025)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%D9%86%D8%A7%D9%81%D9%88%D8%B1%D8%A9_%D8%A7%D9%84%D9%85%D9%84%D9%83_%D9%81%D9%87%D8%AF_%D9%81%D9%8A_%D8%AC%D8%AF%D8%A9_%D8%BA%D8%B1%D8%A8_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9_(2025).jpg" },
+  "fahd-fountain-night": { src: fahdFountainNight, en: "King Fahd's Fountain lit up at night", ar: "نافورة الملك فهد مضاءة ليلًا",
+    title: "King Fahd’s Fountain 2025", by: "ほっきー", licence: "CC0", licenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", page: "https://commons.wikimedia.org/wiki/File:King_Fahd%E2%80%99s_Fountain_2025.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
