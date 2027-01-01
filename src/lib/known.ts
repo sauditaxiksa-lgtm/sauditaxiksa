@@ -9,9 +9,9 @@ export function knownRoutes(locale: Locale): Known {
     const m = r.hours.match(/^([\d¼½¾]+) to ([\d¼½¾]+) h/);
     if (!m) throw new Error(`Cannot read the driving time of "${r.slug}": ${r.hours}`);
     const page: Known[string] = { hours: [number(m[1]), number(m[2])], slug: r.slug, crossing: content[locale].route(r.slug)!.crossing };
-    // A trip between two airports never stands in for the trip between their cities.
-    if (getPlace(r.from)!.airport && getPlace(r.to)!.airport) return [[`${r.from}|${r.to}`, page]];
-    // An airport and its city can each have a page, so the exact pair comes first and the city as a fallback.
-    return [[`${r.from}|${r.to}`, page], [`${getPlace(r.from)!.node}|${getPlace(r.to)!.node}`, page]];
+    const a = getPlace(r.from)!.node, b = getPlace(r.to)!.node;
+    // An airport and its city can each have a page. The airport page stands in for the city only when the city has none.
+    if (content.en.routes.some((o) => o !== r && ((o.from === a && o.to === b) || (o.from === b && o.to === a)))) return [[`${r.from}|${r.to}`, page]];
+    return [[`${r.from}|${r.to}`, page], [`${a}|${b}`, page]];
   }));
 }

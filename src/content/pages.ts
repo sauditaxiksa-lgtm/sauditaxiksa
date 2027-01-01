@@ -6,7 +6,7 @@ import type { Locale } from "./places";
 export type PageText = { title: string; description: string; crumb: string; h1: string; intro: string; sections?: { h: string; p: string[] }[]; faqTitle?: string; faqs?: Faq[]; cta?: [string, string] };
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
-  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/", airportLinks: "/airport-transfers/airport-to-airport/",
+  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/", airportLinks: "/airport-transfers/airport-to-airport/", flightAndCar: "/airport-transfers/flight-and-car/",
   compare: "/compare-vehicles/", business: "/business/", myBooking: "/my-booking/",
   about: "/about/", safety: "/safety/", accessibility: "/accessibility/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
@@ -91,6 +91,20 @@ const pagesEn: Record<PageKey, PageText> = {
           { q: "How do I get a price?", a: "Choose the two airports in the booking form and send the date. You see one price for the whole car before you decide." },
         ],
     cta: ["Two flights, two airports?","Send both flight numbers and get one price."], },
+  flightAndCar: { title: "Domestic flight and car with driver in Saudi Arabia", description: "Take a flight inside Saudi Arabia and let a driver meet you at the airport: Riyadh to Taif and on to Makkah, Jeddah to Dammam and on to Jubail, and more.", crumb: "Flight and car", h1: "Domestic flight and private car in Saudi Arabia", intro: "You fly the long part, and we drive the rest. The driver meets you where you land and takes you on to the city where your trip really ends.",
+    sections: [
+          { h: "How it works", p: ["Book your flight first. Then send us the flight number, the landing time and the address in the next city. We plan the pickup around the actual landing and send the driver's details before you fly."] },
+          { h: "When it is the better way", p: ["A road of 700 km or more takes a whole day. With a flight, you are in the car for an hour or a few. It suits one to four people, elderly parents, and short visits. For a large family with many bags, the whole way by car can still cost less, and we are glad to price both."] },
+          { h: "Look at the second airport too", p: ["If flights to Jeddah are full, look at Taif. For Madinah, look at Yanbu. For Hail, look at Qassim. For Najran, look at Abha. A seat there and a car is often faster than waiting a day."] },
+          { h: "The way back", p: ["Book both directions together and you have one reference for both. We count back from your take-off: the slow driving time, a break, and the time at the airport."] },
+        ],
+    faqTitle: "Questions about flight and car", faqs: [
+          { q: "Do you sell the flight ticket too?", a: "No. You buy the ticket from the airline or a travel agent. We arrange only the car." },
+          { q: "What if my flight is delayed or cancelled?", a: "With a delay, the pickup moves with the landing. If the flight is cancelled, tell us at once; our cancellation policy applies, and we look for a new time together." },
+          { q: "Can you drive me to a hotel in the same city as the airport?", a: "No. We drive from the airport to another city. Inside the city, an airport taxi or an app is the right choice." },
+          { q: "Where do I meet the driver?", a: "We send the meeting point and the driver's number. If you want somebody with a name sign inside the building, ask for it in the notes." },
+        ],
+    cta: ["Flight booked?","Send the flight number and the city where your trip ends."], },
   about: { title: "How we work: private trips in our own cars", description: "SaudiTaxiKSA arranges private trips in its own cars between cities in Saudi Arabia, the Gulf and Jordan. What we do, and what we check first.", crumb: "How we work", h1: "Our own cars, one group at a time.", intro: "You book the whole vehicle and deal with one team. This page explains what we do and what we do not.",
     sections: [
         { h: "What we do for you", p: ["We take your request, check the route, agree one fixed price and put it in writing. We stay your contact from the first message until you arrive."] },

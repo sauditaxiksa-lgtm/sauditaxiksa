@@ -36,6 +36,7 @@ import { planTrip } from "@/lib/plan";
 import { meta } from "@/lib/seo";
 import { CompareLink } from "./compare";
 import { site } from "@/lib/site";
+import { arrivalPath, arrivalUi, isArrival } from "@/content/routes-arrival";
 import { airportLinkPath, airportLinkUi, isAirportLink } from "@/content/routes-airport";
 
 type P = { locale: Locale; slug: string };
@@ -59,10 +60,10 @@ export function RouteView({ locale, slug }: P) {
   const c = content[locale], t = ui[locale], r = c.route(slug);
   if (!r) notFound();
   const v = getVehicle(r.vehicle.id)!, corridor = r.corridor && c.corridor(r.corridor), book = href(locale, `/book?from=${r.from}&to=${r.to}`);
-  const cities = [r.from, r.to].map((id) => c.locations.find((l) => l.placeId === getPlace(id)!.node)!);
+  const cities = [r.from, r.to].map((id) => c.locations.find((l) => l.placeId === getPlace(id)!.node));
   const x = explore[locale], known = knownRoutes(locale), two = planTrip(r.from, r.to, 2, 2, known)!, four = planTrip(r.from, r.to, 4, 4, known)!;
   // People search for "Bahrain", not "Manama", so cities go by the name of their own page.
-  const called = (id: string, i: number) => (getPlace(id)!.airport ? placeName(id, locale) : cities[i].name);
+  const called = (id: string, i: number) => (getPlace(id)!.airport ? placeName(id, locale) : cities[i]?.name ?? placeName(id, locale));
   const vehicle = locale === "ar" ? v.ar : v.id === "suv" ? "large SUV" : v.en.toLowerCase();
   return (
     <>
@@ -96,8 +97,8 @@ export function RouteView({ locale, slug }: P) {
               <Link href={href(locale, vehiclePath(v.id))} className="link mt-3 inline-block">{t.aboutVehicle}</Link>
             </div>
           </div>
-          <p className="px-1 text-soft">{t.moreFrom}{cities.map((l, i) => <span key={l.slug}>{i > 0 && t.and}<Link className="link" href={href(locale, `/locations/${l.slug}`)}>{l.name}</Link></span>)}</p>
-          {cities.flatMap((l) => guidesFor(l.placeId).slice(0, 3)).map((g) => <p key={g.slug} className="px-1"><Link className="link" href={href(locale, `/guides/${g.slug}`)}>{guideLink(g, locale)}</Link></p>)}
+          <p className="px-1 text-soft">{t.moreFrom}{cities.filter((l) => l !== undefined).map((l, i) => <span key={l.slug}>{i > 0 && t.and}<Link className="link" href={href(locale, `/locations/${l.slug}`)}>{l.name}</Link></span>)}</p>
+          {cities.filter((l) => l !== undefined).flatMap((l) => guidesFor(l.placeId).slice(0, 3)).map((g) => <p key={g.slug} className="px-1"><Link className="link" href={href(locale, `/guides/${g.slug}`)}>{guideLink(g, locale)}</Link></p>)}
           {corridor && <p className="px-1 text-soft">{t.corridorNote}<Link className="link" href={href(locale, `/cross-border/${corridor.slug}`)}>{corridor.name}</Link></p>}
         </aside>
       </div>
@@ -148,7 +149,7 @@ export function LocationView({ locale, slug }: P) {
 export function AirportView({ locale, slug }: P) {
   const t = ui[locale], a = content[locale].airport(slug), photo = airportPhoto[slug];
   if (!a) notFound();
-  const book = href(locale, `/book?from=${a.placeId}`), links = content[locale].routes.filter((r) => isAirportLink(r) && [r.from, r.to].includes(a.placeId));
+  const book = href(locale, `/book?from=${a.placeId}`), links = content[locale].routes.filter((r) => isAirportLink(r) && [r.from, r.to].includes(a.placeId)), onward = content[locale].routes.filter((r) => isArrival(r) && r.from === a.placeId);
   return (
     <>
       <PageHead locale={locale} photo={photo} aside={photo ? undefined : <RouteMap from={a.placeId} to={a.to[0]} locale={locale} label={t.mapOf(`${a.city} - ${placeName(a.to[0], locale)}`)} className="h-auto w-full" />} crumbs={[[pages[locale].airports.crumb, "/airport-transfers/"], [a.city, `/airport-transfers/${slug}/`]]} title={t.airH1(a.city)} intro={a.intro}>
@@ -158,6 +159,7 @@ export function AirportView({ locale, slug }: P) {
       <TravelNotice locale={locale} />
       <div className="wrap grid gap-16 py-16">
         <section><h2 className="h-section">{t.airFrom(a.code)}</h2><p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.airText(a.city)}</p><TripList locale={locale} from={a.placeId} to={a.to} /></section>
+        {onward.length > 0 && <section><h2 className="h-section mb-6">{arrivalUi[locale].here}</h2><RouteBoard locale={locale} routes={onward} /><p className="mt-5"><Link className="link" href={href(locale, arrivalPath)}>{arrivalUi[locale].all}</Link></p></section>}
         {links.length > 0 && <section><h2 className="h-section mb-6">{airportLinkUi[locale].here}</h2><RouteBoard locale={locale} routes={links} /><p className="mt-5"><Link className="link" href={href(locale, airportLinkPath)}>{airportLinkUi[locale].all}</Link></p></section>}
         <Prose sections={a.sections} /><PriceCovers locale={locale} airport /><Faqs title={t.airFaq(a.city)} items={a.faqs} />
         <Related kind="airport" slug={slug} locale={locale} />
