@@ -24,6 +24,16 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import hegra from "@/images/hegra.jpg";
+import hegraDiwan from "@/images/hegra-diwan.jpg";
+import elephant from "@/images/elephant.jpg";
+import elephantWater from "@/images/elephant-water.jpg";
+import alulaOldTown from "@/images/alula-old-town.jpg";
+import alulaOldStreet from "@/images/alula-old-street.jpg";
+import alulaOasis from "@/images/alula-oasis.jpg";
+import alulaOasisPath from "@/images/alula-oasis-path.jpg";
+import aljadidah from "@/images/aljadidah.jpg";
+import alulaMarket from "@/images/alula-market.jpg";
 import balloon from "@/images/balloon.jpg";
 import balloonHegra from "@/images/balloon-hegra.jpg";
 import rahma from "@/images/rahma.jpg";
@@ -186,6 +196,26 @@ export const photos = {
     title: "AlUla Hot Air Balloon (2023)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:AlUla_Hot_Air_Balloon_(2023).jpg" },
   "balloon-hegra": { src: balloonHegra, en: "Balloons behind a Nabataean tomb at Hegra", ar: "مناطيد خلف مدفن نبطي في الحِجر",
     title: "\"Summer Untold\" Campaign Launched, AlUla (2024)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%22Summer_Untold%22_Campaign_Launched,_AlUla_(2024).jpg" },
+  "hegra": { src: hegra, en: "Qasr al-Farid tomb at Hegra near AlUla", ar: "قصر الفريد في الحِجر قرب العُلا",
+    title: "Mada'in Saleh 2017", by: "Ahmad AlHasanat", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Mada%27in_Saleh_2017.jpg" },
+  "hegra-diwan": { src: hegraDiwan, en: "The Diwan hall cut into the rock at Hegra", ar: "الديوان المنحوت في الصخر في الحِجر",
+    title: "The Diwan and the Siq, Jabal Ithlib, Hegra (Madain Salih), Saudi Arabia", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:The_Diwan_and_the_Siq,_Jabal_Ithlib,_Hegra_(Madain_Salih),_Saudi_Arabia.jpg" },
+  "elephant": { src: elephant, en: "Elephant Rock in AlUla", ar: "جبل الفيل في العُلا",
+    title: "Elephant Rock 2020", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Elephant_Rock_2020.jpg" },
+  "elephant-water": { src: elephantWater, en: "Camels passing Elephant Rock, with its reflection in water", ar: "جمال تمر بجبل الفيل وانعكاسه على الماء",
+    title: "Elephant rock, Al-'Ula (2024)", by: "Saudi Press Agency (SPA)", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Elephant_rock,_Al-%27Ula_(2024).jpg" },
+  "alula-old-town": { src: alulaOldTown, en: "Roofs and walls of the mud-brick houses in AlUla Old Town", ar: "أسطح البيوت الطينية وجدرانها في البلدة القديمة بالعُلا",
+    title: "Al-Ula Old Town 2021", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Al-Ula_Old_Town_2021.jpg" },
+  "alula-old-street": { src: alulaOldStreet, en: "The market street beside AlUla Old Town", ar: "شارع السوق بجوار البلدة القديمة في العُلا",
+    title: "Old Town, Al-'Ula (2)", by: "Radosław Botev", licence: "CC BY 3.0 pl", licenceUrl: "https://creativecommons.org/licenses/by/3.0/pl/deed.en", page: "https://commons.wikimedia.org/wiki/File:Old_Town,_Al-%27Ula_(2).jpg" },
+  "alula-oasis": { src: alulaOasis, en: "Date palms in the AlUla oasis", ar: "نخيل واحة العُلا",
+    title: "Al-'Ula oasis (11)", by: "Radosław Botev", licence: "CC BY 3.0 pl", licenceUrl: "https://creativecommons.org/licenses/by/3.0/pl/deed.en", page: "https://commons.wikimedia.org/wiki/File:Al-%27Ula_oasis_(11).jpg" },
+  "alula-oasis-path": { src: alulaOasisPath, en: "A path between farms in the AlUla oasis", ar: "ممر بين المزارع في واحة العُلا",
+    title: "Al-'Ula oasis (3)", by: "Radosław Botev", licence: "CC BY 3.0 pl", licenceUrl: "https://creativecommons.org/licenses/by/3.0/pl/deed.en", page: "https://commons.wikimedia.org/wiki/File:Al-%27Ula_oasis_(3).jpg" },
+  "aljadidah": { src: aljadidah, en: "A decorated courtyard beside AlUla Old Town, near AlJadidah", ar: "ساحة مزينة بجوار البلدة القديمة في العُلا قرب الجديدة",
+    title: "Old Town, Al-'Ula (5)", by: "Radosław Botev", licence: "CC BY 3.0 pl", licenceUrl: "https://creativecommons.org/licenses/by/3.0/pl/deed.en", page: "https://commons.wikimedia.org/wiki/File:Old_Town,_Al-%27Ula_(5).jpg" },
+  "alula-market": { src: alulaMarket, en: "The market in AlUla town", ar: "السوق في مدينة العُلا",
+    title: "Al-'Ula market", by: "Radosław Botev", licence: "CC BY 3.0 pl", licenceUrl: "https://creativecommons.org/licenses/by/3.0/pl/deed.en", page: "https://commons.wikimedia.org/wiki/File:Al-%27Ula_market.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
