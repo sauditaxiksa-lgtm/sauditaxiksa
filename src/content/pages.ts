@@ -6,7 +6,7 @@ import type { Locale } from "./places";
 export type PageText = { title: string; description: string; crumb: string; h1: string; intro: string; sections?: { h: string; p: string[] }[]; faqTitle?: string; faqs?: Faq[]; cta?: [string, string] };
 /** Address of every page that is not one of a list. The Arabic address is the same with /ar in front. */
 export const paths = {
-  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/", airportLinks: "/airport-transfers/airport-to-airport/", flightAndCar: "/airport-transfers/flight-and-car/",
+  home: "/", book: "/book/", services: "/services/", locations: "/locations/", routes: "/routes/", planner: "/trip-planner/", multi: "/multi-city-trip/", guides: "/guides/", tours: "/tours/", vehicles: "/vehicles/", crossBorder: "/cross-border/", airports: "/airport-transfers/", airportLinks: "/airport-transfers/airport-to-airport/", flightAndCar: "/airport-transfers/flight-and-car/", toAirport: "/airport-transfers/city-to-airport/",
   compare: "/compare-vehicles/", business: "/business/", myBooking: "/my-booking/",
   about: "/about/", safety: "/safety/", accessibility: "/accessibility/", faq: "/faq/", contact: "/contact/", photos: "/photo-credits/", terms: "/terms/", privacy: "/privacy-policy/", cancellation: "/cancellation-policy/", refund: "/refund-policy/",
 };
@@ -91,6 +91,20 @@ const pagesEn: Record<PageKey, PageText> = {
           { q: "How do I get a price?", a: "Choose the two airports in the booking form and send the date. You see one price for the whole car before you decide." },
         ],
     cta: ["Two flights, two airports?","Send both flight numbers and get one price."], },
+  toAirport: { title: "City to airport taxi in Saudi Arabia: when to leave", description: "Private car from your hotel to the airport in another Saudi city: Makkah to Jeddah Airport, Madinah to Jeddah Airport and more. See how early to leave for your flight.", crumb: "City to airport", h1: "City to airport by private car, and when to leave", intro: "You are in one city and your flight leaves from another. We collect you at the door, and this page tells you how many hours to keep free.",
+    sections: [
+      { h: "Start from the flight, not from the road", p: ["Send us the flight number and the take-off time. We work back from there: the time the airline asks for, the slow driving time, a stop if you want one, and half an hour for surprises."] },
+      { h: "The day before", p: ["Check the terminal on your ticket, weigh the bags, and put the passports in one place. We send the driver's name and number before the trip, so you can call if something changes."] },
+      { h: "If the airline moves the flight", p: ["Tell us as soon as you hear about it. A later flight means a later pickup, if the driver is free. An earlier flight needs a call, not only an email."] },
+      { h: "Use the last day well", p: ["With a flight at night, your car can take you to see something on the way: old Jeddah, the mountains of Taif or Quba Mosque. Look at our one-day trips under Tour plans."] },
+    ],
+    faqTitle: "Questions about the way to the airport", faqs: [
+      { q: "How early should I be at the airport in Saudi Arabia?", a: "Most airlines ask for two hours before a domestic flight and three before an international one. In Ramadan and at the end of Hajj, go earlier. Your airline's own advice comes first." },
+      { q: "Can I book the arrival and the departure together?", a: "Yes. Choose Return in the form, or write both flights in the notes. You get one price and one reference." },
+      { q: "Do you drive from a hotel to the airport of the same city?", a: "No. We drive between cities. Inside one city, a taxi or an app is the right choice." },
+      { q: "Can you collect us at night?", a: "Yes. Ask as early as you can, so that the driver can rest before the trip." },
+    ],
+    cta: ["Know your flight time?","Send it with your hotel address, and we tell you when the car comes and what it costs."], },
   flightAndCar: { title: "Domestic flight and car with driver in Saudi Arabia", description: "Take a flight inside Saudi Arabia and let a driver meet you at the airport: Riyadh to Taif and on to Makkah, Jeddah to Dammam and on to Jubail, and more.", crumb: "Flight and car", h1: "Domestic flight and private car in Saudi Arabia", intro: "You fly the long part, and we drive the rest. The driver meets you where you land and takes you on to the city where your trip really ends.",
     sections: [
           { h: "How it works", p: ["Book your flight first. Then send us the flight number, the landing time and the address in the next city. We plan the pickup around the actual landing and send the driver's details before you fly."] },

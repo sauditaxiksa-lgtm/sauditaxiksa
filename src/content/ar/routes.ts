@@ -2,6 +2,7 @@ import { routesMoreAr } from "./routes-more";
 import { routesCityAr } from "./routes-city";
 import { routesNewAr } from "./routes-new";
 import { routesAirportAr } from "./routes-airport";
+import { routesDepartureAr } from "./routes-departure";
 import { routesArrivalAr } from "./routes-arrival";
 import type { RouteAr } from "./types";
 
@@ -14,7 +15,7 @@ const main: Record<string, RouteAr> = {
     sections: [
       ["تأكد من الصالة أولًا", "صالات مطار الملك عبدالعزيز متباعدة، والانتقال بينها بالسيارة لا سيرًا. تستخدم معظم الرحلات المنتظمة الصالة رقم 1، وما زال بعضها يستخدم الصالة الشمالية، أما رحلات الحجاج والمعتمرين العارضة فتستخدم صالة الحجاج. اكتب رقم الرحلة في طلبك ليتوجه السائق إلى الصالة الصحيحة."],
       ["الكيلومتر الأخير", "تُغلق الشوارع المجاورة للحرم أو يتغير اتجاهها قرب أوقات الصلاة، وخصوصًا يوم الجمعة وفي رمضان. إذا كان فندقك داخل منطقة مغلقة، يوصلك السائق إلى أقرب نقطة مسموح بها. أرسل اسم الفندق كاملًا لنتفق على ذلك مسبقًا."],
-      ["العودة إلى المطار", "نحدد موعد الانطلاق في العودة حسب موعد الطائرة لا حسب مدة الطريق. أربع ساعات قبل الرحلة الدولية مدة مناسبة، وخمس ساعات في العشر الأواخر من رمضان."],
+      ["العودة إلى المطار", "نحدد موعد الانطلاق في العودة حسب موعد الطائرة لا حسب مدة الطريق. خمس ساعات قبل الرحلة الدولية مدة مناسبة، وست ساعات في العشر الأواخر من رمضان."],
       ["السيارة أم قطار الحرمين", "يربط القطار المطار بمكة بسرعة ويناسب شخصًا أو شخصين بحقائب خفيفة. لكنه يتوقف في محطة الرصيفة، فتحتاج بعدها إلى وسيلة نقل إلى الفندق. إذا كنتم ثلاثة أو أكثر، أو معكم كبار سن، فالسيارة من الباب إلى الباب أسهل غالبًا."],
     ],
     why: "يحمل المعتمرون عادةً أكثر مما يتوقعون، ومعهم ماء زمزم في العودة. يتسع الفان لسبعة أشخاص دون حقائب على الأرجل.",
@@ -187,4 +188,4 @@ const main: Record<string, RouteAr> = {
     ],
   },
 };
-export const routesAr: Record<string, RouteAr> = { ...main, ...routesMoreAr, ...routesNewAr, ...routesCityAr, ...routesAirportAr, ...routesArrivalAr };
+export const routesAr: Record<string, RouteAr> = { ...main, ...routesMoreAr, ...routesNewAr, ...routesCityAr, ...routesAirportAr, ...routesArrivalAr, ...routesDepartureAr };

@@ -4,6 +4,7 @@ import { cityRoutes } from "./routes-city";
 import { newRoutes } from "./routes-new";
 import { airportRoutes } from "./routes-airport";
 import { arrivalRoutes } from "./routes-arrival";
+import { departureRoutes, isDeparture } from "./routes-departure";
 import type { VehicleId } from "./vehicles";
 
 export type RoutePage = {
@@ -27,7 +28,7 @@ const mainRoutes: RoutePage[] = [
     sections: [
       { h: "Check your terminal first", p: ["King Abdulaziz Airport has separate terminals that are a drive apart, not a walk. Most scheduled airlines use Terminal 1, some still use the North Terminal, and pilgrim charter flights use the Hajj Terminal. Put the flight number in your request and the driver goes to the right one."] },
       { h: "The last kilometre", p: ["Streets next to the Haram close or turn one-way around prayer times, most of all on Fridays and through Ramadan. If your hotel is inside a closed zone, the driver takes you to the nearest permitted drop-off. Send the hotel's exact name so this is agreed in advance."] },
-      { h: "Going back to the airport", p: ["For the return we plan the pickup from the flight time, not the drive time. Four hours before an international departure is sensible, and five in the last ten days of Ramadan."] },
+      { h: "Going back to the airport", p: ["For the return we plan the pickup from the flight time, not the drive time. Five hours before an international departure is sensible, and six in the last ten days of Ramadan."] },
       { h: "Car or Haramain train", p: ["The train links the airport with Makkah quickly and suits one or two people with light bags. It stops at Al Rusayfah station, so you still need a ride to the hotel. From three passengers up, or with elderly parents, a door-to-door car is usually simpler."] },
     ],
     vehicle: { id: "van", why: "Umrah groups carry more than they expect, and Zamzam on the way home. A van takes seven people without bags on laps." },
@@ -221,10 +222,10 @@ const mainRoutes: RoutePage[] = [
     related: ["jeddah-to-amman", "makkah-to-madinah"],
   },
 ];
-export const routePages: RoutePage[] = [...mainRoutes, ...moreRoutes, ...newRoutes, ...cityRoutes, ...airportRoutes, ...arrivalRoutes];
+export const routePages: RoutePage[] = [...mainRoutes, ...moreRoutes, ...newRoutes, ...cityRoutes, ...airportRoutes, ...arrivalRoutes, ...departureRoutes];
 const base: Record<string, string> = { jed: "jeddah", ruh: "riyadh", med: "madinah", dmm: "dammam", bah: "manama" };
-/** The page for a pair of places in either direction, treating an airport as its city when it has no page of its own. */
+/** The page for a pair of places in either direction, treating an airport as its city when it has no page of its own. Pages that run only towards an airport are left out. */
 export const findRoutePage = (a: string, b: string) => {
-  const match = (x: string, y: string) => routePages.find((r) => (r.from === x && r.to === y) || (r.from === y && r.to === x));
+  const match = (x: string, y: string) => routePages.find((r) => !isDeparture(r) && ((r.from === x && r.to === y) || (r.from === y && r.to === x)));
   return match(a, b) ?? match(base[a] ?? a, base[b] ?? b) ?? (a === "jeddah" ? match("jed", b) : b === "jeddah" ? match(a, "jed") : undefined);
 };

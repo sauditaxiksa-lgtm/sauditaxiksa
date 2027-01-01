@@ -37,6 +37,8 @@ import { meta } from "@/lib/seo";
 import { CompareLink } from "./compare";
 import { site } from "@/lib/site";
 import { arrivalPath, arrivalUi, isArrival } from "@/content/routes-arrival";
+import { departurePath, departureUi, isDeparture } from "@/content/routes-departure";
+import { LeaveTable } from "./city-to-airport";
 import { airportLinkPath, airportLinkUi, isAirportLink } from "@/content/routes-airport";
 
 type P = { locale: Locale; slug: string };
@@ -74,6 +76,7 @@ export function RouteView({ locale, slug }: P) {
       <div className="wrap grid items-start gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="grid gap-14">
           <Photo id={routePhoto(r.slug, r.to)} locale={locale} sizes="(min-width: 62rem) 50rem, 100vw" className="aspect-[16/8] rounded-xl" />
+          {isDeparture(r) && <LeaveTable locale={locale} routes={[r]} />}
           <div id="overview" className="scroll-mt-36"><Prose sections={r.sections} /></div>
           <GoogleMap from={r.from} to={r.to} names={[called(r.from, 0), called(r.to, 1)]} locale={locale} />
           <StopPicker from={r.from} to={r.to} names={[called(r.from, 0), called(r.to, 1)]} locale={locale} />
@@ -149,7 +152,7 @@ export function LocationView({ locale, slug }: P) {
 export function AirportView({ locale, slug }: P) {
   const t = ui[locale], a = content[locale].airport(slug), photo = airportPhoto[slug];
   if (!a) notFound();
-  const book = href(locale, `/book?from=${a.placeId}`), links = content[locale].routes.filter((r) => isAirportLink(r) && [r.from, r.to].includes(a.placeId)), onward = content[locale].routes.filter((r) => isArrival(r) && r.from === a.placeId);
+  const book = href(locale, `/book?from=${a.placeId}`), links = content[locale].routes.filter((r) => isAirportLink(r) && [r.from, r.to].includes(a.placeId)), leaving = content[locale].routes.filter((r) => isDeparture(r) && r.to === a.placeId), onward = content[locale].routes.filter((r) => isArrival(r) && r.from === a.placeId);
   return (
     <>
       <PageHead locale={locale} photo={photo} aside={photo ? undefined : <RouteMap from={a.placeId} to={a.to[0]} locale={locale} label={t.mapOf(`${a.city} - ${placeName(a.to[0], locale)}`)} className="h-auto w-full" />} crumbs={[[pages[locale].airports.crumb, "/airport-transfers/"], [a.city, `/airport-transfers/${slug}/`]]} title={t.airH1(a.city)} intro={a.intro}>
@@ -160,6 +163,7 @@ export function AirportView({ locale, slug }: P) {
       <div className="wrap grid gap-16 py-16">
         <section><h2 className="h-section">{t.airFrom(a.code)}</h2><p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.airText(a.city)}</p><TripList locale={locale} from={a.placeId} to={a.to} /></section>
         {onward.length > 0 && <section><h2 className="h-section mb-6">{arrivalUi[locale].here}</h2><RouteBoard locale={locale} routes={onward} /><p className="mt-5"><Link className="link" href={href(locale, arrivalPath)}>{arrivalUi[locale].all}</Link></p></section>}
+        {leaving.length > 0 && <section><h2 className="h-section mb-6">{departureUi[locale].here}</h2><RouteBoard locale={locale} routes={leaving} /><p className="mt-5"><Link className="link" href={href(locale, departurePath)}>{departureUi[locale].all}</Link></p></section>}
         {links.length > 0 && <section><h2 className="h-section mb-6">{airportLinkUi[locale].here}</h2><RouteBoard locale={locale} routes={links} /><p className="mt-5"><Link className="link" href={href(locale, airportLinkPath)}>{airportLinkUi[locale].all}</Link></p></section>}
         <Prose sections={a.sections} /><PriceCovers locale={locale} airport /><Faqs title={t.airFaq(a.city)} items={a.faqs} />
         <Related kind="airport" slug={slug} locale={locale} />

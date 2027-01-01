@@ -16,6 +16,7 @@ import { discover } from "@/content/discover";
 import { serviceFacts } from "@/content/service-facts";
 import { getVehicle, vehicles } from "@/content/vehicles";
 import { arrivalPath, arrivalUi, isArrival } from "@/content/routes-arrival";
+import { departurePath, departureUi, isDeparture } from "@/content/routes-departure";
 import { airportLinkPath, airportLinkUi, isAirportLink } from "@/content/routes-airport";
 import { CompareLink } from "./compare";
 import { href } from "@/lib/links";
@@ -38,8 +39,9 @@ export function RoutesView({ locale }: P) {
       <div className="wrap grid gap-16 py-16">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{planner[locale].linkText}</p><Link href={href(locale, "/trip-planner")} className="btn btn-blue">{planner[locale].link}</Link></div>
         <RouteFilter locale={locale} rows={c.routes.map((r) => `${reach(r)} ${sideOf(r)}`)}>
-        <section><h2 className="h-section mb-6">{ui[locale].inside}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor && !isAirportLink(r) && !isArrival(r))} /></section>
+        <section><h2 className="h-section mb-6">{ui[locale].inside}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor && !isAirportLink(r) && !isArrival(r) && !isDeparture(r))} /></section>
         <section><h2 className="h-section mb-6">{arrivalUi[locale].boardH}</h2><RouteBoard locale={locale} routes={c.routes.filter(isArrival)} /></section>
+        <section><h2 className="h-section mb-6">{departureUi[locale].boardH}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor && isDeparture(r))} /></section>
         <section><h2 className="h-section mb-6">{airportLinkUi[locale].boardH}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => !r.corridor && isAirportLink(r))} /></section>
         {c.corridors.map((x) => <section key={x.slug}><h2 className="h-section mb-6">{x.name}</h2><RouteBoard locale={locale} routes={c.routes.filter((r) => r.corridor === x.slug)} /></section>)}
         </RouteFilter>
@@ -151,6 +153,7 @@ export function AirportsView({ locale }: P) {
       <div className="wrap grid gap-16 py-16">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{airportLinkUi[locale].banner}</p><Link href={href(locale, airportLinkPath)} className="btn btn-blue">{pages[locale].airportLinks.crumb}</Link></div>
         <div className="-mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{arrivalUi[locale].banner}</p><Link href={href(locale, arrivalPath)} className="btn btn-blue">{pages[locale].flightAndCar.crumb}</Link></div>
+        <div className="-mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-xl bg-mist p-6"><p className="text-lg">{departureUi[locale].banner}</p><Link href={href(locale, departurePath)} className="btn btn-blue">{pages[locale].toAirport.crumb}</Link></div>
         <section>
           <h2 className="h-section mb-6">{t.saAirports}</h2>
           <ul className="grid gap-4 sm:grid-cols-2">

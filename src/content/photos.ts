@@ -356,7 +356,9 @@ export const placePhoto: Record<string, PhotoId> = {
 const routeSpecial: Record<string, PhotoId> = { "dammam-to-bahrain": "causeway", "kuwait-to-bahrain": "causeway-road", "doha-to-makkah": "makkah",
   "riyadh-airport-to-taif-airport": "highway", "jeddah-airport-to-madinah-airport": "jeddah-airport", "riyadh-airport-to-jeddah-airport": "jeddah-hall", "riyadh-airport-to-dammam-airport": "dammam-airport", "jeddah-airport-to-taif-airport": "taif",
   "riyadh-airport-to-madinah-airport": "riyadh-airport", "madinah-airport-to-alula-airport": "alula-airport", "riyadh-airport-to-qassim-airport": "qassim", "dammam-airport-to-bahrain-airport": "causeway", "riyadh-airport-to-bahrain-airport": "causeway-road",
-  "tabuk-airport-to-neom": "hejaz-station", "taif-airport-to-al-baha": "theeain" };
+  "tabuk-airport-to-neom": "hejaz-station", "taif-airport-to-al-baha": "theeain",
+  "makkah-to-jeddah-airport": "jeddah-hall", "madinah-to-jeddah-airport": "jeddah-airport", "makkah-to-madinah-airport": "madinah", "makkah-to-taif-airport": "taif", "taif-to-jeddah-airport": "highway", "al-ahsa-to-dammam-airport": "dammam-airport",
+  "jubail-to-dammam-airport": "jubail", "al-kharj-to-riyadh-airport": "riyadh-airport", "bahrain-to-dammam-airport": "causeway-road", "alula-to-madinah-airport": "alula-road" };
 export const routePhoto = (slug: string, to: string): PhotoId => routeSpecial[slug] ?? placePhoto[to];
 export const corridorPhoto: Record<string, PhotoId> = {
   "saudi-bahrain": "causeway", "saudi-uae": "dubai", "saudi-qatar": "doha", "saudi-kuwait": "kuwait", "saudi-jordan": "amman", "gcc-to-gcc": "bahrain",
