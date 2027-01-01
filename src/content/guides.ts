@@ -1954,6 +1954,65 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "how-to-perform-umrah", placeId: "makkah", outside: true, photo: "tawaf", second: "kaaba-evening", from: ["jed", "jeddah", "madinah", "med", "taif", "riyadh", "yanbu", "abha"],
+    en: {
+      name: "How to perform Umrah", title: "How to perform Umrah step by step: ihram to tahallul", h1: "How to perform Umrah, step by step", description: "How to perform Umrah step by step: ihram at the miqat, tawaf, sa'i and cutting the hair, what ihram forbids, advice for women, the Nusuk permit and vaccines.",
+      intro: "Umrah has four steps: ihram, tawaf, sa'i and cutting the hair. Most people need three to six hours in the Haram. This page is a simple outline; for questions about your own case, ask a scholar you trust.", days: "3 to 6 hours in the Haram", season: "All year, outside the Hajj days", around: "On foot, wheelchairs available",
+      link: "How to perform Umrah", getH: "Private car to Makkah for Umrah", getText: "We collect you from the airport or your hotel, stop at the miqat if your road passes one, and bring you to your hotel in Makkah. Tell us in the booking form that you are going for Umrah.", ctaH: "Ready for your Umrah?",
+      sightsH: "The four steps of Umrah", planH: "From home to the Haram", noteText: "The steps follow the Nusuk Umrah guide of the Ministry of Hajj and Umrah.", faqH: "Questions about Umrah",
+      sights: [
+        ["1. Ihram", "Wash, and put on the ihram clothes: two white unsewn cloths for men, ordinary modest clothes for women. At the miqat make the intention for Umrah and say the talbiyah: Labbayk Allahumma labbayk.", "At the miqat"],
+        ["2. Tawaf", "Walk seven rounds around the Kaaba with it on your left. Each round begins and ends in line with the Black Stone, where you raise your hand and say Allahu Akbar. Then pray two rak'ahs behind the Maqam of Ibrahim, or anywhere in the mosque if it is crowded.", "45 minutes to 2 hours"],
+        ["3. Sa'i", "Walk seven times between Safa and Marwah. Begin at Safa; each way counts as one, so you finish at Marwah. Men walk faster between the green lights.", "45 minutes to 1½ hours"],
+        ["4. Cutting the hair", "Men shave the head or shorten all of the hair. Women cut one to two centimetres from the ends. Now your Umrah is complete and the rules of ihram end.", "15 minutes"],
+      ],
+      plan: [["Weeks before", "Get the right visa and vaccines, and book your Umrah time in the Nusuk app."], ["The day you travel", "Pack ihram clothes in your hand bag, with unscented soap. If you fly to Jeddah, be ready before boarding, because the miqat is passed in the air."], ["On arrival in Makkah", "Leave the bags at the hotel, eat, and rest. You do not have to start in the first hour."], ["In the Haram", "Agree on a meeting point and carry the hotel card. Late evening and the morning after sunrise are often calmer."]],
+      know: [
+        { h: "What ihram forbids", p: ["Until the hair is cut, a person in ihram does not use perfume, cut hair or nails, hunt, marry, or have marital relations. Men do not wear sewn clothes shaped to the body or cover the head. Women do not wear the niqab or gloves. If something happens by mistake, ask a scholar what is due."] },
+        { h: "For women", p: ["A woman who has her period can enter ihram at the miqat with the others. She waits with the tawaf until she is pure and has washed, and then completes her Umrah. If the travel date is a problem, ask a scholar before you leave home."] },
+        { h: "Dua", p: ["There is no fixed dua for each round. Ask Allah in your own language, read Quran or make dhikr. Between the Yemeni Corner and the Black Stone the Prophet, peace be upon him, used to say: Rabbana atina fi d-dunya hasanatan wa fi l-akhirati hasanatan wa qina 'adhab an-nar (Quran 2:201)."] },
+        { h: "Permit and visa", p: ["Umrah times are booked in the official Nusuk app. The Ministry says children over five need their own permit. We do not issue permits or visas."] },
+        { h: "Vaccines", p: ["The Saudi health rules for 2026 (1447H) asked every Umrah pilgrim from abroad for a meningitis ACWY vaccine at least 10 days before arrival. Polio, yellow fever and COVID-19 proof depend on your country, age and health. The rules change each year, so read the newest version and speak to your doctor."] },
+        { h: "Elderly and disabled pilgrims", p: ["Wheelchairs and electric carts can be booked in the Haram. Tawaf and sa'i can be done in a wheelchair, and you may rest between rounds."] },
+      ],
+      faqs: [
+        { q: "How long does Umrah take?", a: "Three to six hours for most people, from entering the Haram to cutting the hair. It takes longer in Ramadan, on weekends and with children." },
+        { q: "What if I lose count of the rounds?", a: "Go by the lower number you are sure of, and complete the rest." },
+        { q: "Can I drink, rest or use the toilet during Umrah?", a: "Yes, you can drink and rest. If you lose your wudu during tawaf, renew it; ask a scholar how to continue." },
+        { q: "Is Zamzam water part of Umrah?", a: "Drinking Zamzam after tawaf is recommended and not a condition. You find it all over the mosque." },
+        { q: "Is visiting Madinah part of Umrah?", a: "No. Visiting the Prophet's Mosque is a separate and loved journey, and most visitors from abroad do both." },
+      ],
+    },
+    ar: {
+      name: "كيفية أداء العمرة", title: "كيفية أداء العمرة خطوة بخطوة من الإحرام إلى التحلل", h1: "كيفية أداء العمرة خطوة بخطوة", description: "كيفية أداء العمرة خطوة بخطوة: الإحرام من الميقات والطواف والسعي والحلق أو التقصير ومحظورات الإحرام وما يخص النساء وتصريح نسك والتطعيمات.",
+      intro: "للعمرة أربع خطوات: الإحرام والطواف والسعي والحلق أو التقصير. ويحتاج معظم الناس من ثلاث إلى ست ساعات في الحرم. هذه الصفحة ملخص مبسط، فاسأل من تثق به من أهل العلم عما يخص حالتك.", days: "من 3 إلى 6 ساعات في الحرم", season: "طوال العام عدا أيام الحج", around: "مشيًا وتتوفر كراسي متحركة",
+      link: "كيفية أداء العمرة", getH: "سيارة خاصة إلى مكة للعمرة", getText: "نأخذك من المطار أو من فندقك ونتوقف في الميقات إن كان على طريقك ونوصلك إلى فندقك في مكة. أخبرنا في نموذج الحجز أنك ذاهب للعمرة.", ctaH: "مستعد لعمرتك؟",
+      sightsH: "خطوات العمرة الأربع", planH: "من البيت إلى الحرم", noteText: "الخطوات وفق دليل العمرة في منصة نسك التابعة لوزارة الحج والعمرة.", faqH: "أسئلة عن العمرة",
+      sights: [
+        ["1. الإحرام", "اغتسل والبس الإحرام: إزار ورداء أبيضان للرجل، وملابس ساترة عادية للمرأة. وفي الميقات انوِ العمرة وقل: لبيك اللهم لبيك.", "في الميقات"],
+        ["2. الطواف", "طف سبعة أشواط والكعبة عن يسارك. يبدأ كل شوط وينتهي بمحاذاة الحجر الأسود حيث تشير بيدك وتكبر. ثم صلِّ ركعتين خلف مقام إبراهيم أو في أي مكان من المسجد عند الزحام.", "من 45 دقيقة إلى ساعتين"],
+        ["3. السعي", "اسعَ سبعة أشواط بين الصفا والمروة. ابدأ بالصفا، والذهاب شوط والعودة شوط، فتنتهي عند المروة. ويسرع الرجال بين العلمين الأخضرين.", "من 45 دقيقة إلى ساعة ونصف"],
+        ["4. الحلق أو التقصير", "يحلق الرجل رأسه أو يقصر من جميع شعره. وتقص المرأة من أطراف شعرها سنتيمترًا أو اثنين. وبذلك تمت عمرتك وانتهت محظورات الإحرام.", "15 دقيقة"],
+      ],
+      plan: [["قبل أسابيع", "احصل على التأشيرة المناسبة والتطعيمات واحجز موعد عمرتك في تطبيق نسك."], ["يوم السفر", "ضع ملابس الإحرام في حقيبة اليد مع صابون بلا عطر. وإن كنت مسافرًا جوًا إلى جدة فاستعد قبل الصعود لأن الميقات يُتجاوز في الجو."], ["عند الوصول إلى مكة", "ضع الحقائب في الفندق وكل واسترح، فلا يلزم أن تبدأ في الساعة الأولى."], ["في الحرم", "اتفقوا على نقطة لقاء واحمل بطاقة الفندق. وآخر المساء والصباح بعد الشروق أهدأ غالبًا."]],
+      know: [
+        { h: "محظورات الإحرام", p: ["حتى الحلق أو التقصير لا يتطيب المحرم ولا يقص شعره أو أظفاره ولا يصيد ولا يعقد نكاحًا ولا يعاشر زوجه. ولا يلبس الرجل المخيط ولا يغطي رأسه، ولا تلبس المرأة النقاب ولا القفازين. وإن وقع شيء خطأ فاسأل أهل العلم عما يلزم."] },
+        { h: "للنساء", p: ["تحرم الحائض من الميقات مع رفقتها وتؤخر الطواف حتى تطهر وتغتسل ثم تكمل عمرتها. وإن كان موعد السفر مشكلة فلتسأل أهل العلم قبل السفر."] },
+        { h: "الدعاء", p: ["لا يوجد دعاء مخصص لكل شوط. ادعُ الله بلغتك واقرأ القرآن واذكر الله. وكان النبي صلى الله عليه وسلم يقول بين الركن اليماني والحجر الأسود: ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار (البقرة 201)."] },
+        { h: "التصريح والتأشيرة", p: ["تُحجز مواعيد العمرة في تطبيق نسك الرسمي. وتذكر الوزارة أن الأطفال فوق خمس سنوات يحتاجون إلى تصريح. ونحن لا نصدر التصاريح ولا التأشيرات."] },
+        { h: "التطعيمات", p: ["طلبت الاشتراطات الصحية السعودية لعام 2026 (1447هـ) من كل معتمر قادم من الخارج لقاح الحمى الشوكية الرباعي قبل الوصول بعشرة أيام على الأقل. أما شلل الأطفال والحمى الصفراء وكوفيد-19 فبحسب البلد والعمر والحالة الصحية. وتتغير الاشتراطات كل عام، فاقرأ أحدث نسخة واستشر طبيبك."] },
+        { h: "كبار السن وذوو الإعاقة", p: ["يمكن حجز الكراسي المتحركة والعربات الكهربائية في الحرم. ويصح الطواف والسعي على الكرسي، ولك أن تستريح بين الأشواط."] },
+      ],
+      faqs: [
+        { q: "كم تستغرق العمرة؟", a: "من ثلاث إلى ست ساعات لمعظم الناس من دخول الحرم إلى التقصير. وتطول في رمضان وعطلة نهاية الأسبوع ومع الأطفال." },
+        { q: "ماذا أفعل إذا نسيت عدد الأشواط؟", a: "ابنِ على العدد الأقل الذي تتيقن منه وأكمل الباقي." },
+        { q: "هل يمكنني الشرب أو الراحة أو استخدام دورة المياه أثناء العمرة؟", a: "نعم، اشرب واسترح. وإن انتقض وضوؤك في الطواف فجدده واسأل أهل العلم كيف تكمل." },
+        { q: "هل شرب زمزم من العمرة؟", a: "شرب زمزم بعد الطواف مستحب وليس شرطًا. وتجده في أنحاء المسجد." },
+        { q: "هل زيارة المدينة المنورة من العمرة؟", a: "لا. زيارة المسجد النبوي رحلة مستقلة محبوبة، ويجمع بينهما معظم القادمين من الخارج." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);

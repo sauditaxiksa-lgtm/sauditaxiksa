@@ -30,6 +30,8 @@ import naseefHouse from "@/images/naseef-house.jpg";
 import jeddahPier from "@/images/jeddah-pier.jpg";
 import rijalTerraces from "@/images/rijal-terraces.jpg";
 import jawatha from "@/images/jawatha.jpg";
+import tawaf from "@/images/tawaf.jpg";
+import kaabaEvening from "@/images/kaaba-evening.jpg";
 import jabalRahmah from "@/images/jabal-rahmah.jpg";
 import uhud from "@/images/uhud.jpg";
 import archersHill from "@/images/archers-hill.jpg";
@@ -303,6 +305,10 @@ export const photos = {
     title: "رجال ألمع1", by: "Heritage Commission", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%D8%B1%D8%AC%D8%A7%D9%84_%D8%A3%D9%84%D9%85%D8%B91.jpg" },
   "jawatha": { src: jawatha, en: "Jawatha Mosque in Al Ahsa", ar: "مسجد جواثا في الأحساء",
     title: "Jawatha1", by: "O.Mustafin", licence: "CC0", licenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", page: "https://commons.wikimedia.org/wiki/File:Jawatha1.jpg" },
+  "tawaf": { src: tawaf, en: "Pilgrims in tawaf around the Kaaba", ar: "الطواف حول الكعبة المشرفة",
+    title: "Tawaf of the Kaaba", by: "omar_chatriwala", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Tawaf_of_the_Kaaba.jpg" },
+  "kaaba-evening": { src: kaabaEvening, en: "The courtyard of the Kaaba in the evening light", ar: "صحن الكعبة المشرفة في ضوء المساء",
+    title: "Kaaba, Never still", by: "omar_chatriwala", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Kaaba,_Never_still.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
