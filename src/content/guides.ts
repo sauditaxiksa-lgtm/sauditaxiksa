@@ -589,6 +589,57 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "al-rahma-mosque", placeId: "jeddah", outside: true, photo: "rahma", second: "rahma-dome", from: ["makkah", "madinah", "med", "taif", "yanbu", "kaec", "abha", "riyadh"],
+    en: {
+      name: "Al Rahma Mosque", title: "Al Rahma Mosque, Jeddah: the Floating Mosque visitor guide", h1: "Al Rahma Mosque: a guide to the Floating Mosque in Jeddah", description: "Visiting Al Rahma Mosque, the Floating Mosque on the Jeddah Corniche: what to see, the best time for photos, dress, visitors who are not Muslim and how to get there.",
+      intro: "A white mosque on pillars over the Red Sea, at the north end of the Jeddah Corniche. When the tide is high it seems to float, which is why most people call it the Floating Mosque.", days: "1 hour", season: "November to March", around: "Taxi or app, then on foot",
+      link: "Guide to Al Rahma, the Floating Mosque", getH: "Getting to Al Rahma Mosque by private car", getText: "We drive you to Jeddah from another city and take you to your hotel, and collect you there when you leave. From the hotel, a taxi or an app is best for the mosque. We do not offer rides inside Jeddah.", ctaH: "Travelling to Jeddah?",
+      sights: [
+        ["The mosque over the water", "Built in 1985 on pillars in the sea. Walk along the shore on either side to see the gap between the floor and the waves.", "20 minutes"],
+        ["The main dome from inside", "A wide dome with a ring of coloured glass and a large chandelier. The daylight through the glass is best in the morning and late afternoon.", "15 minutes"],
+        ["The arches and small domes", "Rows of white arches run around the building, with about 50 small domes above them and verses of the Quran along the walls.", "15 minutes"],
+        ["Sunset on the Corniche", "The sun sets over the sea beside the mosque. Families sit along the shore at this hour, and the lights come on soon after.", "45 minutes"],
+      ],
+      plan: [["Late afternoon", "Arrive after the Asr prayer, when the heat eases. See the inside first, while there is daylight in the dome."], ["Before sunset", "Walk along the shore and take your photos. The view from the side shows the pillars best."], ["Maghrib", "Muslim visitors can pray here with the sound of the sea outside. Others should wait on the Corniche until the prayer is over."], ["Evening", "Have dinner on the Corniche, or take a taxi south to see King Fahd's Fountain lit up."]],
+      know: [
+        { h: "Visitors who are not Muslim", p: ["Jeddah is open to everyone, and guides say that visitors who are not Muslim may see the mosque outside prayer times. Ask the staff at the door before you go in, and do not enter during a prayer. You can always see it from the shore."] },
+        { h: "Dress and manners", p: ["Cover your arms and legs, and women should bring a scarf for the hair. Leave your shoes at the entrance, keep your voice low, and do not photograph people who are praying."] },
+        { h: "Women and families", p: ["Women pray in a wooden gallery above the main hall, which is reached by stairs. The mosque is small, with room for about 500 people, so it fills up on Fridays and in Ramadan."] },
+        { h: "An older name", p: ["The mosque was first called after Fatimah, and some maps and drivers still know it as the Fatimah Al Zahra Mosque. If a driver does not know Al Rahma, say the Floating Mosque on the Corniche."] },
+      ],
+      faqs: [
+        { q: "Does Al Rahma Mosque really float?", a: "No. It stands on pillars fixed in the sea bed. At high tide the water covers the lower part and the building looks as if it floats." },
+        { q: "Is there an entry fee for the Floating Mosque?", a: "No. It is a working mosque, and entry is free." },
+        { q: "What is the best time to visit Al Rahma Mosque?", a: "Between Asr and Maghrib. You see the inside in daylight and then the sunset over the Red Sea." },
+        { q: "Can we stop at the Floating Mosque on the way from Makkah to Jeddah Airport?", a: "Write it in your booking request with your flight time. We check whether there is enough time, and tell you the price with the stop before you decide." },
+      ],
+    },
+    ar: {
+      name: "مسجد الرحمة", title: "مسجد الرحمة في جدة: دليل زيارة المسجد العائم", h1: "مسجد الرحمة (المسجد العائم) في جدة: دليل الزائر", description: "زيارة مسجد الرحمة، المسجد العائم على كورنيش جدة: ماذا ترى وأفضل وقت للتصوير واللباس وزيارة غير المسلمين وكيف تصل إليه.",
+      intro: "مسجد أبيض على أعمدة فوق البحر الأحمر في شمال كورنيش جدة. يبدو عند ارتفاع المد كأنه يطفو على الماء، ولذلك يسميه الناس المسجد العائم.", days: "ساعة", season: "من نوفمبر إلى مارس", around: "سيارة أجرة أو تطبيق ثم مشيًا",
+      link: "دليل زيارة مسجد الرحمة العائم", getH: "الوصول إلى مسجد الرحمة بسيارة خاصة", getText: "نوصلك إلى جدة من مدينة أخرى حتى فندقك ونأخذك منه عند المغادرة. ومن الفندق إلى المسجد استخدم سيارة أجرة أو تطبيقًا، فنحن لا نقدم رحلات داخل جدة.", ctaH: "مسافر إلى جدة؟",
+      sights: [
+        ["المسجد فوق الماء", "بُني عام 1985 على أعمدة في البحر. امشِ على الشاطئ من الجانبين لترى المسافة بين أرضيته والأمواج.", "20 دقيقة"],
+        ["القبة الرئيسية من الداخل", "قبة واسعة يحيط بها زجاج ملون وتتدلى منها ثريا كبيرة. وأجمل ضوء يدخلها صباحًا وآخر النهار.", "15 دقيقة"],
+        ["الأقواس والقباب الصغيرة", "صفوف من الأقواس البيضاء حول المبنى تعلوها نحو 50 قبة صغيرة، وآيات من القرآن على الجدران.", "15 دقيقة"],
+        ["الغروب على الكورنيش", "تغيب الشمس في البحر بجوار المسجد. تجلس العائلات على الشاطئ في هذا الوقت، ثم تُضاء الأنوار بعد قليل.", "45 دقيقة"],
+      ],
+      plan: [["آخر النهار", "تعال بعد صلاة العصر حين يخف الحر. وابدأ بالداخل ما دام ضوء النهار في القبة."], ["قبل الغروب", "امشِ على الشاطئ والتقط صورك. والمنظر من الجانب يُظهر الأعمدة أفضل."], ["المغرب", "يمكن للمسلمين الصلاة هنا على صوت البحر. ومن سواهم ينتظر على الكورنيش حتى تنتهي الصلاة."], ["المساء", "عشاء على الكورنيش، أو سيارة أجرة جنوبًا لمشاهدة نافورة الملك فهد مضاءة."]],
+      know: [
+        { h: "زيارة غير المسلمين", p: ["جدة مفتوحة للجميع، وتذكر الأدلة أن لغير المسلمين زيارة المسجد خارج أوقات الصلاة. اسأل الموظفين عند الباب قبل الدخول، ولا تدخل أثناء الصلاة. ويمكنك دائمًا مشاهدته من الشاطئ."] },
+        { h: "اللباس والآداب", p: ["البس ما يستر الذراعين والساقين، وتحتاج النساء إلى غطاء للشعر. اترك حذاءك عند المدخل واخفض صوتك، ولا تصور المصلين."] },
+        { h: "النساء والعائلات", p: ["مصلى النساء شرفة خشبية فوق القاعة الرئيسية يُصعد إليها بالدرج. والمسجد صغير يتسع لنحو 500 مصلٍّ، فيمتلئ أيام الجمعة وفي رمضان."] },
+        { h: "اسمه القديم", p: ["سُمي المسجد أولًا باسم السيدة فاطمة، وما زالت بعض الخرائط والسائقين يعرفونه بمسجد فاطمة الزهراء. وإن لم يعرف السائق مسجد الرحمة فقل له المسجد العائم على الكورنيش."] },
+      ],
+      faqs: [
+        { q: "هل يطفو مسجد الرحمة فعلًا؟", a: "لا. يقوم على أعمدة مثبتة في قاع البحر. وعند المد يغطي الماء الجزء السفلي فيبدو المبنى كأنه يطفو." },
+        { q: "هل توجد رسوم لدخول المسجد العائم؟", a: "لا. هو مسجد تقام فيه الصلوات والدخول إليه مجاني." },
+        { q: "ما أفضل وقت لزيارة مسجد الرحمة؟", a: "بين العصر والمغرب. ترى الداخل في ضوء النهار ثم الغروب على البحر الأحمر." },
+        { q: "هل يمكن التوقف عند المسجد العائم في الطريق من مكة إلى مطار جدة؟", a: "اكتب ذلك في طلب الحجز مع موعد رحلتك. نتحقق من كفاية الوقت ونخبرك بالسعر مع التوقف قبل أن تقرر." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);

@@ -24,6 +24,8 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import rahma from "@/images/rahma.jpg";
+import rahmaDome from "@/images/rahma-dome.jpg";
 import hiraFoot from "@/images/hira-foot.jpg";
 import nourMosque from "@/images/nour-mosque.jpg";
 import jabalNour from "@/images/jabal-nour.jpg";
@@ -174,6 +176,10 @@ export const photos = {
     title: "Jabal al-Nour And cave Hira", by: "Sadath i", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Jabal_al-Nour_And_cave_Hira.jpg" },
   "nour-mosque": { src: nourMosque, en: "A white mosque with Jabal al-Nour behind it", ar: "مسجد أبيض وخلفه جبل النور",
     title: "Gable Noor", by: "King Eliot", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Gable_Noor.JPG" },
+  "rahma": { src: rahma, en: "Al Rahma Mosque over the sea in Jeddah", ar: "مسجد الرحمة فوق البحر في جدة",
+    title: "مسجد الرحمة", by: "saudipics", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9.jpg" },
+  "rahma-dome": { src: rahmaDome, en: "The dome and chandelier inside Al Rahma Mosque", ar: "القبة والثريا داخل مسجد الرحمة",
+    title: "قبة - مسجد الرحمة - جدة", by: "Faisal Al-Abdullah", licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0", page: "https://commons.wikimedia.org/wiki/File:%D9%82%D8%A8%D8%A9_-_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9_-_%D8%AC%D8%AF%D8%A9.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
