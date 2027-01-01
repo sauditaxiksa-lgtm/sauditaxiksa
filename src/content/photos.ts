@@ -24,6 +24,12 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import salwaPalace from "@/images/salwa-palace.jpg";
+import diriyahWalls from "@/images/diriyah-walls.jpg";
+import naseefHouse from "@/images/naseef-house.jpg";
+import jeddahPier from "@/images/jeddah-pier.jpg";
+import rijalTerraces from "@/images/rijal-terraces.jpg";
+import jawatha from "@/images/jawatha.jpg";
 import jabalRahmah from "@/images/jabal-rahmah.jpg";
 import uhud from "@/images/uhud.jpg";
 import archersHill from "@/images/archers-hill.jpg";
@@ -285,6 +291,18 @@ export const photos = {
     title: "Dar al-Madinah Museum", by: "Imam Khairul Annas", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Dar_al-Madinah_Museum.JPG" },
   "seerah-museum": { src: seerahMuseum, en: "The sign of the Museum of the Prophet's Biography in Madinah", ar: "لوحة المتحف الدولي للسيرة النبوية في المدينة المنورة",
     title: "Museum Nabi Muhammad Madinah (Umroh Ramadhan 2023)-1", by: "Indonesiagood", licence: "CC BY 4.0", licenceUrl: "https://creativecommons.org/licenses/by/4.0", page: "https://commons.wikimedia.org/wiki/File:Museum_Nabi_Muhammad_Madinah_(Umroh_Ramadhan_2023)-1.jpg" },
+  "salwa-palace": { src: salwaPalace, en: "The mud-brick walls of Salwa Palace in Diriyah", ar: "جدران قصر سلوى الطينية في الدرعية",
+    title: "قصر سلوى", by: "Heritage Commission", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%B3%D9%84%D9%88%D9%89.jpg" },
+  "diriyah-walls": { src: diriyahWalls, en: "Old walls and towers of At-Turaif in Diriyah", ar: "أسوار وأبراج حي الطريف القديمة في الدرعية",
+    title: "Diriyyah2", by: "Xristoph", licence: "CC BY-SA 3.0", licenceUrl: "http://creativecommons.org/licenses/by-sa/3.0/", page: "https://commons.wikimedia.org/wiki/File:Diriyyah2.JPG" },
+  "naseef-house": { src: naseefHouse, en: "Naseef House in Al-Balad, Jeddah", ar: "بيت نصيف في البلد بجدة",
+    title: "Al-Naseef House (6573572949)", by: "Sammy Six", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Al-Naseef_House_(6573572949).jpg" },
+  "jeddah-pier": { src: jeddahPier, en: "A wooden pier over the Red Sea at Jeddah Corniche", ar: "جسر خشبي فوق البحر الأحمر على كورنيش جدة",
+    title: "Jeddah Corniche (6573472311)", by: "Sammy Six", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Jeddah_Corniche_(6573472311).jpg" },
+  "rijal-terraces": { src: rijalTerraces, en: "Flowers below the stone houses of Rijal Almaa", ar: "زهور أسفل بيوت رجال ألمع الحجرية",
+    title: "رجال ألمع1", by: "Heritage Commission", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:%D8%B1%D8%AC%D8%A7%D9%84_%D8%A3%D9%84%D9%85%D8%B91.jpg" },
+  "jawatha": { src: jawatha, en: "Jawatha Mosque in Al Ahsa", ar: "مسجد جواثا في الأحساء",
+    title: "Jawatha1", by: "O.Mustafin", licence: "CC0", licenceUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en", page: "https://commons.wikimedia.org/wiki/File:Jawatha1.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
