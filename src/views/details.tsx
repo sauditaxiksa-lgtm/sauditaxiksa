@@ -13,6 +13,7 @@ import { Related } from "@/components/Related";
 import { PriceCovers } from "@/components/PriceCovers";
 import { StopPicker } from "@/components/StopPicker";
 import { TripList } from "@/components/TripList";
+import { TravelNotice } from "@/components/TravelNotice";
 import { Cta, Faqs, JsonLd, PageHead, PriceTable, Prose, RouteBoard } from "@/components/ui";
 import { content } from "@/content";
 import { explore, placePhotos } from "@/content/explore";
@@ -115,6 +116,7 @@ export function LocationView({ locale, slug }: P) {
   return (
     <>
       <PageHead locale={locale} photo={placePhoto[l.placeId]} crumbs={[[pages[locale].locations.crumb, "/locations/"], [l.name, `/locations/${slug}/`]]} title={l.title} intro={l.intro}><PriceButton locale={locale} to={book} /></PageHead>
+      {l.placeId === "riyadh" && <TravelNotice locale={locale} />}
       <SectionTabs label={x.tabs} cta={{ href: book, label: t.getPrice }} items={[["trips", x.trips], ["map", googleMap[locale].tab], ...(pics ? [["photos", x.photos] as [string, string]] : []), ["good", x.good], ["questions", x.faq]]} />
       <div className="wrap grid gap-16 py-16">
         <section id="trips" className="scroll-mt-36">
@@ -152,6 +154,7 @@ export function AirportView({ locale, slug }: P) {
         <p className="mt-4 text-white/85">{a.name} ({a.code})</p>
         <PriceButton locale={locale} to={book} />
       </PageHead>
+      <TravelNotice locale={locale} />
       <div className="wrap grid gap-16 py-16">
         <section><h2 className="h-section">{t.airFrom(a.code)}</h2><p className="mb-6 mt-2 max-w-[62ch] text-soft">{t.airText(a.city)}</p><TripList locale={locale} from={a.placeId} to={a.to} /></section>
         <Prose sections={a.sections} /><PriceCovers locale={locale} airport /><Faqs title={t.airFaq(a.city)} items={a.faqs} />

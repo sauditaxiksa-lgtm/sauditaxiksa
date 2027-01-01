@@ -3,6 +3,7 @@ import { Photo } from "@/components/Photo";
 import { PhotoCard } from "@/components/PhotoCard";
 import { Scope } from "@/components/Scope";
 import { RouteFilter } from "@/components/RouteFilter";
+import { TravelNotice } from "@/components/TravelNotice";
 import { Cta, Faqs, PageHead, Prose, reach, RouteBoard, sideOf } from "@/components/ui";
 import { content } from "@/content";
 import { pages, paths, type PageKey } from "@/content/pages";
@@ -142,6 +143,7 @@ export function AirportsView({ locale }: P) {
   return (
     <>
       <Head locale={locale} page="airports" photo="jeddah-airport" />
+      <TravelNotice locale={locale} />
       <div className="wrap grid gap-16 py-16">
         <section>
           <h2 className="h-section mb-6">{t.saAirports}</h2>

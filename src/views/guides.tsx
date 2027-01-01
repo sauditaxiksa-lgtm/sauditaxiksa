@@ -6,6 +6,7 @@ import { Photo } from "@/components/Photo";
 import { PhotoCard } from "@/components/PhotoCard";
 import { TopicQuestions } from "@/components/TopicQuestions";
 import { TripList } from "@/components/TripList";
+import { TravelNotice } from "@/components/TravelNotice";
 import { Cta, Faqs, JsonLd, PageHead, Prose } from "@/components/ui";
 import { content } from "@/content";
 import { explore, placePhotos } from "@/content/explore";
@@ -49,6 +50,7 @@ export function GuideView({ locale, slug }: { locale: Locale; slug: string }) {
   return (
     <>
       <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].guides.crumb, "/guides/"], [x.name, `/guides/${slug}/`]]} title={x.h1} intro={x.intro} />
+      {g.placeId === "riyadh" && <TravelNotice locale={locale} />}
       <SectionTabs label={e.tabs} cta={{ href: book, label: pages[locale].book.crumb }} items={[["sights", e.sights], ...(pics ? [["photos", e.photos] as [string, string]] : []), ["plan", e.dayplan], ["how", e.how], ["questions", e.faq]]} />
       <div className="border-b border-line"><dl className="wrap grid gap-x-6 sm:grid-cols-3">
         {[[t.days, x.days], [t.season, x.season], [t.around, x.around]].map(([k, v]) => <div key={k} className="border-line py-4 not-last:border-b sm:py-5 sm:not-last:border-b-0"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{v}</dd></div>)}
