@@ -24,6 +24,16 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import alulaRocks from "@/images/alula-rocks.jpg";
+import alulaTowers from "@/images/alula-towers.jpg";
+import alulaDusk from "@/images/alula-dusk.jpg";
+import alulaEvening from "@/images/alula-evening.jpg";
+import alulaHeights from "@/images/alula-heights.jpg";
+import alulaVolcanic from "@/images/alula-volcanic.jpg";
+import alulaCanyon from "@/images/alula-canyon.jpg";
+import alulaDunes from "@/images/alula-dunes.jpg";
+import shaden from "@/images/shaden.jpg";
+import banyanPool from "@/images/banyan-pool.jpg";
 import alulaRoad from "@/images/alula-road.jpg";
 import alulaAirport from "@/images/alula-airport.jpg";
 import dadan from "@/images/dadan.jpg";
@@ -240,6 +250,26 @@ export const photos = {
     title: "Khaybar - deserted houses", by: "Hardscarf", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Khaybar_-_deserted_houses.jpg" },
   "tayma-well": { src: taymaWell, en: "The Haddaj well in Tayma", ar: "بئر هداج في تيماء",
     title: "Brunnen Bir Haddadsch in Tayma", by: "Lomufro", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Brunnen_Bir_Haddadsch_in_Tayma.jpg" },
+  "alula-rocks": { src: alulaRocks, en: "Sandstone rocks in the desert near AlUla", ar: "صخور رملية في الصحراء قرب العُلا",
+    title: "Al-`Ula - Lihyan 2", by: "Amru Essam", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Al-%60Ula_-_Lihyan_2.jpg" },
+  "alula-towers": { src: alulaTowers, en: "Sandstone towers near AlUla", ar: "أبراج من الصخر الرملي قرب العُلا",
+    title: "Landscape at al-Ula, Saudi Arabia (7)", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Landscape_at_al-Ula,_Saudi_Arabia_(7).jpg" },
+  "alula-dusk": { src: alulaDusk, en: "Last light over the hills of AlUla", ar: "آخر ضوء فوق جبال العُلا",
+    title: "Al Ula (6749389063)", by: "Sammy Six", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Al_Ula_(6749389063).jpg" },
+  "alula-evening": { src: alulaEvening, en: "Cliffs near AlUla in the evening", ar: "جبال قرب العُلا في المساء",
+    title: "Landscape at al-Ula, Saudi Arabia (9)", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Landscape_at_al-Ula,_Saudi_Arabia_(9).jpg" },
+  "alula-heights": { src: alulaHeights, en: "Rocky plateau and valleys seen from above near AlUla", ar: "هضبة وأودية صخرية من الأعلى قرب العُلا",
+    title: "Landscape at al-Ula, Saudi Arabia (2)", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Landscape_at_al-Ula,_Saudi_Arabia_(2).jpg" },
+  "alula-volcanic": { src: alulaVolcanic, en: "A dark stone hill near AlUla", ar: "تلة من الحجر الداكن قرب العُلا",
+    title: "Landscape at al-Ula, Saudi Arabia (16)", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Landscape_at_al-Ula,_Saudi_Arabia_(16).jpg" },
+  "alula-canyon": { src: alulaCanyon, en: "A canyon behind Jabal Ikmah in AlUla", ar: "وادٍ خلف جبل عكمة في العُلا",
+    title: "Landscape at al-Ula behind Jabal Ikmah where a large group of early Islamic inscriptions are to be seeen", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Landscape_at_al-Ula_behind_Jabal_Ikmah_where_a_large_group_of_early_Islamic_inscriptions_are_to_be_seeen.jpg" },
+  "alula-dunes": { src: alulaDunes, en: "Sand and cliffs near AlUla", ar: "رمال وجبال قرب العُلا",
+    title: "Landscape at al-Ula, Saudi Arabia (5)", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Landscape_at_al-Ula,_Saudi_Arabia_(5).jpg" },
+  "shaden": { src: shaden, en: "Rooms below the cliffs at Shaden Resort in AlUla", ar: "غرف أسفل الجبال في منتجع شادن بالعُلا",
+    title: "Shaden Resort", by: "Richard Mortel", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0", page: "https://commons.wikimedia.org/wiki/File:Shaden_Resort.jpg" },
+  "banyan-pool": { src: banyanPool, en: "The pool between the rocks at Banyan Tree AlUla", ar: "المسبح بين الصخور في بانيان تري العُلا",
+    title: "Banyan Tree AlUla pool", by: "Uhooep", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Banyan_Tree_AlUla_pool.jpg" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",
