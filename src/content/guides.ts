@@ -385,6 +385,57 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "masjid-quba", placeId: "madinah", outside: true, photo: "quba", second: "quba-inside", from: ["makkah", "jed", "jeddah", "taif", "yanbu", "alula", "qassim", "riyadh"],
+    en: {
+      name: "Masjid Quba", title: "Masjid Quba (Quba Mosque), Madinah: visitor guide", h1: "Masjid Quba: a guide to Quba Mosque in Madinah", description: "Visiting Masjid Quba in Madinah: the first mosque in Islam, the reward of praying there, the walk from the Prophet's Mosque, quiet times and how to get there.",
+      intro: "The first mosque built in Islam. The Prophet Muhammad, peace be upon him, founded it when he arrived from Makkah in the Hijrah of 622. It stands about 3 km south of the Prophet's Mosque.", days: "1 to 2 hours", season: "November to March", around: "On foot, by taxi or by bus",
+      link: "Guide to Masjid Quba", getH: "Getting to Masjid Quba by private car", getText: "We drive you to Madinah from another city. When you travel with us from Madinah to Makkah, you can add one stop at Quba on the way out: choose it under stops in the booking form. We do not offer rides inside Madinah.", ctaH: "Travelling to or from Madinah?",
+      sights: [
+        ["The prayer hall", "Most visitors come to pray two rak'ahs here. Men and women have separate areas, so look for the signs at the entrances.", "30 minutes"],
+        ["The inner courtyard", "An open court with arches on every side, shaded by a folding cover when the sun is strong.", "10 minutes"],
+        ["The white domes and four minarets", "The building you see today dates from the 1980s. It is a fine sight at dusk, when the lights come on.", "15 minutes"],
+        ["The walk to the Prophet's Mosque", "A walking path of about 3 km joins the two mosques. The Prophet, peace be upon him, also came to Quba on foot as well as riding.", "45 minutes each way"],
+      ],
+      plan: [["Before you leave the hotel", "Make wudu in your room. The hadith about the reward speaks of a person who purifies himself at home and then comes to Quba to pray."], ["Early morning", "Go after Fajr, before the heat and the tour buses. Walk there if you are able, or take a taxi."], ["At the mosque", "Pray two rak'ahs, sit for a while, and see the courtyard. Keep clear of the doors, which fill up quickly before each prayer."], ["Afterwards", "Walk or ride back to the Prophet's Mosque. If Quba is your stop on the way to Makkah, the next one is Dhul Hulaifah, where you enter ihram for Umrah."]],
+      know: [
+        { h: "Why Muslims pray at Quba", p: ["In a hadith recorded by Ibn Majah (1411 and 1412), the Prophet, peace be upon him, said that a prayer in Quba Mosque is like an Umrah. Al-Bukhari and Muslim record from Ibn Umar that he used to go to Quba every Saturday, walking or riding.", "Many scholars also link Quba to the verse about a mosque founded on piety from the first day (Quran 9:108). The reward does not replace the Umrah in Makkah."] },
+        { h: "Quieter times", p: ["Saturday mornings are popular because of the Sunnah, and Ramadan and the weeks around Hajj are very busy. An early weekday morning is usually calmer. Allow extra time near the five daily prayers."] },
+        { h: "Expansion works", p: ["In 2022 Saudi Arabia announced the largest expansion in the mosque's history, to about 50,000 square metres and room for 66,000 people. Entrances, parking and paths can change while work goes on, so follow the signs when you arrive."] },
+        { h: "Dress, families and elderly visitors", p: ["Wear modest, loose clothes and shoes that are easy to take off. Agree on a meeting point outside, because men and women pray in different areas. Anyone who finds 3 km hard should go by taxi and keep the walk for the way back, which can be cut short."] },
+      ],
+      faqs: [
+        { q: "Is praying in Masjid Quba equal to an Umrah?", a: "The hadith in Ibn Majah says a prayer there is like an Umrah in reward. It does not take the place of performing Umrah in Makkah." },
+        { q: "How far is Masjid Quba from Al Masjid an Nabawi?", a: "About 3 km. The walk takes around 45 minutes at an easy pace, and a taxi takes a few minutes when the roads are clear." },
+        { q: "Do I need a permit or ihram for Masjid Quba?", a: "No. You do not need ihram to pray there, and we know of no permit for it. The Nusuk permit in Madinah is for the Rawdah in the Prophet's Mosque." },
+        { q: "Can we stop at Quba on the way from Madinah to Makkah?", a: "Yes. Choose Quba Mosque under stops when you book a private car from Madinah. It is counted in the price we send you, before you decide." },
+      ],
+    },
+    ar: {
+      name: "مسجد قباء", title: "مسجد قباء في المدينة المنورة: دليل الزائر وفضل الصلاة فيه", h1: "مسجد قباء في المدينة المنورة: دليل الزائر", description: "زيارة مسجد قباء في المدينة المنورة: أول مسجد في الإسلام وفضل الصلاة فيه والممشى من المسجد النبوي والأوقات الأهدأ وكيف تصل إليه.",
+      intro: "أول مسجد بُني في الإسلام. أسسه النبي محمد صلى الله عليه وسلم عند قدومه من مكة في الهجرة عام 622م. ويقع على بعد نحو 3 كم جنوب المسجد النبوي.", days: "من ساعة إلى ساعتين", season: "من نوفمبر إلى مارس", around: "مشيًا أو بسيارة أجرة أو بالحافلة",
+      link: "دليل زيارة مسجد قباء", getH: "الوصول إلى مسجد قباء بسيارة خاصة", getText: "نوصلك إلى المدينة المنورة من مدينة أخرى. وإذا سافرت معنا من المدينة إلى مكة يمكنك إضافة توقف واحد في قباء عند الخروج: اختره من قائمة التوقفات في نموذج الحجز. ولا نقدم رحلات داخل المدينة المنورة.", ctaH: "مسافر إلى المدينة المنورة أو منها؟",
+      sights: [
+        ["المصلى", "يأتي معظم الزوار لصلاة ركعتين هنا. وللرجال والنساء أماكن منفصلة، فانتبه إلى اللوحات عند المداخل.", "30 دقيقة"],
+        ["الصحن الداخلي", "ساحة مفتوحة تحيط بها الأقواس من كل جانب، ويظللها غطاء قابل للطي حين تشتد الشمس.", "10 دقائق"],
+        ["القباب البيضاء والمآذن الأربع", "يعود البناء الحالي إلى ثمانينيات القرن العشرين. ومنظره جميل عند الغروب حين تُضاء الأنوار.", "15 دقيقة"],
+        ["الممشى إلى المسجد النبوي", "يصل بين المسجدين ممشى طوله نحو 3 كم. وكان النبي صلى الله عليه وسلم يأتي قباء ماشيًا وراكبًا.", "45 دقيقة لكل اتجاه"],
+      ],
+      plan: [["قبل الخروج من الفندق", "توضأ في غرفتك، فالحديث في فضل قباء يذكر من تطهّر في بيته ثم أتى المسجد فصلى فيه."], ["الصباح الباكر", "اذهب بعد الفجر قبل الحر وقبل حافلات الزوار. امشِ إن استطعت أو خذ سيارة أجرة."], ["في المسجد", "صلِّ ركعتين واجلس قليلًا وشاهد الصحن. وابتعد عن الأبواب لأنها تزدحم سريعًا قبل كل صلاة."], ["بعد الزيارة", "عد إلى المسجد النبوي مشيًا أو بالسيارة. وإن كان قباء توقفك في الطريق إلى مكة فالمحطة التالية ذو الحليفة، ومنها تُحرم للعمرة."]],
+      know: [
+        { h: "فضل الصلاة في مسجد قباء", p: ["روى ابن ماجه (1411 و1412) عن النبي صلى الله عليه وسلم أن الصلاة في مسجد قباء كعمرة. وروى البخاري ومسلم عن ابن عمر رضي الله عنهما أن النبي كان يأتي قباء كل سبت ماشيًا وراكبًا.", "ويربط كثير من العلماء قباء بالآية التي تذكر المسجد الذي أُسس على التقوى من أول يوم (التوبة 108). ولا يغني هذا الأجر عن أداء العمرة في مكة."] },
+        { h: "الأوقات الأهدأ", p: ["يكثر الزوار صباح السبت اتباعًا للسنة، ويشتد الزحام في رمضان وحول موسم الحج. ويكون الصباح الباكر في وسط الأسبوع أهدأ عادة. وخصص وقتًا إضافيًا قرب الصلوات الخمس."] },
+        { h: "أعمال التوسعة", p: ["أعلنت السعودية عام 2022 أكبر توسعة في تاريخ المسجد، لتبلغ مساحته نحو 50 ألف متر مربع ويتسع لـ 66 ألف مصلٍّ. قد تتغير المداخل والمواقف والممرات أثناء العمل، فاتبع اللوحات عند وصولك."] },
+        { h: "اللباس والعائلات وكبار السن", p: ["البس ثيابًا ساترة واسعة وحذاءً سهل الخلع. واتفقوا على نقطة لقاء في الخارج لأن أماكن الرجال والنساء منفصلة. ومن يصعب عليه مشي 3 كم فليذهب بسيارة أجرة ويترك المشي للعودة، إذ يمكن اختصاره."] },
+      ],
+      faqs: [
+        { q: "هل الصلاة في مسجد قباء تعدل عمرة؟", a: "جاء في الحديث الذي رواه ابن ماجه أن الصلاة فيه كعمرة، أي في الأجر. ولا تغني عن أداء العمرة في مكة." },
+        { q: "كم يبعد مسجد قباء عن المسجد النبوي؟", a: "نحو 3 كم. يستغرق المشي قرابة 45 دقيقة على مهل، وتصل سيارة الأجرة في دقائق إذا كان الطريق سالكًا." },
+        { q: "هل أحتاج إلى تصريح أو إحرام لزيارة مسجد قباء؟", a: "لا. لا تحتاج الصلاة فيه إلى إحرام، ولا نعلم بتصريح مطلوب له. أما تصريح نُسك في المدينة فهو للروضة الشريفة في المسجد النبوي." },
+        { q: "هل يمكن التوقف في قباء في الطريق من المدينة إلى مكة؟", a: "نعم. اختر مسجد قباء من قائمة التوقفات عند حجز سيارة خاصة من المدينة. ويُحسب التوقف ضمن السعر الذي نرسله إليك قبل أن تقرر." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);
