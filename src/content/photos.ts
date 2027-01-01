@@ -24,6 +24,8 @@ import coaster from "@/images/coaster.jpg";
 import riyadhNight from "@/images/riyadh-night.jpg";
 import madinahUmbrellas from "@/images/madinah-umbrellas.jpg";
 import quba from "@/images/quba.jpg";
+import hiraFoot from "@/images/hira-foot.jpg";
+import nourMosque from "@/images/nour-mosque.jpg";
 import jabalNour from "@/images/jabal-nour.jpg";
 import hiraCave from "@/images/hira-cave.jpg";
 import fahdFountain from "@/images/fahd-fountain.jpg";
@@ -168,6 +170,10 @@ export const photos = {
     title: "Jabbal An-Nour (2024)", by: "Kaliper1", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Jabbal_An-Nour_(2024).jpg" },
   "hira-cave": { src: hiraCave, en: "Visitors at the entrance to the Cave of Hira", ar: "زوار عند مدخل غار حراء",
     title: "Hira Cave", by: "saudipics", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Hira_Cave.jpg" },
+  "hira-foot": { src: hiraFoot, en: "Jabal al-Nour in Makkah, seen from the foot of the mountain", ar: "جبل النور في مكة المكرمة من سفح الجبل",
+    title: "Jabal al-Nour And cave Hira", by: "Sadath i", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Jabal_al-Nour_And_cave_Hira.jpg" },
+  "nour-mosque": { src: nourMosque, en: "A white mosque with Jabal al-Nour behind it", ar: "مسجد أبيض وخلفه جبل النور",
+    title: "Gable Noor", by: "King Eliot", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0", page: "https://commons.wikimedia.org/wiki/File:Gable_Noor.JPG" },
   "causeway-road": { src: causewayRoad, en: "The road along King Fahd Causeway above the sea", ar: "الطريق على جسر الملك فهد فوق البحر",
     title: "Drive carefully!", by: "Wajahat Mahmood", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0", page: "https://commons.wikimedia.org/wiki/File:Drive_carefully!.jpg" },
   "suv-interior": { src: suvInterior, en: "Driver's seat and dashboard of a GMC Yukon XL", ar: "مقصورة جي إم سي يوكن XL",

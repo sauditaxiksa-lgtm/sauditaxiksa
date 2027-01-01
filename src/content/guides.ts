@@ -538,6 +538,57 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "hira-cultural-district", placeId: "makkah", outside: true, photo: "hira-foot", second: "nour-mosque", from: ["jed", "jeddah", "madinah", "med", "taif", "yanbu", "abha", "riyadh"],
+    en: {
+      name: "Hira Cultural District", title: "Hira Cultural District, Makkah: museums and visitor guide", h1: "Hira Cultural District in Makkah: a visitor's guide", description: "Visiting Hira Cultural District in Makkah: the Revelation Exhibition, the Holy Quran Museum, the path to the Cave of Hira, tickets, timing and how to get there.",
+      intro: "A visitor area of about 67,000 square metres at the foot of Jabal al-Nour, opened in 2023. Its exhibitions tell the story of the revelation and the Quran, and the path to the Cave of Hira starts here.", days: "2 to 3 hours without the climb", season: "All year, as most of it is indoors", around: "Taxi or bus from your hotel",
+      link: "Guide to Hira Cultural District", getH: "Getting to Hira Cultural District by private car", getText: "We drive you to your hotel in Makkah from another city or from Jeddah Airport, and collect you when you leave. From the hotel, take a taxi or the bus to the district. We do not offer rides inside Makkah.", ctaH: "Travelling to Makkah?",
+      sights: [
+        ["Revelation Exhibition", "Screens, sound and a recreated Cave of Hira take you through how the revelation came to the Prophet Muhammad, peace be upon him, and to the prophets before him.", "45 to 60 minutes"],
+        ["Holy Quran Museum", "Opened in 2025, and the first museum in Makkah about the Quran. It shows old manuscripts and explains how the text was written down and preserved.", "45 to 60 minutes"],
+        ["The path to the Cave of Hira", "The steep walk up Jabal al-Nour begins beside the district. You can look at it from below, or climb if you are fit and it is cool.", "2 to 3 hours return"],
+        ["Shops and cafés", "Places to sit, eat and buy gifts at the foot of the mountain, useful before or after the climb.", "30 minutes"],
+      ],
+      plan: [["Before you go", "Look at the district's official website for opening hours and tickets. Friday mornings are often closed because of Jumuah."], ["If you want to climb", "Go up after Fajr while it is cool, then come down and visit the museums, which have air conditioning."], ["If you do not climb", "Come in the late afternoon. See the Revelation Exhibition first and the Quran museum after it, then sit outside when the sun goes down."], ["Afterwards", "Return to Al Masjid al Haram with time in hand for the next prayer, as roads near the Haram fill up early."]],
+      know: [
+        { h: "Who it suits", p: ["Families, older visitors and anyone who cannot manage the climb. You learn about the Cave of Hira without going up the mountain. Children usually enjoy the screens and models more than a long talk."] },
+        { h: "Tickets and hours", p: ["Walking around the district is free, while the exhibitions may need a ticket. Prices and hours change, above all in Ramadan and the Hajj season, so we do not list them here. Buy only from the official website or at the desk."] },
+        { h: "District or mountain?", p: ["They are next to each other but are two different visits. The district is flat, modern and partly indoors. Jabal al-Nour is a hard climb on steps. With half a day and good health you can do both; otherwise choose the district."] },
+        { h: "Is it part of Umrah?", p: ["No. It is a place to learn, not one of the rites of Umrah or Hajj. Finish your Umrah and rest first, then go on a quieter day."] },
+      ],
+      faqs: [
+        { q: "What is in Hira Cultural District?", a: "The Revelation Exhibition, the Holy Quran Museum, shops and cafés, and the start of the path to the Cave of Hira." },
+        { q: "How far is Hira Cultural District from the Haram?", a: "It is at the foot of Jabal al-Nour, about 4 km from Al Masjid al Haram. Take a taxi, or ask at your hotel about the bus." },
+        { q: "Do I have to climb the mountain?", a: "No. The exhibitions are at the bottom, and many visitors see only those." },
+        { q: "Can non-Muslims visit Hira Cultural District?", a: "No. It is inside Makkah, and only Muslims may enter the city." },
+      ],
+    },
+    ar: {
+      name: "حي حراء الثقافي", title: "حي حراء الثقافي في مكة: معرض الوحي ومتحف القرآن الكريم", h1: "حي حراء الثقافي في مكة المكرمة: دليل الزائر", description: "زيارة حي حراء الثقافي في مكة المكرمة: معرض الوحي ومتحف القرآن الكريم وطريق غار حراء والتذاكر والوقت المناسب وكيف تصل إليه.",
+      intro: "منطقة للزوار مساحتها نحو 67 ألف متر مربع عند سفح جبل النور، افتُتحت عام 2023. تحكي معارضها قصة الوحي والقرآن الكريم، ومنها يبدأ طريق غار حراء.", days: "من ساعتين إلى 3 ساعات دون الصعود", season: "طوال العام لأن معظمه داخل المباني", around: "سيارة أجرة أو حافلة من الفندق",
+      link: "دليل زيارة حي حراء الثقافي", getH: "الوصول إلى حي حراء الثقافي بسيارة خاصة", getText: "نوصلك إلى فندقك في مكة من مدينة أخرى أو من مطار جدة، ونأخذك منه عند المغادرة. ومن الفندق إلى الحي استخدم سيارة أجرة أو الحافلة، فنحن لا نقدم رحلات داخل مكة.", ctaH: "مسافر إلى مكة المكرمة؟",
+      sights: [
+        ["معرض الوحي", "شاشات ومؤثرات صوتية ومحاكاة لغار حراء تعرض كيف نزل الوحي على النبي محمد صلى الله عليه وسلم وعلى الأنبياء من قبله.", "من 45 إلى 60 دقيقة"],
+        ["متحف القرآن الكريم", "افتُتح عام 2025، وهو أول متحف في مكة عن القرآن الكريم. يعرض مخطوطات قديمة ويشرح كيف كُتب المصحف وحُفظ.", "من 45 إلى 60 دقيقة"],
+        ["طريق غار حراء", "يبدأ الصعود إلى جبل النور بجوار الحي. يمكنك رؤيته من الأسفل، أو الصعود إن كنت قادرًا وكان الجو معتدلًا.", "من ساعتين إلى 3 ذهابًا وعودة"],
+        ["المتاجر والمقاهي", "أماكن للجلوس والطعام وشراء الهدايا عند سفح الجبل، تفيدك قبل الصعود أو بعده.", "30 دقيقة"],
+      ],
+      plan: [["قبل الذهاب", "راجع الموقع الرسمي للحي لمعرفة الأوقات والتذاكر. وكثيرًا ما يُغلق صباح الجمعة بسبب الصلاة."], ["إن أردت الصعود", "اصعد بعد الفجر والجو معتدل، ثم انزل لزيارة المعارض المكيفة."], ["إن لم ترد الصعود", "تعال آخر النهار. ابدأ بمعرض الوحي ثم متحف القرآن الكريم، واجلس في الخارج بعد غروب الشمس."], ["بعد الزيارة", "عد إلى المسجد الحرام مبكرًا قبل الصلاة التالية، لأن الطرق القريبة من الحرم تزدحم."]],
+      know: [
+        { h: "لمن يناسب", p: ["للعائلات وكبار السن ومن لا يستطيع الصعود، إذ تتعرف على غار حراء دون صعود الجبل. ويستمتع الأطفال عادة بالشاشات والمجسمات أكثر من الشرح الطويل."] },
+        { h: "التذاكر والأوقات", p: ["التجول في الحي مجاني، وقد تحتاج المعارض إلى تذكرة. تتغير الأسعار والأوقات، خاصة في رمضان وموسم الحج، لذلك لا نذكرها هنا. ولا تشترِ إلا من الموقع الرسمي أو من المكتب في الحي."] },
+        { h: "الحي أم الجبل؟", p: ["هما متجاوران لكنهما زيارتان مختلفتان. الحي مستوٍ وحديث وجزء منه داخل المباني، أما جبل النور فصعود شاق على الدرج. بنصف يوم وصحة جيدة يمكنك الجمع بينهما، وإلا فاختر الحي."] },
+        { h: "هل هو من أعمال العمرة؟", p: ["لا. هو مكان للتعلم وليس من مناسك العمرة أو الحج. أتم عمرتك واسترح أولًا، ثم اذهب في يوم أهدأ."] },
+      ],
+      faqs: [
+        { q: "ماذا يوجد في حي حراء الثقافي؟", a: "معرض الوحي ومتحف القرآن الكريم ومتاجر ومقاهٍ وبداية طريق غار حراء." },
+        { q: "كم يبعد حي حراء الثقافي عن الحرم؟", a: "يقع عند سفح جبل النور على بعد نحو 4 كم من المسجد الحرام. خذ سيارة أجرة، أو اسأل فندقك عن الحافلة." },
+        { q: "هل يجب أن أصعد الجبل؟", a: "لا. المعارض في الأسفل، وكثير من الزوار يكتفون بها." },
+        { q: "هل يمكن لغير المسلمين زيارة حي حراء الثقافي؟", a: "لا. الحي داخل مكة المكرمة، ودخول المدينة للمسلمين فقط." },
+      ],
+    },
+  },
 ];
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
 export const guideFor = (placeId: string) => guides.find((g) => g.placeId === placeId);
