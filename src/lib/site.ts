@@ -13,6 +13,10 @@ export const site = {
   tgaLicence: clean(process.env.NEXT_PUBLIC_TGA_LICENCE),
 };
 
+/** The same number takes calls and WhatsApp messages. Easy to read, e.g. +966 58 017 3298 */
+export const phoneText = site.whatsapp && `+${site.whatsapp}`.replace(/^\+966(\d{2})(\d{3})(\d{4})$/, "+966 $1 $2 $3");
+export const telLink = `tel:+${site.whatsapp}`;
+
 export function waLink(text: string, number = site.whatsapp) {
   return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }

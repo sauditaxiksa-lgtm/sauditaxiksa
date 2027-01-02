@@ -73,7 +73,7 @@ const en = {
     line: "Private cars between cities in Saudi Arabia, the Gulf and Jordan. No shared or local rides.",
     company: "Company", legal: "Legal", contact: "Contact", faq: "Questions", privacy: "Privacy", terms: "Terms and conditions", cancel: "Cancellation", refund: "Refunds", photos: "Photo credits", cr: "CR", licence: "TGA licence",
   },
-  wa: "Ask on WhatsApp", waText: "Hello, I would like a price for a private transfer.",
+  call: "Call", wa: "Ask on WhatsApp", waText: "Hello, I would like a price for a private transfer.",
 };
 export type Dict = typeof en;
 
@@ -149,6 +149,6 @@ const ar: Dict = {
     line: "سيارات خاصة بين مدن السعودية والخليج والأردن. لا رحلات مشتركة أو داخلية.",
     company: "الشركة", legal: "قانوني", contact: "تواصل معنا", faq: "الأسئلة", privacy: "الخصوصية", terms: "الشروط والأحكام", cancel: "الإلغاء", refund: "الاسترداد", photos: "مصادر الصور", cr: "س.ت", licence: "ترخيص هيئة النقل",
   },
-  wa: "اسأل عبر واتساب", waText: "مرحبًا، أريد سعر رحلة خاصة.",
+  call: "اتصل", wa: "اسأل عبر واتساب", waText: "مرحبًا، أريد سعر رحلة خاصة.",
 };
 export const dicts: Record<Locale, Dict> = { en, ar };

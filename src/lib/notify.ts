@@ -2,7 +2,7 @@ import "server-only";
 import { addEvent, type Booking } from "./bookings";
 import { href } from "./links";
 import { detailText, extraLines, meetingLine, routeLabel, statusMessage, tripUrl } from "./messages";
-import { site } from "./site";
+import { phoneText, site } from "./site";
 import { drive, wishList } from "@/content/drive";
 import { tripExtras } from "@/content/trip-extras";
 
@@ -33,7 +33,7 @@ async function sendToCustomer(mail: Mail) {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Simple branded layout made of tables and inline styles, which is what mail apps display reliably. */
 function layout(o: { ar: boolean; body: string; ref: string; button: [string, string] }) {
-  const foot = [site.legalName || site.name, site.email, site.whatsapp && `WhatsApp +${site.whatsapp}`].filter(Boolean).map((x) => esc(x as string)).join(" &middot; ");
+  const foot = [site.legalName || site.name, site.email, phoneText && `${o.ar ? "هاتف وواتساب" : "Phone and WhatsApp"} ${phoneText}`].filter(Boolean).map((x) => esc(x as string)).join(" &middot; ");
   return `<!doctype html><html lang="${o.ar ? "ar" : "en"}" dir="${o.ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
 <body style="margin:0;background:#f2f3fb;font-family:Arial,Helvetica,sans-serif;color:#0b0b3b">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">

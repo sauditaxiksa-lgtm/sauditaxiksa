@@ -12,7 +12,7 @@ import { getVehicle } from "@/content/vehicles";
 import { dicts } from "@/content/dict";
 import type { Locale } from "@/content/places";
 import { href } from "@/lib/links";
-import { site, waLink } from "@/lib/site";
+import { phoneText, site, telLink, waLink } from "@/lib/site";
 import { Header, type NavGroup } from "./Header";
 
 /** The airports named in the menus. The others are one tap away on the airports page. */
@@ -45,7 +45,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
           <div>
             <p className="text-xl font-semibold text-white" dir="ltr" style={{ textAlign: "start" }}>{site.name}</p>
             <p className="mt-3 max-w-[34ch]">{f.line}</p>
-            {site.whatsapp && <p className="mt-4"><a className={a} href={waLink(t.waText)}>WhatsApp <span dir="ltr">+{site.whatsapp}</span></a></p>}
+            {site.whatsapp && <p className="mt-4"><a className={a} href={telLink}>{t.call} <span dir="ltr">{phoneText}</span></a><br /><a className={a} href={waLink(t.waText)}>WhatsApp <span dir="ltr">{phoneText}</span></a></p>}
             {site.email && <p><a className={a} href={`mailto:${site.email}`}>{site.email}</a></p>}
           </div>
           <FooterCol h={t.nav.crossBorder} col={col}>

@@ -6,7 +6,8 @@ import { photos, type PhotoId } from "@/content/photos";
 import type { Locale } from "@/content/places";
 import { ui } from "@/content/ui";
 import { href } from "@/lib/links";
-import { site, waLink } from "@/lib/site";
+import { phoneText, site, telLink, waLink } from "@/lib/site";
+import { dicts } from "@/content/dict";
 import { End, Head } from "./lists";
 
 type P = { locale: Locale };
@@ -42,7 +43,8 @@ export function ContactView({ locale }: P) {
     <>
       <Head locale={locale} page="contact" photo="riyadh-night" />
       <div className="wrap grid gap-10 py-16 sm:grid-cols-2">
-        <section><h2 className="text-2xl">{t.newTrip}</h2><p className="my-3 text-soft">{t.newTripText}</p><Link href={href(locale, "/book")} className="btn btn-blue">{t.openForm}</Link></section>
+        <section><h2 className="text-2xl">{t.newTrip}</h2><p className="my-3 text-soft">{t.newTripText}</p><Link href={href(locale, "/book")} className="btn btn-blue">{t.openForm}</Link>
+          {site.whatsapp && <div className="mt-3 flex flex-wrap gap-3"><a className="btn btn-line" href={waLink(dicts[locale].waText)}>{dicts[locale].wa}</a><a className="btn btn-line" href={telLink}><span>{dicts[locale].call} <span dir="ltr">{phoneText}</span></span></a></div>}</section>
         <section><h2 className="text-2xl">{t.oldTrip}</h2><p className="my-3 text-soft">{t.oldTripText}</p>
           <div className="flex flex-wrap gap-3">
             <Link href={href(locale, "/my-booking")} className="btn btn-blue">{pages[locale].myBooking.crumb}</Link>

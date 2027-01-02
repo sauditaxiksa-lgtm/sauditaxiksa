@@ -7,7 +7,7 @@ import { tripDict } from "@/content/trip-dict";
 import { getBookingByToken } from "@/lib/bookings";
 import { money, routeLabel } from "@/lib/messages";
 import { refundNote } from "@/lib/refund";
-import { site } from "@/lib/site";
+import { phoneText, site } from "@/lib/site";
 
 /** Printable quote or receipt. The browser saves it as PDF, which also renders Arabic names correctly. */
 export default async function Page({ params }: PageProps<"/trip/[token]/document">) {
@@ -24,6 +24,7 @@ export default async function Page({ params }: PageProps<"/trip/[token]/document
           {site.crNumber && <p className="text-sm text-soft">CR {site.crNumber}</p>}
           {site.tgaLicence && <p className="text-sm text-soft">TGA {site.tgaLicence}</p>}
           {site.email && <p className="text-sm text-soft">{site.email}</p>}
+          {phoneText && <p className="text-sm text-soft"><span dir="ltr">{phoneText}</span></p>}
         </div>
         <div className="text-end">
           <h1 className="text-2xl">{receipt ? t.receipt : t.quote}</h1>
