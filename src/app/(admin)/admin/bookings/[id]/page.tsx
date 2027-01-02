@@ -4,12 +4,13 @@ import { AdminBar } from "@/components/AdminBar";
 import { Messages } from "@/components/Messages";
 import { Facts, TripFacts } from "@/components/TripFacts";
 import { serviceOpen } from "@/content/launch";
-import { assignAction, cancelAction, completeAction, confirmAction, driverLinkAction, meetingAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
+import { assignAction, cancelAction, completeAction, confirmAction, detailsAction, driverLinkAction, meetingAction, noteAction, paymentAction, quoteAction, replyAction } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/auth";
 import { todayInRiyadh } from "@/lib/booking-schema";
 import { getBooking, getEvents, listPartners, partnerProblem } from "@/lib/bookings";
 import { drive, steps } from "@/content/drive";
 import { clock, getDrive } from "@/lib/drive";
+import { MAX_NIGHTS } from "@/content/tour-plan";
 import { crossesBorder, driverMessage, driverUrl, money, waNumber, partnerMessage, routeLabel, statusMessage, tripUrl } from "@/lib/messages";
 import { customerEmailReady } from "@/lib/notify";
 import { waLink } from "@/lib/site";
@@ -35,10 +36,19 @@ export default async function Page({ params, searchParams }: PageProps<"/admin/b
       <main className="wrap grid items-start gap-6 py-8 lg:grid-cols-[1fr_1.15fr]">
         <div className="lg:col-span-2"><p className="text-soft">{b.ref}, <span className="capitalize">{b.status}</span></p><h1 className="text-3xl text-brand">{routeLabel(b)}</h1></div>
         <div className="grid gap-6">
-          <Card title="Customer"><Facts items={[["Name", b.name], ["Phone", b.phone, true], ["Email", b.email, true], ["Language", b.locale === "ar" ? "Arabic" : "English"], ["Company", b.company_name], ["Company reference", b.company_ref], ["Notes", b.notes], ["Border documents", b.documents === "ready" ? "Says all are ready" : b.documents === "help" ? "NEEDS GUIDANCE" : ""]]} /></Card>
+          <Card title="Customer"><Facts items={[["Name", b.name], ["Phone", b.phone, true], ["Email", b.email, true], ["Language", b.locale === "ar" ? "Arabic" : "English"], ["Company", b.company_name], ["Company reference", b.company_ref], ["Border documents", b.documents === "ready" ? "Says all are ready" : b.documents === "help" ? "NEEDS GUIDANCE" : ""]]} /></Card>
           <Card title="Trip"><TripFacts b={b} locale="en" />
             {b.driver_name && <div className="mt-5"><Facts items={[["Car", partners.find((p) => p.id === b.partner_id)?.name ?? "Our own"], ["Driver", b.driver_name], ["Driver phone", b.driver_phone, true], ["Vehicle", b.vehicle_model], ["Plate", b.plate], ["Permit check", b.permit_note], ["Cost", b.partner_cost == null ? "" : money(b.partner_cost, b.quote_currency)], ["Margin", b.partner_cost == null || b.quote_amount == null ? "" : money(b.quote_amount - b.partner_cost, b.quote_currency)]]} /></div>}
           </Card>
+          {open && <Card title="Add or change details">
+            <form action={detailsAction} className="grid gap-4">{id}
+              <F name="nights" label="Nights at the destination" type="number" min={0} max={MAX_NIGHTS} defaultValue={b.stay_nights ?? 0} />
+              <div><label className="label" htmlFor="agreed">What you agreed with the customer, in their language</label><textarea id="agreed" name="agreed" rows={4} maxLength={1500} dir="auto" className="field" defaultValue={b.agreed ?? ""} aria-describedby="agreed-h" placeholder="Hotel, extra stops, the plan for the next day" />
+                <p id="agreed-h" className="mt-1 text-sm text-soft">Shown on the trip page, the quotation, the receipt and in the emails. Do not write your cost or private notes here.</p></div>
+              <label className="flex cursor-pointer items-center gap-3"><input type="checkbox" name="mail" value="yes" className="size-5 shrink-0 accent-brand" />Email the details to the customer</label>
+              <button className="btn btn-line justify-self-start">Save details</button>
+            </form>
+          </Card>}
           <Card title="History">
             <form action={noteAction} className="mb-4 flex gap-2">{id}<label className="sr-only" htmlFor="note">Note</label><input id="note" name="text" required className="field" placeholder="Add an internal note" /><button className="btn btn-line">Add</button></form>
             <ul>{events.map((e) => <li key={e.id} className="border-t border-line py-2.5"><span className="block text-sm text-soft">{new Date(e.at).toLocaleString("en-GB", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" })}, {e.actor}</span>{e.text}</li>)}</ul>

@@ -145,6 +145,12 @@ const schema = [
     booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
     share_code TEXT NOT NULL UNIQUE
   )`,
+  // Nights spent at the destination, and anything agreed with the customer after the request.
+  `CREATE TABLE IF NOT EXISTS booking_stays (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),
+    stay_nights INTEGER NOT NULL DEFAULT 0,
+    agreed TEXT NOT NULL DEFAULT ''
+  )`,
   // The exact place where the driver waits, set by the office.
   `CREATE TABLE IF NOT EXISTS trip_meeting (
     booking_id INTEGER PRIMARY KEY REFERENCES bookings(id),

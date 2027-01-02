@@ -6,7 +6,8 @@ import { drive, driverLangs, driverWords, steps, urduWish, wishList, type Driver
 import { placeName } from "@/content/places";
 import { clock, getDriveByCode, hasWayBack, lastStep, nextStep, stepsOpen } from "@/lib/drive";
 import { driverAction } from "@/lib/drive-actions";
-import { planName, stopNames, waNumber } from "@/lib/messages";
+import { tripExtras } from "@/content/trip-extras";
+import { planName, stayText, stopNames, waNumber } from "@/lib/messages";
 import { waLink } from "@/lib/site";
 
 /** The driver's page. It has what the job needs and never the price, the customer's email or the messages. */
@@ -42,8 +43,9 @@ export default async function Page({ params, searchParams }: PageProps<"/trip/dr
           <div className="mt-3"><NameSign name={b.sign_name || name} open={t.sign} close={t.close} /></div></section>
         <section className="mt-6"><Facts items={[
           [t.when, `${b.date} ${b.time}`, true], [t.back, b.return_date && `${b.return_date} ${b.return_time}`, true], [t.h, planName(b, data)], [t.pickup, b.from_detail || from], [t.pickup2, b.second_pickup], [t.drop, b.to_detail || to],
-          [t.flight, b.flight, true], [t.stops, stopNames(b, data)], [t.people, b.passengers], [t.bags, b.bags], [t.seats, b.child_seats], [t.wishes, wishList(b.wishes).map((w) => (lang === "ur" ? urduWish[w] : drive[data].wish[w])).join(lang === "en" ? ", " : "، ")]]} />
-          {b.notes && <div className="mt-5"><h2 className="text-lg">{t.notes}</h2><p dir="auto" className="mt-1 whitespace-pre-line break-words">{b.notes}</p></div>}</section>
+          [t.flight, b.flight, true], [t.stops, stopNames(b, data)], [lang === "ur" ? "رات کا قیام" : tripExtras[data].stayFact, stayText(b, data)], [t.people, b.passengers], [t.bags, b.bags], [t.seats, b.child_seats], [t.wishes, wishList(b.wishes).map((w) => (lang === "ur" ? urduWish[w] : drive[data].wish[w])).join(lang === "en" ? ", " : "، ")]]} />
+          {b.notes && <div className="mt-5"><h2 className="text-lg">{t.notes}</h2><p dir="auto" className="mt-1 whitespace-pre-line break-words">{b.notes}</p></div>}
+          {b.agreed && <div className="mt-5"><h2 className="text-lg">{lang === "ur" ? "طے شدہ تفصیلات" : tripExtras[data].moreFact}</h2><p dir="auto" className="mt-1 whitespace-pre-line break-words">{b.agreed}</p></div>}</section>
       </>}
     </main>
   );

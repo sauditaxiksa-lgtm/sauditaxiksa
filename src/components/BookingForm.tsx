@@ -4,7 +4,7 @@ import { dicts } from "@/content/dict";
 import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } from "@/content/places";
 import { multi } from "@/content/multi";
 import { MAX_STOPS, stopLabel, stopsFor, stopText } from "@/content/stops";
-import { crossesAnywhere, legsOf, planFits, type PlanInfo } from "@/content/tour-plan";
+import { crossesAnywhere, legsOf, MAX_NIGHTS, planFits, type PlanInfo } from "@/content/tour-plan";
 import { getVehicle, vehicles, type VehicleId } from "@/content/vehicles";
 import { submitBooking } from "@/lib/actions";
 import { drive, wishIds } from "@/content/drive";
@@ -29,7 +29,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
   const [date, setDate] = useState(initial.date ?? "");
   const [vehicle, setVehicle] = useState<VehicleId | "any">(getVehicle(initial.vehicle)?.id ?? "any");
   const [time, setTime] = useState(initial.time ?? ""), [other, setOther] = useState(false), [second, setSecond] = useState(false), [business, setBusiness] = useState(false);
-  const [returnDate, setReturnDate] = useState("");
+  const [returnDate, setReturnDate] = useState(""), [nights, setNights] = useState(0);
   const [picked, setPicked] = useState<string[]>(() => (initial.stops ?? "").split(".").filter(Boolean).slice(0, MAX_STOPS));
   const stops = stopsFor(from, to), chosen = picked.filter((x) => stops.includes(x)), st = stopText[locale];
   const plan = tour && planFits(tour, from, to, type) ? tour : undefined, cities = plan ? legsOf(plan, from) : null;
@@ -110,6 +110,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
             {row("time", f.time, <input {...attrs("time")} type="time" value={time} onChange={(e) => setTime(e.target.value)} />)}
             {type === "return" && row("returnDate", f.returnDate, <input {...attrs("returnDate")} type="date" min={date || today} value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />)}
             {type === "return" && row("returnTime", f.returnTime, <input {...attrs("returnTime")} type="time" />)}
+            {type === "oneway" && !plan && row("nights", tripExtras[locale].stayLabel(to ? placeName(to, locale) : ""), <select {...attrs("nights", true)} value={nights} onChange={(e) => setNights(Number(e.target.value))}>{Array.from({ length: MAX_NIGHTS + 1 }, (_, n) => <option key={n} value={n}>{n ? multi[locale].nights(n) : tripExtras[locale].stayNone}</option>)}</select>, { hint: tripExtras[locale].stayHint, wide: true })}
             <fieldset className="sm:col-span-2" aria-describedby="h-flex">
               <legend className="label">{tripExtras[locale].flexH}</legend>
               <div className="flex flex-wrap gap-2">{flexChoices.map((v) => (
@@ -211,6 +212,7 @@ export function BookingForm({ locale, today, initial, tour }: { locale: Locale; 
           <div className="mt-3">
             {cities ? <p className="text-lg font-medium text-brand">{path(cities)}</p> : <p className="text-lg font-medium text-brand">{placeName(from, locale)} {type === "return" ? "⇄" : locale === "ar" ? "←" : "→"} {placeName(to, locale)}</p>}
             {km && <p className="mt-1 text-soft">{t.hero.about} {km.toLocaleString("en-US")} {t.hero.km}</p>}
+            {type === "oneway" && !plan && nights > 0 && <p className="mt-1 font-medium">{tripExtras[locale].stayIn(multi[locale].nights(nights), placeName(to, locale))}</p>}
           </div>
         ) : <p className="mt-3 text-soft">{f.choose}</p>}
         {date && /^\d\d:\d\d$/.test(time) && <p className="mt-5 border-t border-line pt-5 font-medium" aria-live="polite">{refundNote({ locale, date, time })}</p>}

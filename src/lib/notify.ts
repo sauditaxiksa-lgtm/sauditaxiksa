@@ -1,9 +1,10 @@
 import "server-only";
 import { addEvent, type Booking } from "./bookings";
 import { href } from "./links";
-import { extraLines, meetingLine, routeLabel, statusMessage, tripUrl } from "./messages";
+import { detailText, extraLines, meetingLine, routeLabel, statusMessage, tripUrl } from "./messages";
 import { site } from "./site";
 import { drive, wishList } from "@/content/drive";
+import { tripExtras } from "@/content/trip-extras";
 
 /** Every email leaves from, and is answered to, the company address. Cloudflare forwards what arrives there to the office inbox. */
 type Mail = { to: string; subject: string; text: string; html: string };
@@ -71,6 +72,9 @@ export async function notifyCustomer(b: Booking) {
 export const replyToCustomer = (b: Booking, text: string) =>
   toCustomer(b, b.locale === "ar" ? `بخصوص طلبك ${b.ref}` : `About your request ${b.ref}`, text, `Email sent to the customer: ${text}`);
 
+export const sendDetails = (b: Booking) =>
+  toCustomer(b, tripExtras[b.locale].updated(b.ref), detailText(b), "Email sent: updated trip details");
+
 export const sendMeeting = (b: Booking) =>
   toCustomer(b, b.locale === "ar" ? `مكان لقاء السائق لرحلتك ${b.ref}` : `Where to meet the driver, ${b.ref}`, meetingLine(b), `Email sent: meeting point`);
 
@@ -105,7 +109,7 @@ export async function notifyOffice(b: Booking, what: string) {
   const to = process.env.OPERATIONS_EMAIL!;
   const url = `${site.url}/admin/bookings/${b.id}/`;
   const text = [routeLabel(b), `Pickup: ${b.date} ${b.time}`, b.flex_days && `Dates flexible by ${b.flex_days} day(s) either way`, b.return_date && `Return: ${b.return_date} ${b.return_time}`, `${b.passengers} passengers, ${b.bags} bags`,
-    b.second_pickup && `Second pickup: ${b.second_pickup}`, ...extraLines(b), b.traveller_name && `Traveller: ${b.traveller_name}, ${b.traveller_phone}`, b.sign_name && `Name on the sign: ${b.sign_name}`, wishList(b.wishes).length > 0 && `Wishes: ${wishList(b.wishes).map((w) => drive.en.wish[w]).join(", ")}`, (b.company_name || b.company_ref) && `Company: ${[b.company_name, b.company_ref].filter(Boolean).join(", reference ")}`, `Name: ${b.name}`, `Phone: ${b.phone}`, b.email && `Email: ${b.email}`, b.notes && `Notes: ${b.notes}`].filter(Boolean).join("\n");
+    b.second_pickup && `Second pickup: ${b.second_pickup}`, ...extraLines(b), b.traveller_name && `Traveller: ${b.traveller_name}, ${b.traveller_phone}`, b.sign_name && `Name on the sign: ${b.sign_name}`, wishList(b.wishes).length > 0 && `Wishes: ${wishList(b.wishes).map((w) => drive.en.wish[w]).join(", ")}`, (b.company_name || b.company_ref) && `Company: ${[b.company_name, b.company_ref].filter(Boolean).join(", reference ")}`, `Name: ${b.name}`, `Phone: ${b.phone}`, b.email && `Email: ${b.email}`, b.notes && `Notes: ${b.notes}`, b.agreed && `Agreed details: ${b.agreed}`].filter(Boolean).join("\n");
   try {
     await sendToOffice({ to, subject: `${what}: ${b.ref} ${routeLabel(b)}`, text: `${what}\n${text}\n\n${url}`, html: layout({ ar: false, body: `${what}\n${text}`, ref: b.ref, button: ["Open in the office", url] }) });
   } catch (e) {

@@ -6,13 +6,14 @@ import { serviceOpen } from "@/content/launch";
 import { allCorridors, countries } from "@/content/places";
 import { endSession, passwordMatches, requireAdmin, startSession } from "./auth";
 import { todayInRiyadh } from "./booking-schema";
-import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking, getBooking, getPartner, partnerProblem, recordPayment, savePartner, saveQuote } from "./bookings";
+import { addEvent, assignPartner, cancelBooking, completeBooking, confirmBooking, getBooking, getPartner, partnerProblem, recordPayment, savePartner, saveQuote, saveStay } from "./bookings";
+import { MAX_NIGHTS } from "@/content/tour-plan";
 import { clientKey } from "./client-key";
 import { underLimit } from "./db";
 import { openDrive } from "./drive";
 import { deleteEnquiry, setEnquiryStatus } from "./enquiries";
 import { crossesBorder } from "./messages";
-import { notifyCustomer, replyToCustomer, sendAnswer, sendMeeting } from "./notify";
+import { notifyCustomer, replyToCustomer, sendAnswer, sendDetails, sendMeeting } from "./notify";
 import { answerQuestion, getQuestion, hideQuestion } from "./questions";
 import { addMessage, isMapLink, saveMeeting } from "./trip-messages";
 import { hideReasons, hideReview, publishReview, replyToReview } from "./reviews";
@@ -112,6 +113,20 @@ export async function replyAction(f: FormData) {
   if (!text) return done(b.id, "Write the message first.", true);
   await addMessage(b.id, "office", text);
   done(b.id, (await replyToCustomer(b, text)) ? "Sent. The customer sees it on the trip page and by email." : "Saved on the customer's trip page. No email was sent, so tell the customer on WhatsApp.");
+}
+/** Adds what was agreed by phone or WhatsApp, so that the quotation, the receipt and the emails show it. */
+export async function detailsAction(f: FormData) {
+  const b = await load(f), nights = Number(s(f, "nights") || 0), agreed = s(f, "agreed").replace(/\r\n/g, "\n");
+  if (["completed", "cancelled"].includes(b.status)) return done(b.id, stale, true);
+  if (!Number.isInteger(nights) || nights < 0 || nights > MAX_NIGHTS || agreed.length > 1500) return done(b.id, `Enter 0 to ${MAX_NIGHTS} nights and at most 1,500 characters.`, true);
+  const changed = nights !== (b.stay_nights ?? 0) || agreed !== (b.agreed ?? ""), mail = s(f, "mail") === "yes";
+  if (!changed && !mail) return done(b.id, "Nothing changed.");
+  if (changed) {
+    await saveStay(b.id, nights, agreed);
+    await addEvent(b.id, "admin", `Trip details changed: ${nights} night(s)${agreed ? `. ${agreed}` : ""}`);
+  }
+  const sent = mail && (await sendDetails((await getBooking(b.id))!));
+  done(b.id, sent ? "Details saved and emailed to the customer." : mail ? "Details saved. No email was sent, so tell the customer on WhatsApp." : "Details saved. The quotation and the trip page show them now.");
 }
 export async function meetingAction(f: FormData) {
   const b = await load(f), place = s(f, "place").replace(/\s+/g, " ").slice(0, 300), map = s(f, "map").slice(0, 500);

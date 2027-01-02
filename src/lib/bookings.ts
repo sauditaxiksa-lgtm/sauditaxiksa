@@ -26,6 +26,8 @@ export type Booking = {
   flex_days: number | null;
   /** JSON list of wishes for the drive, the name for the sign, and the company details for the receipt. Null when none were given. */
   wishes: string | null; sign_name: string | null; company_name: string | null; company_ref: string | null;
+  /** Nights at the destination, and what the office agreed with the customer later. Null when neither was set. */
+  stay_nights: number | null; agreed: string | null;
   /** Where the driver waits, and a link to a map. Null until the office sets it. */
   meeting_place: string | null; meeting_map: string | null;
   amount_paid: number; paid_at: string; created_at: string; updated_at: string;
@@ -47,7 +49,7 @@ const toPartner = (row: unknown): Partner => {
 const alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const newRef = () => "STK-" + Array.from({ length: 6 }, () => alphabet[randomInt(alphabet.length)]).join("");
 
-export async function createBooking(v: BookingInput, extras: { stops: string[]; plan: string; secondPickup?: string; flexDays?: number; wishes?: string[]; signName?: string; company?: { name: string; ref: string }; traveller?: { name: string; phone: string } } = { stops: [], plan: "" }) {
+export async function createBooking(v: BookingInput, extras: { stops: string[]; plan: string; nights?: number; secondPickup?: string; flexDays?: number; wishes?: string[]; signName?: string; company?: { name: string; ref: string }; traveller?: { name: string; phone: string } } = { stops: [], plan: "" }) {
   const c = await db();
   const ref = newRef(), token = randomBytes(18).toString("base64url"), at = now();
   const ret = v.tripType === "return";
@@ -61,12 +63,17 @@ export async function createBooking(v: BookingInput, extras: { stops: string[]; 
   });
   const id = Number(r.lastInsertRowid);
   if (extras.stops.length || extras.plan) await c.execute({ sql: "INSERT INTO booking_extras (booking_id, stops, plan) VALUES (?,?,?)", args: [id, JSON.stringify(extras.stops), extras.plan] });
+  if (extras.nights) await saveStay(id, extras.nights, "");
   if (extras.traveller) await c.execute({ sql: "INSERT INTO booking_travellers (booking_id, traveller_name, traveller_phone) VALUES (?,?,?)", args: [id, extras.traveller.name, extras.traveller.phone] });
   if (extras.secondPickup) await c.execute({ sql: "INSERT INTO booking_pickups (booking_id, second_pickup) VALUES (?,?)", args: [id, extras.secondPickup] });
   if (extras.flexDays) await c.execute({ sql: "INSERT INTO booking_flex (booking_id, flex_days) VALUES (?,?)", args: [id, extras.flexDays] });
   if (extras.wishes?.length || extras.signName || extras.company?.name || extras.company?.ref) await c.execute({ sql: "INSERT INTO booking_wishes (booking_id, wishes, sign_name, company_name, company_ref) VALUES (?,?,?,?,?)", args: [id, JSON.stringify(extras.wishes ?? []), extras.signName ?? "", extras.company?.name ?? "", extras.company?.ref ?? ""] });
   await addEvent(id, "customer", "Request received from the website");
   return (await getBooking(id))!;
+}
+
+export async function saveStay(bookingId: number, nights: number, agreed: string) {
+  await (await db()).execute({ sql: "INSERT INTO booking_stays (booking_id, stay_nights, agreed) VALUES (?,?,?) ON CONFLICT(booking_id) DO UPDATE SET stay_nights = excluded.stay_nights, agreed = excluded.agreed", args: [bookingId, nights, agreed] });
 }
 
 export async function addEvent(bookingId: number, actor: "admin" | "customer" | "system", text: string) {
@@ -78,7 +85,7 @@ export async function getEvents(bookingId: number) {
   const r = await (await db()).execute({ sql: "SELECT * FROM events WHERE booking_id = ? ORDER BY id DESC", args: [bookingId] });
   return r.rows.map((x) => plain<BookingEvent>(x));
 }
-const withExtras = "SELECT * FROM bookings LEFT JOIN booking_extras ON booking_extras.booking_id = bookings.id LEFT JOIN booking_travellers ON booking_travellers.booking_id = bookings.id LEFT JOIN trip_meeting ON trip_meeting.booking_id = bookings.id LEFT JOIN booking_pickups ON booking_pickups.booking_id = bookings.id LEFT JOIN booking_flex ON booking_flex.booking_id = bookings.id LEFT JOIN booking_wishes ON booking_wishes.booking_id = bookings.id";
+const withExtras = "SELECT * FROM bookings LEFT JOIN booking_extras ON booking_extras.booking_id = bookings.id LEFT JOIN booking_travellers ON booking_travellers.booking_id = bookings.id LEFT JOIN trip_meeting ON trip_meeting.booking_id = bookings.id LEFT JOIN booking_pickups ON booking_pickups.booking_id = bookings.id LEFT JOIN booking_flex ON booking_flex.booking_id = bookings.id LEFT JOIN booking_wishes ON booking_wishes.booking_id = bookings.id LEFT JOIN booking_stays ON booking_stays.booking_id = bookings.id";
 export async function getBooking(id: number) {
   const r = await (await db()).execute({ sql: `${withExtras} WHERE id = ?`, args: [id] });
   return r.rows[0] ? plain<Booking>(r.rows[0]) : null;

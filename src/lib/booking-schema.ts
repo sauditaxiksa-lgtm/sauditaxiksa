@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { todayInRiyadh } from "./today";
 import { getPlace, isCrossBorder, tooClose } from "@/content/places";
+import { MAX_NIGHTS } from "@/content/tour-plan";
 import { getVehicle } from "@/content/vehicles";
 
 const isDate = /^\d{4}-\d{2}-\d{2}$/;
@@ -29,6 +30,7 @@ export const bookingSchema = z
     passengers: count(1, 60),
     bags: count(0, 99),
     childSeats: count(0, 6).default(0),
+    nights: count(0, MAX_NIGHTS).default(0),
     vehicle: z.string().refine((v) => v === "any" || !!getVehicle(v), "vehicle"),
     flight: text(20),
     documents: z.enum(["", "ready", "help"]).default(""),

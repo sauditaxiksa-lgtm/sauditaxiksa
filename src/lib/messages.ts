@@ -4,7 +4,10 @@ import { site } from "./site";
 import { notice, pick } from "@/content/launch";
 import { multi } from "@/content/multi";
 import { isCrossBorder, placeName } from "@/content/places";
+import { drive, wishList } from "@/content/drive";
 import { stopLabel } from "@/content/stops";
+import { tripDict } from "@/content/trip-dict";
+import { tripExtras } from "@/content/trip-extras";
 import { crossesAnywhere, legsOf } from "@/content/tour-plan";
 import { findPlan } from "./trip-plan";
 import { getVehicle } from "@/content/vehicles";
@@ -25,8 +28,39 @@ export const driverMessage = (b: Booking, code: string) =>
 
 export const meetingLine = (b: Booking) => (b.meeting_place ? `${b.locale === "ar" ? "مكان اللقاء" : "Meeting point"}: ${b.meeting_place}${b.meeting_map ? `\n${b.meeting_map}` : ""}` : "");
 
-/** Text for the message that matches the booking's current status, in the customer's language. */
+/** Nights at the destination: as asked, or counted from the two dates of a return trip. A plan of several cities shows its own nights. */
+export function stayText(b: Booking, locale: "en" | "ar" = "en") {
+  const between = !b.plan && b.trip_type === "return" && b.return_date ? Math.round((Date.parse(b.return_date) - Date.parse(b.date)) / 864e5) : 0, n = b.stay_nights || between;
+  return n > 0 ? tripExtras[locale].stayIn(multi[locale].nights(n), placeName(b.to_id, locale)) : "";
+}
+/** Every detail of the trip once, for the trip page, the quotation, the receipt and the emails. The third value marks text that always runs left to right. */
+export function tripDetails(b: Booking, locale: "en" | "ar" = b.locale): [string, string | number | null | undefined, boolean?][] {
+  const t = tripDict[locale], x = tripExtras[locale], w = drive[locale];
+  return [
+    [t.date, `${b.date} ${b.time}`, true], [t.returnTrip, b.return_date && `${b.return_date} ${b.return_time}`, true],
+    [x.stayFact, stayText(b, locale)], [x.flexFact, b.flex_days && x.flexDays(b.flex_days)],
+    [t.traveller, b.traveller_name], [t.travellerPhone, b.traveller_phone, true],
+    [t.plan, planName(b, locale)], [t.stops, stopNames(b, locale)],
+    [t.pickup, b.from_detail], [t.pickup2, b.second_pickup], [t.dropoff, b.to_detail], [t.flight, b.flight, true],
+    [t.people, b.passengers], [t.bags, b.bags], [t.childSeats, b.child_seats], [t.vehicle, vehicleLabel(b.vehicle, locale)],
+    [w.signFact, b.sign_name], [w.wishFact, wishList(b.wishes).map((i) => w.wish[i]).join(locale === "ar" ? "، " : ", ")],
+    [x.notesFact, b.notes], [x.moreFact, b.agreed],
+  ];
+}
+/** The same details as lines of text, and what the price includes. */
+export function detailText(b: Booking) {
+  const lines = tripDetails(b).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+  if (b.quote_includes) lines.push(`${tripDict[b.locale].includes}: ${b.quote_includes}`);
+  return `${tripExtras[b.locale].detailsH}\n${lines.join("\n")}`;
+}
+
+/** The message for the current status. Until the trip is over it carries all the details, so that the customer can check them. */
 export function statusMessage(b: Booking): { subject: string; body: string } | null {
+  const m = shortMessage(b);
+  return m && ["new", "quoted", "confirmed", "assigned"].includes(b.status) ? { ...m, body: `${m.body}\n\n${detailText(b)}` } : m;
+}
+/** Text for the message that matches the booking's current status, in the customer's language. */
+function shortMessage(b: Booking): { subject: string; body: string } | null {
   const ar = b.locale === "ar", url = tripUrl(b), route = routeLabel(b, b.locale), when = `${b.date} ${b.time}`, meeting = b.meeting_place ? `${meetingLine(b)}\n` : "";
   const price = b.quote_amount != null ? money(b.quote_amount, b.quote_currency) : "";
   switch (b.status) {
@@ -69,7 +103,7 @@ export function planName(b: Booking, locale: "en" | "ar" = "en") {
   const t = findPlan(b.plan, locale);
   return t ? `${t.name}: ${legsOf(t, b.from_id).map((x, i) => placeName(x, locale) + (t.nights?.[i] ? ` (${multi[locale].nights(t.nights[i])})` : "")).join(locale === "ar" ? " ← " : " → ")}` : "";
 }
-export const extraLines = (b: Booking) => [planName(b) && `Trip plan: ${planName(b)}`, stopNames(b) && `Stops: ${stopNames(b)}`].filter(Boolean);
+export const extraLines = (b: Booking) => [planName(b) && `Trip plan: ${planName(b)}`, stopNames(b) && `Stops: ${stopNames(b)}`, stayText(b) && `Overnight stay: ${stayText(b)}`].filter(Boolean);
 
 /** Partner enquiry deliberately leaves out the customer's name and number. */
 export const partnerMessage = (b: Booking) =>

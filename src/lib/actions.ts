@@ -57,7 +57,7 @@ export async function submitBooking(_: FormState, form: FormData): Promise<FormS
     if (!(await underLimit(`book:${clientKey(await headers())}`, 8, 60))) return { problem: "limited" };
     const d = parsed.data, can = stopsFor(d.from, d.to);
     const line = (k: string, max: number) => String(form.get(k) ?? "").replace(/\s+/g, " ").trim().slice(0, max), wishes = form.getAll("wish").map(String);
-    const b = await createBooking(d, { wishes: wishIds.filter((x) => wishes.includes(x)), signName: getPlace(d.from)?.airport ? line("signName", 60) : "", company: form.get("business") === "yes" ? { name: line("companyName", 120), ref: line("companyRef", 60) } : undefined, flexDays: Number(flexChoices.find((x) => x === form.get("flex")) ?? 0), secondPickup: String(form.get("secondPickup") ?? "").trim().slice(0, 200), traveller: other ? traveller : undefined, plan: plan?.slug ?? "", stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
+    const b = await createBooking(d, { wishes: wishIds.filter((x) => wishes.includes(x)), signName: getPlace(d.from)?.airport ? line("signName", 60) : "", company: form.get("business") === "yes" ? { name: line("companyName", 120), ref: line("companyRef", 60) } : undefined, flexDays: Number(flexChoices.find((x) => x === form.get("flex")) ?? 0), secondPickup: String(form.get("secondPickup") ?? "").trim().slice(0, 200), traveller: other ? traveller : undefined, plan: plan?.slug ?? "", nights: !plan && d.tripType === "oneway" ? d.nights : 0, stops: [...new Set(form.getAll("stop").map(String))].filter((x) => can.includes(x)).slice(0, MAX_STOPS) });
     token = b.token;
     await Promise.all([notifyCustomer(b), notifyOffice(b, "New request")]);
   } catch (e) {
