@@ -51,7 +51,7 @@ export function detailMeta(locale: Locale, kind: keyof typeof kinds, slug: strin
 const serviceLd = (locale: Locale, path: string, name: string, description: string, areaServed: string | string[]) => (
   <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", serviceType: "Private intercity transfer booking", name, description, url: site.url + href(locale, path), areaServed, provider: { "@type": "Organization", name: site.name, url: `${site.url}/` } }} />
 );
-const PriceButton = ({ locale, to }: { locale: Locale; to: string }) => <Link href={to} className="btn btn-white mt-7">{ui[locale].getPrice}</Link>;
+const PriceButton = ({ locale, to }: { locale: Locale; to: string }) => <Link href={to} className="btn btn-white mt-7 text-lg max-sm:w-full">{ui[locale].getPrice}</Link>;
 const FactRow = ({ items }: { items: string[][] }) => (
   <div className="border-b border-line"><dl className="wrap grid grid-cols-2 gap-x-6 lg:grid-cols-4">
     {items.map(([k, x]) => <div key={k} className="py-5"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{x}</dd></div>)}

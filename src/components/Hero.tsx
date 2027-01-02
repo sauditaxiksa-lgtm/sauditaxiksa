@@ -6,6 +6,7 @@ import { planner } from "@/content/planner";
 import { findRoute, getPlace, isCrossBorder, placeName, tooClose, type Locale } from "@/content/places";
 import { href } from "@/lib/links";
 import { todayInRiyadh } from "@/lib/today";
+import { HeroContact } from "./HeroContact";
 import { Photo } from "./Photo";
 import { SearchBox } from "./SearchBox";
 import { RouteMap } from "./RouteMap";
@@ -36,6 +37,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <div className="min-w-0">
           <h1 className="max-w-[17ch] text-[clamp(2.1rem,1.3rem+2.9vw,3.5rem)]">{t.hero.title}</h1>
           <p className="mt-5 max-w-[54ch] text-lg text-white/85">{t.hero.sub}</p>
+          <HeroContact locale={locale} solid />
           <div className="relative z-10 mt-8 max-w-[38rem]"><SearchBox locale={locale} id="s-home" /></div>
         </div>
 

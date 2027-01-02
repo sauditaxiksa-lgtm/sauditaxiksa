@@ -11,6 +11,7 @@ import { pages } from "@/content/pages";
 import { ui } from "@/content/ui";
 import { href } from "@/lib/links";
 import { site } from "@/lib/site";
+import { HeroContact } from "./HeroContact";
 import { PageActions } from "./PageActions";
 import { Photo } from "./Photo";
 
@@ -35,7 +36,7 @@ export function Crumbs({ items, locale }: { items: [string, string][]; locale: L
   );
 }
 
-export function PageHead({ crumbs, title, intro, children, aside, photo, locale }: { locale: Locale; crumbs: [string, string][]; title: string; intro: string; children?: ReactNode; aside?: ReactNode; photo?: PhotoId }) {
+export function PageHead({ crumbs, title, intro, children, aside, photo, locale, contact = true }: { /** Off on pages that are not about a trip, such as the privacy policy. */ contact?: boolean; locale: Locale; crumbs: [string, string][]; title: string; intro: string; children?: ReactNode; aside?: ReactNode; photo?: PhotoId }) {
   // A page inside a list (/routes/…/, /guides/…/) can be saved.
   const self = crumbs[crumbs.length - 1];
   return (
@@ -46,6 +47,7 @@ export function PageHead({ crumbs, title, intro, children, aside, photo, locale 
         <h1 className="mt-5 max-w-[22ch] text-[clamp(2rem,1.4rem+2.3vw,3.1rem)]">{title.split(/(\d+-day)/).map((x, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{x}</span> : x))}</h1>
         <p className="mt-5 max-w-[62ch] text-lg text-white/85">{intro}</p>
         {children}
+        {contact && <HeroContact locale={locale} about={crumbs.length > 1 ? self[0] : undefined} solid={!children} className={children ? "mt-3" : "mt-7"} />}
        </div>
        {aside}
       </div>

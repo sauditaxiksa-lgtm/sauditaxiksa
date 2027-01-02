@@ -12,6 +12,7 @@ import { getVehicle } from "@/content/vehicles";
 import { dicts } from "@/content/dict";
 import type { Locale } from "@/content/places";
 import { href } from "@/lib/links";
+import { WaIcon } from "./HeroContact";
 import { phoneText, site, telLink, waLink } from "@/lib/site";
 import { Header, type NavGroup } from "./Header";
 
@@ -71,7 +72,7 @@ export function Shell({ locale, children }: { locale: Locale; children: ReactNod
       </footer>
       {site.whatsapp && (
         <a href={waLink(t.waText)} className="no-print fixed bottom-4 end-4 z-30 flex size-14 items-center justify-center rounded-full border-2 border-white bg-brand text-white shadow-lg hover:bg-brand-deep" aria-label={t.wa}>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200Zm4.600-6.100c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.800 6.800 0 0 1-3.400-3c-.2-.4.2-.4.6-1.200.1-.200 0-.3 0-.5l-.8-1.800c-.2-.500-.4-.400-.6-.400h-.5a1 1 0 0 0-.7.300c-.8.800-1 1.800-.7 2.900.3 1 1 2 1.200 2.200a10 10 0 0 0 5.600 3.900c1.300.2 2.400-.3 2.900-1.100.2-.4.2-.9.1-1l-.5-.3Z" /></svg>
+          <WaIcon size={28} />
         </a>
       )}
     </>

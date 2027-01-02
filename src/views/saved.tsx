@@ -9,5 +9,5 @@ import { meta } from "@/lib/seo";
 export const savedMeta = (locale: Locale): Metadata => ({ ...meta(locale, "/saved/", explore[locale].savedTitle, explore[locale].savedText), robots: { index: false, follow: true } });
 export function SavedView({ locale }: { locale: Locale }) {
   const t = explore[locale];
-  return <><PageHead locale={locale} crumbs={[[t.saved, "/saved/"]]} title={t.savedH} intro={t.savedIntro} /><SavedList locale={locale} /></>;
+  return <><PageHead locale={locale} crumbs={[[t.saved, "/saved/"]]} title={t.savedH} intro={t.savedIntro} contact={false} /><SavedList locale={locale} /></>;
 }

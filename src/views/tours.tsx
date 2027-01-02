@@ -62,7 +62,7 @@ export function TourView({ locale, slug }: { locale: Locale; slug: string }) {
   const near = guides.filter((o) => (g.see ? g.see === o.placeId : g.via.includes(o.placeId))), fmt = (n: number) => p.km(n.toLocaleString("en-US"));
   return (
     <>
-      <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].tours.crumb, "/tours/"], [x.name, `/tours/${slug}/`]]} title={x.h1} intro={x.intro}><Link href={book} className="btn btn-white mt-7">{t.book}</Link></PageHead>
+      <PageHead locale={locale} photo={g.photo} crumbs={[[pages[locale].tours.crumb, "/tours/"], [x.name, `/tours/${slug}/`]]} title={x.h1} intro={x.intro}><Link href={book} className="btn btn-white mt-7 text-lg max-sm:w-full">{t.book}</Link></PageHead>
       <SectionTabs label={e.tabs} cta={{ href: book, label: t.book }} items={[["plan", e.dayplan], ["drives", e.drives], ["included", e.included], ["good", e.good], ["questions", e.faq]]} />
       <div className="border-b border-line"><dl className="wrap grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
         {[[t.days, t.n(g.days)], g.open ? [t.way, `${placeName(g.start, locale)} – ${placeName(g.to, locale)}`] : [t.start, placeName(g.start, locale)], [x.times ? t.distDay : t.dist, fmt(legs.reduce((a, l) => a + l.km, 0))], [t.car, t.carText]].map(([k, v]) => <div key={k} className="border-line py-4 not-last:border-b sm:py-5 sm:not-last:border-b-0"><dt className="text-sm text-soft">{k}</dt><dd className="text-lg font-medium">{v}</dd></div>)}

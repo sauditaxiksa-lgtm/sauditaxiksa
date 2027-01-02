@@ -22,9 +22,10 @@ import { CompareLink } from "./compare";
 import { href } from "@/lib/links";
 
 type P = { locale: Locale };
+const plain: PageKey[] = ["terms", "privacy", "cancellation", "refund", "photos", "accessibility"];
 export function Head({ locale, page, photo }: { locale: Locale; page: PageKey; photo?: PhotoId }) {
   const p = pages[locale][page];
-  return <PageHead locale={locale} photo={photo} crumbs={[[p.crumb, paths[page]]]} title={p.h1} intro={p.intro} />;
+  return <PageHead locale={locale} photo={photo} crumbs={[[p.crumb, paths[page]]]} title={p.h1} intro={p.intro} contact={!plain.includes(page)} />;
 }
 export function End({ locale, page, book = "/book" }: { locale: Locale; page: PageKey; book?: string }) {
   const [title, text] = pages[locale][page].cta!;
